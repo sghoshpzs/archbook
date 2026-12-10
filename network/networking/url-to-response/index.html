@@ -1,0 +1,2357 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/network/networking/url-to-response/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../../../layers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>From URL to Response: Layers, IP, TCP, UDP & DNS - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              From URL to Response: Layers, IP, TCP, UDP & DNS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-layers-and-encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Layers and encapsulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Layers and encapsulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-encapsulation-every-layer-adds-a-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Encapsulation: every layer adds a header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dns-turning-names-into-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNS: turning names into addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DNS: turning names into addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-records-youll-use-in-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Records you'll use in designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ttl-the-caching-trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 TTL: the caching trade-off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ip-addressing-and-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. IP: addressing and routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. IP: addressing and routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-subnets-and-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Subnets and CIDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-talking-to-a-neighbour-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Talking to a neighbour: ARP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp-a-reliable-byte-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. TCP: a reliable byte stream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. TCP: a reliable byte stream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-three-way-handshake-captured-for-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The three-way handshake, captured for real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-why-distance-dominates-rtt-and-slow-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Why distance dominates: RTT and slow start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-head-of-line-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Head-of-line blocking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-udp-fire-and-forget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. UDP: fire and forget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-layers-and-encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Layers and encapsulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Layers and encapsulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-encapsulation-every-layer-adds-a-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Encapsulation: every layer adds a header
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dns-turning-names-into-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNS: turning names into addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DNS: turning names into addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-records-youll-use-in-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Records you'll use in designs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-ttl-the-caching-trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 TTL: the caching trade-off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ip-addressing-and-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. IP: addressing and routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. IP: addressing and routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-subnets-and-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Subnets and CIDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-talking-to-a-neighbour-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Talking to a neighbour: ARP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp-a-reliable-byte-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. TCP: a reliable byte stream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. TCP: a reliable byte stream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-three-way-handshake-captured-for-real" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The three-way handshake, captured for real
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-why-distance-dominates-rtt-and-slow-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Why distance dominates: RTT and slow start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-head-of-line-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Head-of-line blocking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-udp-fire-and-forget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. UDP: fire and forget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 3: Network & Communication</a><span class="post-crumb__sep">›</span>
+        <span>1. Networking Basics</span>
+      </div>
+    
+    <h1 class="post-title">From URL to Response: Layers, IP, TCP, UDP & DNS</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 23 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+            </li>
+          
+            <li>
+              <a href="#1-layers-and-encapsulation">1. Layers and encapsulation</a>
+              
+                <ul>
+                  
+                    <li><a href="#11-encapsulation-every-layer-adds-a-header">1.1 Encapsulation: every layer adds a header</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#2-dns-turning-names-into-addresses">2. DNS: turning names into addresses</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-records-youll-use-in-designs">2.1 Records you'll use in designs</a></li>
+                  
+                    <li><a href="#22-ttl-the-caching-trade-off">2.2 TTL: the caching trade-off</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-ip-addressing-and-routing">3. IP: addressing and routing</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-subnets-and-cidr">3.1 Subnets and CIDR</a></li>
+                  
+                    <li><a href="#32-talking-to-a-neighbour-arp">3.2 Talking to a neighbour: ARP</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-tcp-a-reliable-byte-stream">4. TCP: a reliable byte stream</a>
+              
+                <ul>
+                  
+                    <li><a href="#41-the-three-way-handshake-captured-for-real">4.1 The three-way handshake, captured for real</a></li>
+                  
+                    <li><a href="#42-why-distance-dominates-rtt-and-slow-start">4.2 Why distance dominates: RTT and slow start</a></li>
+                  
+                    <li><a href="#43-head-of-line-blocking">4.3 Head-of-line blocking</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#5-udp-fire-and-forget">5. UDP: fire and forget</a>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>When you open <code>https://picshare.example/feed</code>, your device first turns a name into an address (<strong>DNS</strong>), then sends packets towards that address hop by hop (<strong>IP</strong>), and finally gets a reliable, ordered byte stream over those unreliable packets (<strong>TCP</strong>), or skips that guarantee when speed matters more (<strong>UDP</strong>). This post walks through that journey one layer at a time. Every later networking post (TLS, load balancers, container networks, VPCs) builds on it.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>Networks are layered.</strong> Each layer adds its own header and trusts the layer below. A full-size Ethernet frame carries 1,448 bytes of your data inside 70 bytes of headers.</li>
+<li><strong>DNS turns names into IP addresses</strong> through a chain of resolver → root → TLD → authoritative server, and caches each answer for its TTL.</li>
+<li><strong>IP is best effort.</strong> It routes each packet independently. Packets may be lost, duplicated or arrive out of order.</li>
+<li><strong>TCP buys reliability with round trips.</strong> That means a handshake before any data, then sequence numbers, acknowledgements and slow start. Distance (RTT) dominates how fast it feels.</li>
+<li><strong>UDP is just "IP plus ports".</strong> It has no handshake and no retries, which suits DNS, voice, games and QUIC.</li>
+</ol>
+<p><strong>Memory hook: "Name, Route, Reliable, or Raw."</strong> DNS finds the name, IP routes it, TCP makes it reliable, UDP sends it raw.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Network &amp; Communication › Networking Basics (post 1 of 5).</p>
+<p><strong>Prerequisites:</strong> <a href="../../../fundamentals/thinking/what-is-system-design/">What is System Design?</a>, especially latency percentiles.</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare (our running photo-sharing app) has users in Kolkata, and its servers run in one of two places: <strong>Mumbai</strong> or <strong>Virginia, USA</strong>. The product team asks a simple question: <em>"Why does the feed take one second to load in Kolkata when the server answers in 20 ms?"</em></p>
+<p>The answer lives entirely in the network. Before the server even sees the request, the phone must:</p>
+<ol>
+<li>find out which IP address <code>picshare.example</code> means,</li>
+<li>get packets across a dozen routers it doesn't control,</li>
+<li>set up a connection that survives lost packets, and</li>
+<li>(next post) set up encryption.</li>
+</ol>
+<p>Each step costs <strong>round trips</strong>, and a round trip to Virginia costs about 10 times more than one to Mumbai. To design anything that talks over a network, and that's everything, you need to know which steps exist and what each one costs.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["One giant protocol for everything"] -- "Impossible to change one part without breaking the rest" --&gt; B["1. Layers &amp; encapsulation"]
+    B -- "Layers can carry data, but humans use names, not numbers" --&gt; C["2. DNS: names to addresses"]
+    C -- "An address alone doesn't get a packet there" --&gt; D["3. IP: addressing &amp; routing"]
+    D -- "Best effort: packets get lost, duplicated, reordered" --&gt; E["4. TCP: reliable byte stream"]
+    E -- "Handshakes and strict ordering cost latency" --&gt; F["5. UDP: fire and forget"]
+    F -- "Nothing is encrypted; anyone on the path can read it" --&gt; G["&lt;span style='color:#fff'&gt;Next post: HTTP, TLS &amp; mTLS&lt;/span&gt;"]
+    style G fill:#3c5ac8</code></pre>
+<h2 id="1-layers-and-encapsulation">1. Layers and encapsulation<a class="headerlink" href="#1-layers-and-encapsulation" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Sending a photo involves voltages on copper, radio waves, routing across continents, retransmitting lost data and the HTTP format. One protocol handling all of that would be impossible to build or change. Layers let each problem be solved once, by its own protocol.</p>
+</div>
+<p>The internet is built as a <strong>stack of layers</strong>. Each layer offers a service to the layer above and uses the service of the layer below. Two models describe the stack:</p>
+<table>
+<thead>
+<tr>
+<th>OSI model (ISO/IEC 7498-1) [1]</th>
+<th>TCP/IP model (RFC 1122) [2]</th>
+<th>Unit of data</th>
+<th>Example protocols</th>
+<th>Address used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 Application, 6 Presentation, 5 Session</td>
+<td>Application</td>
+<td>message</td>
+<td>HTTP, DNS, TLS*, SSH</td>
+<td>names, URLs</td>
+</tr>
+<tr>
+<td>4 Transport</td>
+<td>Transport</td>
+<td>segment (TCP) / datagram (UDP)</td>
+<td>TCP, UDP, QUIC</td>
+<td><strong>port</strong></td>
+</tr>
+<tr>
+<td>3 Network</td>
+<td>Internet</td>
+<td>packet</td>
+<td>IPv4, IPv6, ICMP</td>
+<td><strong>IP address</strong></td>
+</tr>
+<tr>
+<td>2 Data link, 1 Physical</td>
+<td>Link</td>
+<td>frame / bits</td>
+<td>Ethernet, Wi-Fi</td>
+<td><strong>MAC address</strong></td>
+</tr>
+</tbody>
+</table>
+<p>*TLS sits between transport and application. People argue about whether to call it layer 5, 6 or 7. In practice, "L4" means TCP/UDP and "L7" means HTTP. That's the vocabulary load balancers use (L4 vs L7 load balancing).</p>
+<details class="note">
+<summary>OSI or TCP/IP: which one should I use?</summary>
+<p>The internet actually runs on the 4-layer <strong>TCP/IP</strong> model. The 7-layer <strong>OSI</strong> model is a reference model from the ISO that never won as a protocol suite, but its <em>numbering</em> won as vocabulary: "L2 switch", "L3 router", "L4 load balancer", "L7 firewall". Learn the TCP/IP layers to understand how things work, and the OSI numbers to understand what people say.</p>
+</details>
+<h3 id="11-encapsulation-every-layer-adds-a-header">1.1 Encapsulation: every layer adds a header<a class="headerlink" href="#11-encapsulation-every-layer-adds-a-header" title="Permanent link">&para;</a></h3>
+<p>As data goes down the stack, each layer wraps it in its own <strong>header</strong> (and sometimes a trailer). This is <strong>encapsulation</strong>. On the receiving side, each layer strips its header and hands the rest up.</p>
+<figure>
+  <img alt="Four rows showing HTTP data wrapped by a TCP header, then an IP header, then an Ethernet header and trailer" src="../img/encapsulation.svg" width="720" />
+<br />
+<figcaption>Encapsulation of one full-size TCP segment. Each layer reads only its own header, so routers look at the IP header and switches look at the Ethernet header.</figcaption>
+</figure>
+<div class="admonition example">
+<p class="admonition-title">Worked example: how much of the wire is your data?</p>
+<p>Ethernet's standard <strong>MTU</strong> (maximum transmission unit) is 1,500 bytes for the IP packet. Our capture later in this post shows Linux using TCP timestamps, which add 12 bytes of options:</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP header</td>
+<td>20</td>
+</tr>
+<tr>
+<td>TCP header + timestamp options</td>
+<td>20 + 12 = 32</td>
+</tr>
+<tr>
+<td><strong>Payload</strong> (MTU − IP − TCP = 1,500 − 20 − 32)</td>
+<td><strong>1,448</strong></td>
+</tr>
+<tr>
+<td>Ethernet header + FCS trailer</td>
+<td>14 + 4 = 18</td>
+</tr>
+<tr>
+<td>Total frame</td>
+<td>1,518</td>
+</tr>
+</tbody>
+</table>
+<p>Efficiency = 1,448 ÷ 1,518 = <strong>95.4%</strong>. Now consider a tiny message, a 20-byte "like" event: 20 ÷ (20 + 70) = <strong>22%</strong>. This is why chatty protocols with many tiny messages waste bandwidth, and why systems <strong>batch</strong> small writes.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Layers move bytes between machines that know each other's <strong>numeric addresses</strong>. But people (and config files) use names like <code>picshare.example</code>, and the server's address may change when it moves or scales.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>The <strong>Domain Name System</strong> gives the internet a distributed phone book that maps names to addresses.</p>
+</div>
+<h2 id="2-dns-turning-names-into-addresses">2. DNS: turning names into addresses<a class="headerlink" href="#2-dns-turning-names-into-addresses" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Names are stable and human-friendly. IP addresses change when servers move, scale or fail over. DNS lets you change the address behind a name without changing any client, and it's also the first tool for steering users to the nearest region.</p>
+</div>
+<p>The <strong>Domain Name System</strong> (RFC 1034 and RFC 1035 [3][4]) is a hierarchical, distributed database. No single server knows every name. Instead, each level knows who is responsible for the level below:</p>
+<ul>
+<li><strong>Root servers</strong> (<code>.</code>) know who runs each top-level domain. There are 13 root server identities (a to m), each served by many machines worldwide through anycast.</li>
+<li><strong>TLD servers</strong> (<code>.com</code>, <code>.in</code>, <code>.example</code>) know who is authoritative for each domain under them.</li>
+<li><strong>Authoritative servers</strong> for <code>picshare.example</code> hold its actual records.</li>
+<li>A <strong>recursive resolver</strong> (your ISP's, or a public one such as 1.1.1.1 or 8.8.8.8) does the walking on your behalf and <strong>caches</strong> answers.</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser / OS
+    participant R as Recursive resolver
+    participant Root as Root server (.)
+    participant T as TLD server (.example)
+    participant A as Authoritative (picshare.example)
+    B-&gt;&gt;R: A record for picshare.example?
+    R-&gt;&gt;Root: picshare.example?
+    Root--&gt;&gt;R: Ask the .example TLD servers
+    R-&gt;&gt;T: picshare.example?
+    T--&gt;&gt;R: Ask ns1.picshare.example
+    R-&gt;&gt;A: picshare.example?
+    A--&gt;&gt;R: A 203.0.113.10, TTL 300
+    R--&gt;&gt;B: A 203.0.113.10 (cached for 300 s)</code></pre>
+<h3 id="21-records-youll-use-in-designs">2.1 Records you'll use in designs<a class="headerlink" href="#21-records-youll-use-in-designs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Maps</th>
+<th>Design use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>AAAA</code></td>
+<td>name → IPv4 / IPv6 address</td>
+<td>Point <code>picshare.example</code> at a load balancer</td>
+</tr>
+<tr>
+<td><code>CNAME</code></td>
+<td>name → another name</td>
+<td><code>cdn.picshare.example</code> → the CDN provider's hostname</td>
+</tr>
+<tr>
+<td><code>MX</code></td>
+<td>domain → mail server</td>
+<td>Email delivery</td>
+</tr>
+<tr>
+<td><code>TXT</code></td>
+<td>name → free text</td>
+<td>Domain ownership proofs, SPF/DKIM</td>
+</tr>
+<tr>
+<td><code>NS</code></td>
+<td>domain → its name servers</td>
+<td>Delegation (how the hierarchy is walked)</td>
+</tr>
+<tr>
+<td><code>SRV</code></td>
+<td>service → host + port</td>
+<td>Service discovery (used inside Kubernetes)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-ttl-the-caching-trade-off">2.2 TTL: the caching trade-off<a class="headerlink" href="#22-ttl-the-caching-trade-off" title="Permanent link">&para;</a></h3>
+<p>Every record has a <strong>TTL</strong> (time to live) in seconds. Resolvers and clients cache the answer for that long.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: choosing a TTL for a failover</p>
+<p>PicShare's load balancer IP must change if the Mumbai region fails. The resolver sees 50,000 lookups a minute for <code>picshare.example</code>.</p>
+<table>
+<thead>
+<tr>
+<th>TTL</th>
+<th>Queries reaching the authoritative server</th>
+<th>Worst-case time until all clients see the new IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>86,400 s (1 day)</td>
+<td>about 1 per resolver per day</td>
+<td><strong>up to 24 hours</strong></td>
+</tr>
+<tr>
+<td>300 s (5 min)</td>
+<td>about 1 per resolver per 5 min</td>
+<td><strong>up to 5 minutes</strong> (plus clients that ignore TTLs)</td>
+</tr>
+<tr>
+<td>30 s</td>
+<td>about 1 per resolver per 30 s</td>
+<td>up to 30 s, but 10× more DNS load than 300 s</td>
+</tr>
+</tbody>
+</table>
+<p>A short TTL gives faster failover, while a long TTL gives fewer lookups and faster page loads. Many teams use <strong>60–300 s</strong> for records they may need to move, and long TTLs for records that never change.</p>
+</div>
+<p>DNS normally uses <strong>UDP port 53</strong> because one small question and one small answer fit in one datagram each. It falls back to <strong>TCP</strong> for large responses and zone transfers (RFC 7766 [5]). Modern clients can also send DNS over HTTPS (DoH, RFC 8484) for privacy.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>DNS hands you <code>203.0.113.10</code>. But your phone isn't directly connected to that machine. There are a dozen networks in between, owned by different companies. An address doesn't tell you <strong>how to get there</strong>.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>The <strong>Internet Protocol</strong> gives every packet a destination address and lets each router forward it one hop closer.</p>
+</div>
+<h2 id="3-ip-addressing-and-routing">3. IP: addressing and routing<a class="headerlink" href="#3-ip-addressing-and-routing" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>IP is the one protocol every device on the internet agrees on. Subnets, NAT and routing tables, all defined at this layer, are also what you configure when you design a VPC or a Kubernetes cluster network.</p>
+</div>
+<p>The <strong>Internet Protocol</strong> (IPv4: RFC 791 [6]; IPv6: RFC 8200) does two jobs:</p>
+<ol>
+<li><strong>Addressing.</strong> Every interface has an IP address. IPv4 addresses are 32 bits (about 4.3 billion), written as <code>203.0.113.10</code>. IPv6 addresses are 128 bits.</li>
+<li><strong>Routing.</strong> Each router looks only at the destination address, picks the best next hop from its <strong>routing table</strong>, and forwards the packet. No router knows the whole path.</li>
+</ol>
+<h3 id="31-subnets-and-cidr">3.1 Subnets and CIDR<a class="headerlink" href="#31-subnets-and-cidr" title="Permanent link">&para;</a></h3>
+<p>Addresses are grouped into <strong>subnets</strong> written in <strong>CIDR notation</strong>: <code>10.0.0.0/24</code> means "the first 24 bits are the network, the last 8 bits are hosts".</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: subnet sizes</p>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Host bits</th>
+<th>Addresses</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/32</code></td>
+<td>0</td>
+<td>1</td>
+<td>A single host (firewall rule)</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td>8</td>
+<td>2⁸ = 256</td>
+<td>One small subnet (254 usable after network + broadcast)</td>
+</tr>
+<tr>
+<td><code>/20</code></td>
+<td>12</td>
+<td>2¹² = 4,096</td>
+<td>A cloud subnet for a node group</td>
+</tr>
+<tr>
+<td><code>/16</code></td>
+<td>16</td>
+<td>2¹⁶ = 65,536</td>
+<td>A whole VPC or Kubernetes pod range</td>
+</tr>
+</tbody>
+</table>
+<p>A Kubernetes cluster that gives each node a <code>/24</code> for pods (up to 254 pods per node) and has 200 nodes needs 200 × 256 = 51,200 addresses, so a <code>/16</code> (65,536) fits, with room for about 56 more nodes.</p>
+</div>
+<p><strong>Private ranges</strong> (RFC 1918 [7]) such as <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code> aren't routed on the public internet. Your home network, your VPC and your pods use them. <strong>NAT</strong> (network address translation) rewrites private source addresses to a public one on the way out. That's how a whole office, or a whole Docker host, shares one public IP. We'll see Docker's NAT rules in the <a href="../../#networking">container networking</a> post.</p>
+<h3 id="32-talking-to-a-neighbour-arp">3.2 Talking to a neighbour: ARP<a class="headerlink" href="#32-talking-to-a-neighbour-arp" title="Permanent link">&para;</a></h3>
+<p>IP addresses route between networks, but on the final hop the frame must be sent to a <strong>MAC address</strong>. <strong>ARP</strong> (RFC 826 [8]) asks on the local network: "who has 10.0.0.2? Tell 10.0.0.1." The answer is cached in the neighbour table. In our lab (section 4), after one request the client's table showed:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>neigh
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">10.0.0.2 dev veth-c lladdr 82:dd:f3:35:55:a9 REACHABLE</span>
+</code></pre></div>
+<details class="note">
+<summary>How a packet crosses the internet: one hop at a time</summary>
+<p>For a packet from Kolkata to Virginia:</p>
+<ol>
+<li>Your phone sees the destination isn't on its subnet, so it sends the frame to its <strong>default gateway</strong> (the Wi-Fi router), found via ARP.</li>
+<li>Each router decrements the packet's <strong>TTL</strong> (hop limit) field, looks up the destination in its routing table, and forwards it out of the matching interface. Only the outer Ethernet header changes at each hop. The IP header's addresses stay the same (unless NAT rewrites them).</li>
+<li>Between organisations, routes are exchanged with <strong>BGP</strong> (Border Gateway Protocol). If BGP withdraws your routes, your servers become unreachable even if they're perfectly healthy. That's what happened in Facebook's 2021 outage (see the video below).</li>
+<li><code>traceroute</code> shows each hop by sending packets with TTL = 1, 2, 3, … and listening for the "time exceeded" replies.</li>
+</ol>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>IP is <strong>best effort</strong>. Routers drop packets when queues overflow, packets can take different paths and arrive out of order, and nothing tells the sender. A photo split into 340 packets would arrive with holes and in a scrambled order.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>TCP</strong> builds a reliable, ordered byte stream on top of unreliable packets, using sequence numbers, acknowledgements and retransmission.</p>
+</div>
+<h2 id="4-tcp-a-reliable-byte-stream">4. TCP: a reliable byte stream<a class="headerlink" href="#4-tcp-a-reliable-byte-stream" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>HTTP, database protocols, SSH and most APIs need every byte delivered once, in order. TCP is also where most of the network latency you can feel comes from, so you need to understand it to explain why far-away servers feel slow and how CDNs and connection reuse help.</p>
+</div>
+<p><strong>TCP</strong> (RFC 9293 [9]) gives applications a <strong>connection</strong>: a two-way stream of bytes identified by a <strong>4-tuple</strong> (source IP, source port, destination IP, destination port). It provides:</p>
+<ul>
+<li><strong>Reliability.</strong> Every byte has a sequence number. The receiver acknowledges what it got, and the sender retransmits what isn't acknowledged in time.</li>
+<li><strong>Ordering.</strong> The receiver reassembles bytes in sequence order before handing them to the application.</li>
+<li><strong>Flow control.</strong> The receiver advertises a <strong>window</strong> (how much it can buffer), so a fast sender can't overwhelm a slow receiver.</li>
+<li><strong>Congestion control.</strong> The sender limits how much is unacknowledged in flight, so it doesn't overwhelm the network. It starts small and grows (<strong>slow start</strong>).</li>
+</ul>
+<h3 id="41-the-three-way-handshake-captured-for-real">4.1 The three-way handshake, captured for real<a class="headerlink" href="#41-the-three-way-handshake-captured-for-real" title="Permanent link">&para;</a></h3>
+<p>To show this on a real system, we built two Linux network namespaces joined by a virtual cable (a veth pair, explained fully in the <a href="../../#networking">network devices</a> post), ran a web server in one, and captured a <code>curl</code> request with <code>tcpdump</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>server
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>veth-c<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>veth-s
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-c<span class="w"> </span>netns<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-s<span class="w"> </span>netns<span class="w"> </span>server
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.0.1/24<span class="w"> </span>dev<span class="w"> </span>veth-c
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>server<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.0.2/24<span class="w"> </span>dev<span class="w"> </span>veth-s
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-c<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>server<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-s<span class="w"> </span>up
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>server<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>veth-c<span class="w"> </span>-nn<span class="w"> </span>-S<span class="w"> </span><span class="s1">'tcp port 80'</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>curl<span class="w"> </span>http://10.0.0.2/feed
+</code></pre></div>
+<p>The capture (timestamps and some options trimmed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [S],  seq 3590031434, win 64240, options [mss 1460,...]
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [S.], seq 2143261941, ack 3590031435, win 65160
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [.],  ack 2143261942
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [P.], seq 3590031435:3590031510, length 75: GET /feed HTTP/1.1
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [.],  ack 3590031510
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [P.], seq 2143261942:2143262143, length 201: HTTP/1.0 200 OK
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [.],  ack 2143262143
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [P.], seq 2143262143:2143262166, length 23
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [.],  ack 2143262166
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [F.], seq 2143262166
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>10.0.0.1.46564 &gt; 10.0.0.2.80: Flags [F.], seq 3590031510, ack 2143262167
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>10.0.0.2.80 &gt; 10.0.0.1.46564: Flags [.],  ack 3590031511
+</code></pre></div>
+<p>Reading it line by line:</p>
+<table>
+<thead>
+<tr>
+<th>Lines</th>
+<th>What happens</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td><strong>SYN → SYN-ACK → ACK</strong>: the handshake</td>
+<td>Each side picks a random starting sequence number. Each ACK is "the next byte I expect" (3590031434 + 1).</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Client sends 75 bytes: the HTTP request</td>
+<td>Bytes 3590031435 to 3590031510</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Server acknowledges 3590031510</td>
+<td>"Got everything up to here"</td>
+</tr>
+<tr>
+<td>6–9</td>
+<td>Server sends the response headers (201 B) and body (23 B); client acks each</td>
+<td>The 23-byte body is our <code>{"photos":["p1","p2"]}</code> file</td>
+</tr>
+<tr>
+<td>10–12</td>
+<td><strong>FIN</strong> from each side, then a final ACK</td>
+<td>Connection closed</td>
+</tr>
+</tbody>
+</table>
+<p>The client's port <strong>46564</strong> was picked from Linux's <strong>ephemeral port range</strong> (32768 to 60999 by default). Notice that <strong>no data moves until the handshake finishes</strong>: that's one full round trip of pure waiting.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client (Kolkata)
+    participant S as Server
+    C-&gt;&gt;S: SYN
+    S--&gt;&gt;C: SYN-ACK
+    Note over C,S: 1 RTT spent before any data
+    C-&gt;&gt;S: ACK + GET /feed
+    S--&gt;&gt;C: 200 OK + data
+    Note over C,S: 2nd RTT: first byte of the response arrives</code></pre>
+<h3 id="42-why-distance-dominates-rtt-and-slow-start">4.2 Why distance dominates: RTT and slow start<a class="headerlink" href="#42-why-distance-dominates-rtt-and-slow-start" title="Permanent link">&para;</a></h3>
+<p>Light in optical fibre travels at about 200,000 km/s, roughly two-thirds of its speed in a vacuum. That sets a hard floor on the <strong>round-trip time (RTT)</strong>.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: Kolkata to Mumbai vs Kolkata to Virginia</p>
+<table>
+<thead>
+<tr>
+<th>Server in</th>
+<th>Distance (great circle)</th>
+<th>Minimum RTT = 2 × distance ÷ 200,000 km/s</th>
+<th>Typical real RTT*</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mumbai</td>
+<td>≈ 1,650 km</td>
+<td>2 × 1,650 ÷ 200,000 = <strong>16.5 ms</strong></td>
+<td>≈ 20–30 ms</td>
+</tr>
+<tr>
+<td>Virginia</td>
+<td>≈ 13,000 km</td>
+<td>2 × 13,000 ÷ 200,000 = <strong>130 ms</strong></td>
+<td>≈ 200 ms</td>
+</tr>
+</tbody>
+</table>
+<p>*Real cables don't follow great circles, and every router adds queueing delay. We'll use 17 ms and 200 ms below.</p>
+<p>Time to first byte for a new connection = TCP handshake (1 RTT) + request and response (1 RTT) = <strong>2 RTTs</strong>, before counting TLS (next post) and DNS:</p>
+<ul>
+<li>Mumbai: 2 × 17 = <strong>34 ms</strong></li>
+<li>Virginia: 2 × 200 = <strong>400 ms</strong></li>
+</ul>
+<p>No server optimisation can remove those 400 ms. Only <strong>moving the server closer</strong> (more regions, a CDN) or <strong>reusing connections</strong> (keep-alive, HTTP/2) can.</p>
+</div>
+<p><strong>Slow start</strong> makes distance hurt even more for bigger responses. A new connection may send only an <strong>initial congestion window</strong> of 10 segments (about 14.6 KB, RFC 6928 [10]) before waiting for acknowledgements. Each round trip, the window roughly doubles.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: downloading a 500 KB photo on a fresh connection</p>
+<p>500 KB ÷ 1,460 B per segment ≈ 343 segments.</p>
+<table>
+<thead>
+<tr>
+<th>RTT round</th>
+<th>Window (segments)</th>
+<th>Delivered so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>10 seg ≈ 15 KB</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20</td>
+<td>30 seg ≈ 44 KB</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40</td>
+<td>70 seg ≈ 102 KB</td>
+</tr>
+<tr>
+<td>4</td>
+<td>80</td>
+<td>150 seg ≈ 219 KB</td>
+</tr>
+<tr>
+<td>5</td>
+<td>160</td>
+<td>310 seg ≈ 453 KB</td>
+</tr>
+<tr>
+<td>6</td>
+<td>320</td>
+<td>630 seg, done (needs 343)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 RTTs</strong> of data transfer (ignoring loss): 6 × 17 ms ≈ <strong>0.1 s</strong> from Mumbai, but 6 × 200 ms ≈ <strong>1.2 s</strong> from Virginia. Same bandwidth, same server, 12× slower. This is the main reason <strong>CDNs</strong> exist: they put the photo a few milliseconds away from the user.</p>
+</div>
+<figure>
+  <img alt="Bar chart: data delivered after each round trip under TCP slow start, crossing 500 KB in round 6" src="../img/tcp-slow-start.svg" width="700" />
+<br />
+<figcaption>Slow start doubles the congestion window every round trip, so a 500 KB photo needs 6 RTTs on a new connection. The RTT, not the bandwidth, decides how long that takes.</figcaption>
+</figure>
+<details class="note">
+<summary>TIME_WAIT and ephemeral port exhaustion: a classic production incident</summary>
+<p>After closing, the side that sent the first FIN keeps the connection in <strong>TIME_WAIT</strong> (60 seconds on Linux) so that delayed packets can't confuse a new connection with the same 4-tuple.</p>
+<p>A service that opens a <strong>new</strong> connection for every call to the same backend (same destination IP and port) can only use each source port once per 60 s:</p>
+<div class="arithmatex">\[
+\frac{60{,}999 - 32{,}768 + 1}{60\text{ s}} = \frac{28{,}232}{60} \approx 470 \text{ new connections per second}
+\]</div>
+<p>Above that, <code>connect()</code> fails with "cannot assign requested address". The fixes are design fixes: <strong>connection pooling / keep-alive</strong> (reuse connections), more destination IPs, or a wider port range. That's why every database driver and HTTP client has a connection pool.</p>
+</details>
+<h3 id="43-head-of-line-blocking">4.3 Head-of-line blocking<a class="headerlink" href="#43-head-of-line-blocking" title="Permanent link">&para;</a></h3>
+<p>TCP delivers bytes <strong>strictly in order</strong>. If segment 5 of 100 is lost, segments 6 to 100 wait in the receiver's buffer until 5 is retransmitted, even if they belong to a different image. This <strong>head-of-line blocking</strong> matters when one connection carries many independent streams (HTTP/2), and it's a key motivation for QUIC.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>TCP's guarantees cost time: <strong>1 RTT</strong> of handshake before any data, slow start on every new connection, and head-of-line blocking when one packet is lost. For a DNS lookup (one question, one answer), a voice call (late audio is useless, so retransmitting it is pointless) or a game (only the latest position matters), these guarantees are pure overhead.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>UDP</strong> drops the guarantees and sends each message as one independent datagram.</p>
+</div>
+<h2 id="5-udp-fire-and-forget">5. UDP: fire and forget<a class="headerlink" href="#5-udp-fire-and-forget" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Some traffic values <strong>freshness over completeness</strong>, or does its own reliability more cleverly than TCP. UDP gives such applications direct access to IP, plus port numbers.</p>
+</div>
+<p><strong>UDP</strong> (RFC 768 [11]) adds just 8 bytes to IP: source port, destination port, length and checksum. There's no connection, no handshake, no acknowledgement, no ordering and no congestion control. Our lab sent one question and got one answer: two packets in total, versus twelve for the TCP request above:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>10.0.0.1.48522 &gt; 10.0.0.2.9999: UDP, length 19
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>10.0.0.2.9999 &gt; 10.0.0.1.48522: UDP, length 10
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection setup</td>
+<td>3-way handshake (1 RTT)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Reliable, ordered, no duplicates</td>
+<td>Best effort: may be lost, reordered, duplicated</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>Byte stream (no message boundaries)</td>
+<td>Datagrams (boundaries kept)</td>
+</tr>
+<tr>
+<td>Congestion control</td>
+<td>Built in</td>
+<td>None (the application must be polite)</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>20–60 B</td>
+<td>8 B</td>
+</tr>
+<tr>
+<td>Packets for one tiny request/response</td>
+<td>~10 (setup, data, acks, close)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td>HTTP/1.1, HTTP/2, databases, SSH, Kafka</td>
+<td>DNS, VoIP, video calls, games, DHCP, <strong>QUIC (HTTP/3)</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Worked example: why a video call uses UDP</p>
+<p>A video call sends a frame every 33 ms (30 frames per second). With a 200 ms RTT, a lost packet retransmitted by TCP would arrive at least 200 ms late, which is six frames after it was needed, and TCP would hold back every frame behind it until then. With UDP, the app simply skips the lost piece and shows the next frame. A glitch is better than a freeze.</p>
+</div>
+<p><strong>QUIC</strong> (RFC 9000 [12]) shows the modern twist: it runs over UDP but re-implements reliability, congestion control and encryption <strong>per stream</strong> in user space. That removes TCP's head-of-line blocking and combines the transport and TLS handshakes. HTTP/3 runs on QUIC. We'll cover it in the next post.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Neither TCP nor UDP protects the data. Every router, Wi-Fi hotspot and ISP on the path can <strong>read and modify</strong> the bytes, including passwords and session cookies. They also can't prove that <code>203.0.113.10</code> is really PicShare and not an attacker who poisoned DNS.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>TLS</strong> adds encryption, integrity and server identity on top of TCP, and <strong>mTLS</strong> adds client identity too. HTTP versions 1.1, 2 and 3 change how requests share connections. Both are covered in the next post.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>Choose A when</th>
+<th>Choose B when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport</td>
+<td>TCP</td>
+<td>UDP (or QUIC over UDP)</td>
+<td>Every byte must arrive, in order</td>
+<td>Freshness beats completeness, or you need custom reliability</td>
+</tr>
+<tr>
+<td>DNS TTL</td>
+<td>Short (30–300 s)</td>
+<td>Long (hours to days)</td>
+<td>You need fast failover or traffic steering</td>
+<td>Records rarely change; you want fewer lookups</td>
+</tr>
+<tr>
+<td>Connections</td>
+<td>New per request</td>
+<td>Pooled / keep-alive</td>
+<td>Rare, one-off calls</td>
+<td>Frequent calls to the same backend (avoids handshakes and port exhaustion)</td>
+</tr>
+<tr>
+<td>Server location</td>
+<td>One region</td>
+<td>Many regions / CDN</td>
+<td>Users are concentrated near it</td>
+<td>Users are far away: RTT dominates latency</td>
+</tr>
+<tr>
+<td>Message size</td>
+<td>Many tiny messages</td>
+<td>Batched messages</td>
+<td>Low latency per event matters most</td>
+<td>Throughput and header overhead matter most</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. Walk me through what happens when you type a URL into the browser and press Enter.</summary>
+<p>1) The browser parses the URL and checks its caches. 2) <strong>DNS:</strong> the OS stub resolver asks a recursive resolver, which (if not cached) walks root → TLD → authoritative servers and returns an IP with a TTL. 3) <strong>TCP:</strong> the browser opens a connection to that IP on port 443 with a SYN, SYN-ACK, ACK handshake (1 RTT). 4) <strong>TLS:</strong> it negotiates encryption and verifies the server certificate (1 RTT with TLS 1.3). 5) <strong>HTTP:</strong> it sends <code>GET /…</code>. The request may pass through a CDN, load balancer and reverse proxy before reaching an app server, which may call caches and databases. 6) The response streams back, and TCP slow start limits how fast large responses arrive. 7) The browser parses the HTML and repeats this for every sub-resource, reusing connections where it can. Mention the RTT cost of each step for bonus points.</p>
+</details>
+<details class="question">
+<summary>Q2. Why does a request to a server 12,000 km away take at least ~120 ms, no matter how fast the server is?</summary>
+<p>Light in fibre travels at about 200,000 km/s, so one round trip over 12,000 km takes at least 2 × 12,000 ÷ 200,000 = 120 ms. A new HTTPS connection needs several round trips (TCP handshake, TLS handshake, request/response), so the floor is several hundred milliseconds. You can only reduce the number of round trips (connection reuse, TLS 1.3, QUIC, 0-RTT) or the distance (CDNs, edge regions).</p>
+</details>
+<details class="question">
+<summary>Q3. When would you choose UDP over TCP? Give two examples.</summary>
+<p>When late data is worthless or the application wants its own reliability scheme. <strong>Voice and video calls:</strong> a retransmitted audio packet arrives too late to play, and TCP's in-order delivery would freeze everything behind it. <strong>DNS:</strong> one small question and one small answer. A TCP handshake would triple the round trips, and the client can simply retry on timeout. Also <strong>QUIC/HTTP3</strong>, which builds its own per-stream reliability over UDP to avoid head-of-line blocking.</p>
+</details>
+<details class="question">
+<summary>Q4. Your service suddenly fails with 'cannot assign requested address' when calling a backend at 1,000 requests per second. What's happening?</summary>
+<p>Ephemeral port exhaustion. Each new outbound TCP connection to the same destination IP and port uses a source port, and after closing, the port sits in TIME_WAIT for 60 s. Linux's default range (32768 to 60999) gives 28,232 ports, so at most about 470 new connections per second to one destination. At 1,000 requests per second with a new connection each, ports run out. Fix: <strong>reuse connections</strong> (HTTP keep-alive, connection pooling). Secondary fixes: widen <code>ip_local_port_range</code> or add destination IPs.</p>
+</details>
+<details class="question">
+<summary>Q5. You need to move PicShare's API to a new IP address with less than 5 minutes of impact. How does DNS affect your plan?</summary>
+<p>Days before the move, <strong>lower the TTL</strong> of the record (for example from 86,400 s to 60 s) and wait at least one old TTL so caches pick up the short value. Then switch the record. Most clients follow within about 60 s. Keep the old IP serving (or redirecting) for a while, because some clients and resolvers ignore TTLs. After the move, raise the TTL again. Better still, put a load balancer or anycast address in front so the public IP never has to change.</p>
+</details>
+<details class="question">
+<summary>Q6. What's the difference between an L4 and an L7 load balancer, in terms of the layers?</summary>
+<p>An <strong>L4</strong> load balancer works with TCP/UDP: it sees IPs and ports and forwards whole connections without reading their contents. It's fast and protocol-agnostic, but can't route by URL or header. An <strong>L7</strong> load balancer terminates the connection and reads HTTP: it can route <code>/api</code> and <code>/images</code> differently, add headers, retry, and terminate TLS, at the cost of more CPU and of seeing (decrypting) the traffic. This is covered fully in the Traffic Management chapter.</p>
+</details>
+<details class="question">
+<summary>Q7. A 1,500-byte MTU path carries a stream of 100-byte messages over TCP. Estimate the header overhead and suggest a fix.</summary>
+<p>Per packet: 20 B IP + 32 B TCP (with timestamps) = 52 B of IP/TCP headers, plus 18 B of Ethernet = 70 B. Efficiency = 100 ÷ (100 + 70) ≈ <strong>59%</strong>, so 41% of the bandwidth is headers, and each packet also costs CPU. Fix: <strong>batch</strong> messages (Kafka producers batch records; Nagle's algorithm coalesces small writes) or compress them. That trades a little latency for much higher throughput.</p>
+</details>
+<details class="question">
+<summary>Q8. What is head-of-line blocking, and how does HTTP/3 avoid it?</summary>
+<p>TCP delivers bytes strictly in order, so one lost segment stalls every byte behind it, even bytes belonging to unrelated requests multiplexed on the same connection (HTTP/2). HTTP/3 runs on <strong>QUIC</strong> over UDP, where each stream has its own ordering and loss recovery. A lost packet only delays the stream it belongs to.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=rPoalUa4m8E">
+  <img src="https://img.youtube.com/vi/rPoalUa4m8E/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">The Internet Protocol</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">Walks through the IP header byte by byte using real captured packets, as in section 3.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=F27PLin3TV0">
+  <img src="https://img.youtube.com/vi/F27PLin3TV0/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">TCP connection walkthrough</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">A packet-by-packet walk through a real TCP connection, the same handshake, data and close we captured in section 4.1.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=mpQZVYPuDGU">
+  <img src="https://img.youtube.com/vi/mpQZVYPuDGU/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">How a DNS Server (Domain Name System) works</span>
+    <span class="video-card__meta">PowerCert Animated Videos · YouTube</span>
+    <span class="video-card__text">An animated tour of the resolver → root → TLD → authoritative walk from section 2.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=-wMU8vmfaYo">
+  <img src="https://img.youtube.com/vi/-wMU8vmfaYo/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">Why was Facebook down for five hours?</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">How a BGP change made Facebook's DNS servers unreachable: routing and DNS failing together at global scale.</span>
+  </span>
+</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>ISO/IEC 7498-1:1994, <em>Information technology: Open Systems Interconnection: Basic Reference Model</em>.</li>
+<li>R. Braden (ed.), RFC 1122, "Requirements for Internet Hosts: Communication Layers", 1989. <a href="https://www.rfc-editor.org/rfc/rfc1122">rfc-editor.org</a></li>
+<li>P. Mockapetris, RFC 1034, "Domain Names: Concepts and Facilities", 1987. <a href="https://www.rfc-editor.org/rfc/rfc1034">rfc-editor.org</a></li>
+<li>P. Mockapetris, RFC 1035, "Domain Names: Implementation and Specification", 1987. <a href="https://www.rfc-editor.org/rfc/rfc1035">rfc-editor.org</a></li>
+<li>J. Dickinson et al., RFC 7766, "DNS Transport over TCP: Implementation Requirements", 2016. <a href="https://www.rfc-editor.org/rfc/rfc7766">rfc-editor.org</a></li>
+<li>J. Postel, RFC 791, "Internet Protocol", 1981. <a href="https://www.rfc-editor.org/rfc/rfc791">rfc-editor.org</a></li>
+<li>Y. Rekhter et al., RFC 1918, "Address Allocation for Private Internets", 1996. <a href="https://www.rfc-editor.org/rfc/rfc1918">rfc-editor.org</a></li>
+<li>D. Plummer, RFC 826, "An Ethernet Address Resolution Protocol", 1982. <a href="https://www.rfc-editor.org/rfc/rfc826">rfc-editor.org</a></li>
+<li>W. Eddy (ed.), RFC 9293, "Transmission Control Protocol (TCP)", 2022. <a href="https://www.rfc-editor.org/rfc/rfc9293">rfc-editor.org</a></li>
+<li>J. Chu et al., RFC 6928, "Increasing TCP's Initial Window", 2013. <a href="https://www.rfc-editor.org/rfc/rfc6928">rfc-editor.org</a></li>
+<li>J. Postel, RFC 768, "User Datagram Protocol", 1980. <a href="https://www.rfc-editor.org/rfc/rfc768">rfc-editor.org</a></li>
+<li>J. Iyengar and M. Thomson (eds.), RFC 9000, "QUIC: A UDP-Based Multiplexed and Secure Transport", 2021. <a href="https://www.rfc-editor.org/rfc/rfc9000">rfc-editor.org</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Pillar 3: Network &amp; Communication">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Pillar 3: Network & Communication
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../layers/" class="md-footer__link md-footer__link--next" aria-label="Next: Add-on Layers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Add-on Layers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>
