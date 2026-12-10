@@ -1,0 +1,2731 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/storage/files-search/block-file-storage/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../../../network/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../">Storage</a></li>
+        
+          <li><a href="../../../network/">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Files, Objects & Search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Files, Objects & Search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-the-three-access-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First, the three access styles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-das-the-disk-inside-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. DAS: the disk inside the server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-san-block-storage-over-a-dedicated-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SAN: block storage over a dedicated network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-iscsi-block-storage-over-tcpip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. iSCSI: block storage over TCP/IP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. iSCSI: block storage over TCP/IP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-an-iscsi-target-a-login-and-lun-masking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: an iSCSI target, a login, and LUN masking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-lab-why-one-block-device-means-one-writer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Lab: why one block device means one writer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-nas-with-nfs-shared-files-for-linux-and-unix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. NAS with NFS: shared files for Linux and Unix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. NAS with NFS: shared files for Linux and Unix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-lab-an-nfs-server-and-whats-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Lab: an NFS server and what's on the wire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-lab-secsys-trusts-whatever-uid-the-client-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Lab: sec=sys trusts whatever UID the client claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nas-with-smb-shared-files-for-windows-and-everyone-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. NAS with SMB: shared files for Windows (and everyone else)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. NAS with SMB: shared files for Windows (and everyone else)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-lab-a-samba-share-a-login-and-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Lab: a Samba share, a login, and encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cloud-volumes-and-kubernetes-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cloud volumes and Kubernetes storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cloud volumes and Kubernetes storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cloud-equivalents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Cloud equivalents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-kubernetes-pv-pvc-storageclass-and-csi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Kubernetes: PV, PVC, StorageClass and CSI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together-picshares-storage-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together: PicShare's storage map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../network/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/http-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/network-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/container-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/cloud-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking: VPCs, Subnets & Private Connectivity
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Security & Identity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Security & Identity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../layers/security/identity-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Authentication: LDAP, SAML, OIDC & Kerberos
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../layers/security/authorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization: OAuth 2.0, JWT, RBAC & ABAC
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-the-three-access-styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First, the three access styles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-das-the-disk-inside-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. DAS: the disk inside the server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-san-block-storage-over-a-dedicated-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SAN: block storage over a dedicated network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-iscsi-block-storage-over-tcpip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. iSCSI: block storage over TCP/IP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. iSCSI: block storage over TCP/IP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-an-iscsi-target-a-login-and-lun-masking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: an iSCSI target, a login, and LUN masking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-lab-why-one-block-device-means-one-writer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Lab: why one block device means one writer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-nas-with-nfs-shared-files-for-linux-and-unix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. NAS with NFS: shared files for Linux and Unix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. NAS with NFS: shared files for Linux and Unix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-lab-an-nfs-server-and-whats-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Lab: an NFS server and what's on the wire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-lab-secsys-trusts-whatever-uid-the-client-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Lab: sec=sys trusts whatever UID the client claims
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nas-with-smb-shared-files-for-windows-and-everyone-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. NAS with SMB: shared files for Windows (and everyone else)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. NAS with SMB: shared files for Windows (and everyone else)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-lab-a-samba-share-a-login-and-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Lab: a Samba share, a login, and encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-cloud-volumes-and-kubernetes-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Cloud volumes and Kubernetes storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Cloud volumes and Kubernetes storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cloud-equivalents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Cloud equivalents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-kubernetes-pv-pvc-storageclass-and-csi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Kubernetes: PV, PVC, StorageClass and CSI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together-picshares-storage-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together: PicShare's storage map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 2: Storage</a><span class="post-crumb__sep">›</span>
+        <span>4. Files, Objects & Search</span>
+      </div>
+    
+    <h1 class="post-title">Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 24 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+                <ul>
+                  
+                    <li><a href="#first-the-three-access-styles">First, the three access styles</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#1-das-the-disk-inside-the-server">1. DAS: the disk inside the server</a>
+              
+            </li>
+          
+            <li>
+              <a href="#2-san-block-storage-over-a-dedicated-network">2. SAN: block storage over a dedicated network</a>
+              
+            </li>
+          
+            <li>
+              <a href="#3-iscsi-block-storage-over-tcpip">3. iSCSI: block storage over TCP/IP</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-lab-an-iscsi-target-a-login-and-lun-masking">3.1 Lab: an iSCSI target, a login, and LUN masking</a></li>
+                  
+                    <li><a href="#32-lab-why-one-block-device-means-one-writer">3.2 Lab: why one block device means one writer</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-nas-with-nfs-shared-files-for-linux-and-unix">4. NAS with NFS: shared files for Linux and Unix</a>
+              
+                <ul>
+                  
+                    <li><a href="#41-lab-an-nfs-server-and-whats-on-the-wire">4.1 Lab: an NFS server and what's on the wire</a></li>
+                  
+                    <li><a href="#42-lab-secsys-trusts-whatever-uid-the-client-claims">4.2 Lab: sec=sys trusts whatever UID the client claims</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#5-nas-with-smb-shared-files-for-windows-and-everyone-else">5. NAS with SMB: shared files for Windows (and everyone else)</a>
+              
+                <ul>
+                  
+                    <li><a href="#51-lab-a-samba-share-a-login-and-encryption">5.1 Lab: a Samba share, a login, and encryption</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#6-cloud-volumes-and-kubernetes-storage">6. Cloud volumes and Kubernetes storage</a>
+              
+                <ul>
+                  
+                    <li><a href="#61-cloud-equivalents">6.1 Cloud equivalents</a></li>
+                  
+                    <li><a href="#62-kubernetes-pv-pvc-storageclass-and-csi">6.2 Kubernetes: PV, PVC, StorageClass and CSI</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#putting-it-together-picshares-storage-map">Putting it together: PicShare's storage map</a>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>Every database, VM and container eventually writes bytes to a disk. The real question is <strong>who owns the file system</strong>: the server that runs the application (<strong>block storage</strong>) or a separate file server that many machines share (<strong>file storage</strong>). This post follows how storage moved out of the server box: local disks, Fibre Channel SANs, iSCSI over ordinary Ethernet, NFS and SMB file shares, and finally EBS, EFS and Kubernetes volumes. Each step is backed by a real lab: an iSCSI target, an NFS server and an SMB server, built and captured with tcpdump.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>Block vs file is about where the file system lives.</strong> Block (DAS, SAN, iSCSI, EBS): the host formats a raw disk and owns the file system. File (NAS, NFS, SMB, EFS): the server owns it, and clients ask for files by name.</li>
+<li><strong>A block device has one writer.</strong> Two hosts mounting the same ext4/XFS LUN silently destroy data. Our lab lost 50 files with a clean <code>fsck</code>. Sharing a LUN needs a cluster file system (GFS2, OCFS2, VMFS) or a database that coordinates itself.</li>
+<li><strong>iSCSI = SCSI commands inside TCP (port 3260).</strong> Same block semantics as a SAN, on normal Ethernet. Fibre Channel is the dedicated, lossless, more expensive alternative, and NVMe over Fabrics is the modern successor.</li>
+<li><strong>NFS for Linux/Unix (port 2049), SMB for Windows (port 445).</strong> NFS with <code>sec=sys</code> trusts the UID the client claims, so use Kerberos (<code>sec=krb5p</code>) or trusted networks. SMB authenticates users (NTLM or Kerberos) and SMB 3.x encrypts. Disable SMB1.</li>
+<li><strong>In the cloud and Kubernetes:</strong> EBS-like block volumes are <code>ReadWriteOnce</code> and tied to one zone. EFS/FSx file shares are <code>ReadWriteMany</code>. CSI drivers plug both into PVCs.</li>
+</ol>
+<p><strong>Memory hook: "Block gives you a disk, file gives you a folder. One disk, one writer. NFS trusts the UID, SMB checks the user."</strong></p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Storage › Files, Objects &amp; Search (post 1 of 3).</p>
+<p><strong>Prerequisites:</strong> <a href="../../../network/networking/network-devices/">Network Devices</a> (VLANs, switching) and <a href="../../../layers/security/identity-authentication/">Identity &amp; Authentication</a> (Kerberos).</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare's infrastructure has three storage needs that look similar but aren't:</p>
+<ul>
+<li><strong>PostgreSQL</strong> needs a fast disk with low, predictable latency: about <strong>4,000 random 8 KB writes per second</strong> at peak, and it must survive a server failure.</li>
+<li><strong>20 transcoding workers</strong> read uploads from a shared folder and write resized images back. Any worker must see any file.</li>
+<li>The <strong>marketing team</strong> (Windows laptops) needs a shared drive with per-user permissions from Active Directory.</li>
+</ul>
+<p>And all of it is moving to <strong>Kubernetes on AWS</strong>. Each need maps to a different storage family:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["1. DAS: disk inside the server"] -- "Capacity stranded per server; data dies or is stuck with the box" --&gt; B["2. SAN: Fibre Channel disk arrays"]
+    B -- "Dedicated fabric, HBAs and skills: expensive" --&gt; C["3. iSCSI: block over Ethernet"]
+    C -- "One writer per disk; hosts can't share files" --&gt; D["4. NAS with NFS"]
+    D -- "Trusts client UIDs; Windows users and ACLs need more" --&gt; E["5. NAS with SMB"]
+    E -- "Appliances in one data centre; cloud and pods need APIs" --&gt; F["6. Cloud volumes and Kubernetes CSI"]
+    F -- "Shared file systems don't scale to billions of files over the internet" --&gt; G["&lt;span style='color:#fff'&gt;Next: Object Storage&lt;/span&gt;"]
+    style G fill:#3c5ac8</code></pre>
+<h3 id="first-the-three-access-styles">First, the three access styles<a class="headerlink" href="#first-the-three-access-styles" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>You ask for</th>
+<th>Who owns the file system</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block</strong></td>
+<td>"Read 8 blocks at block address 33112"</td>
+<td>The <strong>client host</strong></td>
+<td>Local NVMe, SAN LUN, iSCSI, EBS</td>
+</tr>
+<tr>
+<td><strong>File</strong></td>
+<td>"Open <code>/photos/goa.jpg</code>, read 4 KB at offset 0"</td>
+<td>The <strong>storage server</strong></td>
+<td>NFS, SMB, EFS, FSx</td>
+</tr>
+<tr>
+<td><strong>Object</strong></td>
+<td>"GET <code>photos/goa.jpg</code>" (whole object, over HTTP)</td>
+<td>The <strong>object store</strong> (flat keys, no directories)</td>
+<td>S3, GCS, Ceph RGW (<a href="../../#files-search">next post</a>)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+  <img alt="Three columns DAS, SAN, NAS showing an application, the file system and the disk; in DAS and SAN the file system is on the host, in NAS it is on the NAS server" src="../img/das-san-nas.svg" width="740" />
+<br />
+<figcaption>The one question that separates block from file: which machine runs the file system?</figcaption>
+</figure>
+<h2 id="1-das-the-disk-inside-the-server">1. DAS: the disk inside the server<a class="headerlink" href="#1-das-the-disk-inside-the-server" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>The simplest possible option. <strong>Direct-attached storage (DAS)</strong> is a disk connected to one server over SATA, SAS or NVMe (PCIe). There's no network in the path, so it's the fastest and cheapest per GB.</p>
+</div>
+<p>How it works. The OS sees a <strong>block device</strong> (<code>/dev/nvme0n1</code>, <code>/dev/sda</code>): an array of fixed-size blocks numbered from 0. It knows nothing about files. A <strong>file system</strong> (ext4, XFS) on top maps names to blocks.</p>
+<div class="admonition example">
+<p class="admonition-title">Lab: a file is just a block number</p>
+<p>I created a 256 MiB disk image, formatted it ext4, mounted it, wrote <code>hello</code> to <code>a.txt</code> and asked where it went:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>$ filefrag -v /mnt/blk/a.txt
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>File size of /mnt/blk/a.txt is 6 (1 block of 4096 bytes)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   0:        0..       0:       4139..      4139:      1:             last,eof
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>$ dd if=disk.img bs=4096 skip=4139 count=1 | head -c 6
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>hello
+</code></pre></div>
+<p>The file is <strong>block 4139</strong>: byte offset 4139 × 4,096 = 16,953,344. In 512-byte sectors that's address 4139 × 8 = <strong>33112</strong>, the number you'll see in the iSCSI section. The disk only ever sees "write block 4139". The idea of a file lives entirely in ext4 on the host.</p>
+</div>
+<p>Typical numbers: a data-centre NVMe SSD does hundreds of thousands of random 4 KB reads per second at around <strong>100 µs</strong>. A spinning disk does about 100–200 IOPS at 5–10 ms, because the head must physically seek.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<ul>
+<li><strong>Stranded capacity:</strong> server A's disks are 90% full while server B's are 10% full, and you can't lend space across the box.</li>
+<li><strong>Failure coupling:</strong> if the server's motherboard dies, the data is healthy but unreachable until someone moves the disks.</li>
+<li><strong>No live migration:</strong> a VM can't move to another host without copying its whole disk.</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Pull the disks out into a shared <strong>storage array</strong> and reach them over a network built for storage: the <strong>SAN</strong>.</p>
+</div>
+<h2 id="2-san-block-storage-over-a-dedicated-network">2. SAN: block storage over a dedicated network<a class="headerlink" href="#2-san-block-storage-over-a-dedicated-network" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Pool disks centrally, protect them with RAID and snapshots, and carve them into virtual disks for any server. If a server dies, another one attaches the same disk.</p>
+</div>
+<p>How it works. A <strong>storage area network (SAN)</strong> connects servers to a <strong>storage array</strong> through a dedicated fabric, classically <strong>Fibre Channel (FC)</strong>. Each server has a <strong>host bus adapter (HBA)</strong> identified by a <strong>WWPN</strong> (like a MAC address). The array exposes <strong>LUNs</strong> (logical unit numbers: virtual disks), and two access controls decide who sees what:</p>
+<ul>
+<li><strong>Zoning</strong> on the FC switches: which HBAs can talk to which array ports (like a VLAN).</li>
+<li><strong>LUN masking</strong> on the array: which initiators may see which LUN (like a firewall rule).</li>
+</ul>
+<p>The server still sees an ordinary block device and still runs its own file system on it. Fibre Channel is <strong>lossless by design</strong> (credit-based flow control, so frames aren't dropped under congestion) and runs at 8, 16, 32 or 64 Gbit/s per port. Servers usually connect through <strong>two independent fabrics</strong> (A and B), and <strong>multipathing</strong> (<code>dm-multipath</code> on Linux) combines the paths so a switch failure is invisible.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: what pooling buys</p>
+<p>PicShare's old setup: 20 servers × 4 TB local = 80 TB raw, of which only 28 TB is used, because each server was sized for its own peak. A SAN with <strong>40 TB</strong> usable, thin-provisioned, serves the same workloads with room to grow. That's half the disks, plus central snapshots and replication.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Cost and specialisation: separate FC switches, HBAs, optics, cabling and people who know zoning. And it's still <strong>block</strong>: a LUN can't be safely mounted read-write by two ordinary servers at once (section 3 shows what happens).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Carry the same SCSI commands over the <strong>TCP/IP Ethernet</strong> network you already have: <strong>iSCSI</strong>.</p>
+</div>
+<h2 id="3-iscsi-block-storage-over-tcpip">3. iSCSI: block storage over TCP/IP<a class="headerlink" href="#3-iscsi-block-storage-over-tcpip" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Most of the SAN's benefits without a second network: standard NICs, standard switches, routable IP.</p>
+</div>
+<p>How it works. <strong>iSCSI</strong> (RFC 7143 [1]) wraps SCSI commands and data in iSCSI <strong>PDUs</strong> carried over TCP, by default on <strong>port 3260</strong>. The client is the <strong>initiator</strong> and the storage server is the <strong>target</strong>. Both are named by <strong>IQNs</strong> such as <code>iqn.2026-12.example.picshare:db-lun</code> (year-month of domain ownership, reversed domain, then a free-form name).</p>
+<figure>
+  <img alt="Two stacks side by side: initiator with PostgreSQL, ext4, SCSI READ, iSCSI PDU, TCP; target with LUN, backing store, SCSI target, iSCSI PDU, TCP, joined by Ethernet" src="../img/iscsi-stack.svg" width="740" />
+<br />
+<figcaption>iSCSI swaps the cable, not the commands. The file system still runs on the initiator.</figcaption>
+</figure>
+<p>On Linux the usual tools are <code>targetcli</code> (kernel LIO target) or <code>tgtd</code> (user-space target) on the server, and <code>iscsiadm</code> (open-iscsi) on the client:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>iscsiadm<span class="w"> </span>-m<span class="w"> </span>discovery<span class="w"> </span>-t<span class="w"> </span>sendtargets<span class="w"> </span>-p<span class="w"> </span><span class="m">10</span>.0.5.20<span class="w">          </span><span class="c1"># ask the portal what targets exist</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>iscsiadm<span class="w"> </span>-m<span class="w"> </span>node<span class="w"> </span>-T<span class="w"> </span>iqn.2026-12.example.picshare:db-lun<span class="w"> </span>-l<span class="w">  </span><span class="c1"># log in: a new /dev/sdX appears</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>mkfs.xfs<span class="w"> </span>/dev/sdb<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mount<span class="w"> </span>/dev/sdb<span class="w"> </span>/var/lib/postgresql<span class="w">     </span><span class="c1"># from here on it's "a local disk"</span>
+</code></pre></div>
+<h3 id="31-lab-an-iscsi-target-a-login-and-lun-masking">3.1 Lab: an iSCSI target, a login, and LUN masking<a class="headerlink" href="#31-lab-an-iscsi-target-a-login-and-lun-masking" title="Permanent link">&para;</a></h3>
+<p>My lab kernel has no iSCSI modules, so I used <strong>user-space</strong> tools on both ends: <code>tgtd</code> as the target with a 1 GiB file as LUN 1, and <strong>libiscsi</strong>'s <code>iscsi-ls</code> / <code>iscsi-inq</code> / <code>iscsi-readcapacity16</code> as the initiator. The protocol on the wire is identical.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ iscsi-ls -i iqn.2026-12.example.picshare:app-node1 -s iscsi://127.0.0.1
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Target:iqn.2026-12.example.picshare:db-lun Portal:127.0.0.1:3260,1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Lun:0    Type:STORAGE_ARRAY_CONTROLLER
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Lun:1    Type:DIRECT_ACCESS (Size:1023M)
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>$ iscsi-readcapacity16 ... /1
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>RETURNED LOGICAL BLOCK ADDRESS:2097151
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>LOGICAL BLOCK LENGTH IN BYTES:512
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>Total size:1073741824
+</code></pre></div>
+<p>The target reports a plain SCSI disk: <strong>2,097,152 blocks × 512 bytes = 1 GiB</strong>. A tshark decode of the capture on port 3260 shows the session is pure SCSI after login:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> 4  iSCSI  Login Command
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> 6  iSCSI  Login Response (Success)
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>17  iSCSI  SCSI: Report LUNs LUN: 0x00
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>25  iSCSI  SCSI: Inquiry LUN: 0x00
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>29  iSCSI  SCSI: Test Unit Ready LUN: 0x01
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>33  iSCSI  SCSI: Read Capacity(10) LUN: 0x01
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>36  iSCSI  Logout Command (Close session)
+</code></pre></div>
+<p>Then I restricted the target to a single initiator name, which is iSCSI's version of LUN masking:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ tgtadm --lld iscsi --op bind --mode target --tid 1 -Q iqn.2026-12.example.picshare:app-node1
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>== app-node1:  Lun:1    Type:DIRECT_ACCESS (Size:1023M)
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>== app-node2:  Login Failed. Failed to log in to target. Status: Target not found(515)
+</code></pre></div>
+<p>An IQN is just a string the initiator <em>claims</em>, so production setups add <strong>CHAP</strong> authentication and put iSCSI on an isolated <strong>storage VLAN</strong>. iSCSI sends data in clear text unless you add IPsec.</p>
+<h3 id="32-lab-why-one-block-device-means-one-writer">3.2 Lab: why one block device means one writer<a class="headerlink" href="#32-lab-why-one-block-device-means-one-writer" title="Permanent link">&para;</a></h3>
+<p>What if two servers mount the same LUN read-write? I attached the same ext4 image through two loop devices (two "hosts", each with its own page cache), mounted both, and had each write 50 files:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>run 1: unmount A, then B  -&gt;  fromA: 0   fromB: 50   e2fsck: clean
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>run 2: unmount B, then A  -&gt;  fromA: 50  fromB: 0    e2fsck: clean
+</code></pre></div>
+<figure>
+  <img alt="Host A and Host B each with ext4 and its own page cache write to one shared LUN; depending on unmount order, one host's 50 files survive and the other's vanish" src="../img/double-mount.svg" width="740" />
+<br />
+<figcaption>Real result: whichever host flushes its metadata last wins, and fsck sees nothing wrong.</figcaption>
+</figure>
+<p>Each ext4 instance believes it owns the disk. It caches the inode bitmap and directory blocks in RAM and writes them back on unmount, overwriting the other host's metadata. <strong>Nothing crashed and no error was reported. 50 files were simply gone.</strong> AWS's EBS documentation says the same about Multi-Attach volumes: "standard file systems, such as XFS and EXT4, are not designed to be accessed simultaneously by multiple servers" [6].</p>
+<details class="note">
+<summary>When shared block access is legitimate</summary>
+<ul>
+<li><strong>Cluster file systems</strong> coordinate through a distributed lock manager: GFS2 and OCFS2 on Linux, VMFS on VMware, CSV on Windows.</li>
+<li><strong>Failover clusters</strong> (Pacemaker, Windows Failover Cluster) attach a LUN to several nodes but mount it on only one at a time, using <strong>SCSI-3 persistent reservations</strong> to fence the old owner.</li>
+<li><strong>Oracle RAC (ASM)</strong> and some databases manage shared raw devices themselves.</li>
+<li>ext4's optional <strong>MMP</strong> (multi-mount protection) feature makes a second mount fail instead of corrupting data. It's worth enabling on any shared-capable LUN.</li>
+</ul>
+</details>
+<details class="note">
+<summary>NVMe over Fabrics: the successor</summary>
+<p>SCSI was designed for spinning disks with one command queue. <strong>NVMe</strong> gives SSDs up to 64K queues of 64K commands each. <strong>NVMe over Fabrics (NVMe-oF)</strong> carries NVMe commands over RDMA (RoCE, InfiniBand), Fibre Channel (FC-NVMe) or plain TCP (<strong>NVMe/TCP</strong>), adding only a few microseconds of latency on top of the drive. New arrays and cloud block services are moving to it, and the block-vs-file ideas in this post don't change.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>The transcoding workers need to <strong>share files</strong>: worker 7 writes <code>goa_1080.jpg</code> and worker 12 must read it a second later. Block storage can't do that without a cluster file system, and every worker would need one.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Move the file system to the <strong>server</strong> and let clients ask for files by name: <strong>network-attached storage (NAS)</strong>, starting with <strong>NFS</strong>.</p>
+</div>
+<h2 id="4-nas-with-nfs-shared-files-for-linux-and-unix">4. NAS with NFS: shared files for Linux and Unix<a class="headerlink" href="#4-nas-with-nfs-shared-files-for-linux-and-unix" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Many machines reading and writing the same directory tree, with the server handling locking, permissions and consistency.</p>
+</div>
+<p>How it works. <strong>NFS</strong> (Network File System, from Sun in 1984) is a remote procedure call (RPC) protocol: <code>LOOKUP</code>, <code>OPEN</code>, <code>READ</code>, <code>WRITE</code>, <code>GETATTR</code>, <code>READDIR</code> and so on. The client kernel makes a remote directory look local (<code>mount -t nfs4 nas:/export /mnt/photos</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Spec</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NFSv3</strong></td>
+<td>RFC 1813 (1995)</td>
+<td>Stateless server, needs side protocols (rpcbind, mountd, NLM locking) on extra ports</td>
+</tr>
+<tr>
+<td><strong>NFSv4.0</strong></td>
+<td>RFC 7530 [2]</td>
+<td>Stateful, <strong>single port 2049</strong>, built-in locking, user@domain names, Kerberos via RPCSEC_GSS</td>
+</tr>
+<tr>
+<td><strong>NFSv4.1</strong></td>
+<td>RFC 8881 [3]</td>
+<td><strong>Sessions</strong> (exactly-once semantics) and <strong>pNFS</strong> (clients read data directly from multiple data servers)</td>
+</tr>
+<tr>
+<td><strong>NFSv4.2</strong></td>
+<td>RFC 7862</td>
+<td>Server-side copy, sparse files, labelled NFS for SELinux</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-lab-an-nfs-server-and-whats-on-the-wire">4.1 Lab: an NFS server and what's on the wire<a class="headerlink" href="#41-lab-an-nfs-server-and-whats-on-the-wire" title="Permanent link">&para;</a></h3>
+<p>I ran <strong>NFS-Ganesha</strong> (a user-space NFS server) exporting <code>/srv/nfs</code>, and the <strong>libnfs</strong> client tools. Reading a file over NFSv4 produced this exchange (tshark):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a> 8  V4 Call SETCLIENTID                        &lt;- client registers (v4.0; v4.1+ uses EXCHANGE_ID + sessions)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>12  V4 Call LOOKUP srv | LOOKUP nfs | LOOKUP photos   &lt;- one COMPOUND, three lookups, one round trip
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>14  V4 Call OPEN DH: 0xf29b2a16/beach.jpg
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>15  V4 Reply OPEN StateID: 0x94f4             &lt;- server now tracks this open file (stateful)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>20  V4 Call READ StateID: 0x9a03 Offset: 0 Len: 18
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>22  V4 Call CLOSE StateID: 0x9a03
+</code></pre></div>
+<p>Compare this with iSCSI: the client asks for <strong><code>beach.jpg</code> at offset 0</strong>, not block 4139. The server's own file system decides where the bytes live, which is why 20 workers can share it safely. NFSv4's <strong>COMPOUND</strong> bundles several operations into one round trip, which matters because every round trip costs latency (see the <a href="../../../network/networking/url-to-response/">RTT costs</a> in the networking path).</p>
+<p>Two more observations from the same lab:</p>
+<ul>
+<li>The file content (<code>beach photo bytes</code>) appears <strong>in clear text</strong> in the packet capture. NFS has no encryption unless you use <code>sec=krb5p</code> or a TLS tunnel.</li>
+<li>Ganesha logged <code>no usable keytab entry found in keytab /etc/krb5.keytab</code>. NFS's strong security is Kerberos (see the <a href="../../../layers/security/identity-authentication/#3-kerberos-tickets-instead-of-passwords">Kerberos section</a> of the identity post), and without a keytab only <code>sec=sys</code> is available.</li>
+</ul>
+<h3 id="42-lab-secsys-trusts-whatever-uid-the-client-claims">4.2 Lab: <code>sec=sys</code> trusts whatever UID the client claims<a class="headerlink" href="#42-lab-secsys-trusts-whatever-uid-the-client-claims" title="Permanent link">&para;</a></h3>
+<p>With the default <strong>AUTH_SYS</strong> (<code>sec=sys</code>), the client sends a numeric UID and GID with each call, and the server <strong>believes it</strong>. I created Priya's home directory (owner UID 1234, mode 700) and a private file, then read it with two different claimed identities:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>== as uid 5000:
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Failed to open file /payslip.pdf: NFS3ERR_ACCES(-13)
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>== claiming uid 1234:
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>secret
+</code></pre></div>
+<p>Nothing proved I was UID 1234. I just said so. Anyone with root on any allowed client machine can do the same. Defences, from weakest to strongest:</p>
+<ul>
+<li><strong>Export to specific hosts or subnets only</strong> (<code>/srv/nfs 10.0.8.0/24(rw)</code>), ideally on an isolated network.</li>
+<li><strong><code>root_squash</code></strong> (the default in Linux <code>exports</code>): maps client root to <code>nobody</code>. It stops <code>root</code> but not a spoofed UID 1234.</li>
+<li><strong><code>sec=krb5</code> / <code>krb5i</code> / <code>krb5p</code></strong>: Kerberos authentication, then integrity, then privacy (encryption). The only option where the server actually verifies the user.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Worked example: NFS for PicShare's transcoders</p>
+<p>20 workers each write 15 resized images per second, about 300 small files per second, and each create costs several metadata round trips (<code>LOOKUP</code>, <code>OPEN</code>, <code>WRITE</code>, <code>CLOSE</code>). At about <strong>1 ms</strong> per round trip to the NAS that's fine. At <strong>5,000 files per second</strong> in one directory, the metadata server becomes the bottleneck long before bandwidth does. That limit pushes PicShare's main photo store to object storage (<a href="../../#files-search">next post</a>).</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<ul>
+<li><strong>Weak default security</strong> (UID trust, clear text) and UID/GID numbers that must match across all clients, or NFSv4 ID mapping configured. Our libnfs client showed root-owned files as <code>65534</code> (<code>nobody</code>) for this reason.</li>
+<li><strong>Windows clients</strong> expect user-based authentication against Active Directory, rich NTFS ACLs, and SMB.</li>
+<li><strong>Close-to-open consistency:</strong> clients cache, so another client's write is only guaranteed visible after the writer closes the file and the reader opens it.</li>
+</ul>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>For Windows-centric environments: <strong>SMB</strong>.</p>
+</div>
+<h2 id="5-nas-with-smb-shared-files-for-windows-and-everyone-else">5. NAS with SMB: shared files for Windows (and everyone else)<a class="headerlink" href="#5-nas-with-smb-shared-files-for-windows-and-everyone-else" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>The marketing team's Windows laptops, Active Directory users, per-user NTFS permissions, and mapped drives (<code>\\files\marketing</code>).</p>
+</div>
+<p>How it works. <strong>SMB</strong> (Server Message Block; an old dialect was called CIFS) runs over TCP <strong>port 445</strong>. A session goes: <strong>negotiate</strong> a dialect → <strong>session setup</strong> (authenticate the <em>user</em> with NTLM or Kerberos) → <strong>tree connect</strong> to a share → open, read and write files. Linux servers speak it through <strong>Samba</strong>, and Linux clients mount it with <code>mount -t cifs</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Dialect</th>
+<th>Introduced with</th>
+<th>Key features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMB1</td>
+<td>1980s–90s</td>
+<td>Chatty, insecure. <strong>Disable it.</strong> WannaCry (2017) spread through an SMBv1 flaw (MS17-010).</td>
+</tr>
+<tr>
+<td>SMB 2.0 / 2.1</td>
+<td>Windows Vista / 7</td>
+<td>Far fewer commands, pipelining, larger reads and writes</td>
+</tr>
+<tr>
+<td><strong>SMB 3.0</strong></td>
+<td>Windows 8 / Server 2012</td>
+<td><strong>Encryption</strong>, <strong>multichannel</strong>, transparent failover, <strong>SMB Direct</strong> (RDMA) [4]</td>
+</tr>
+<tr>
+<td><strong>SMB 3.1.1</strong></td>
+<td>Windows 10 / Server 2016</td>
+<td><strong>Pre-authentication integrity</strong> (SHA-512 over the negotiation), AES-GCM encryption [4]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-lab-a-samba-share-a-login-and-encryption">5.1 Lab: a Samba share, a login, and encryption<a class="headerlink" href="#51-lab-a-samba-share-a-login-and-encryption" title="Permanent link">&para;</a></h3>
+<p>I ran Samba with one share, <code>marketing</code>, limited to user <code>priya</code>, with <code>smb encrypt = desired</code>, and connected with <code>smbclient</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>$ smbclient //127.0.0.1/marketing -U priya -m SMB3 -c 'put brief.docx; ls'
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  brief.docx                          A        9  Thu Dec 10 16:02:41 2026
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>== wrong password:  session setup failed: NT_STATUS_LOGON_FAILURE
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>== anonymous:       tree connect failed: NT_STATUS_ACCESS_DENIED
+</code></pre></div>
+<p>The tshark decode of port 445:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a> 4  Negotiate Protocol Request    dialects offered: 0x0202,0x0210,0x0300,0x0302,0x0311
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a> 6  Negotiate Protocol Response   dialect chosen:   0x0311   (SMB 3.1.1)
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a> 8  Session Setup Request, NTLMSSP_NEGOTIATE
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a> 9  Session Setup Response, STATUS_MORE_PROCESSING_REQUIRED, NTLMSSP_CHALLENGE
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>10  Session Setup Request, NTLMSSP_AUTH, User: WORKGROUP\priya
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>11  Session Setup Response        (success)
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>12+ Encrypted SMB3                 &lt;- tree connect, create, write, close: all encrypted
+</code></pre></div>
+<p>Searching both captures for the file contents found the NFS file <strong>twice in clear text</strong> and the SMB file <strong>zero times</strong>. Note the difference from NFS <code>sec=sys</code>: SMB proves <strong>who the user is</strong> (challenge-response here, Kerberos tickets in an AD domain) before it touches a file, and the server enforces that user's ACLs.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: NFS or SMB for each PicShare team</p>
+<ul>
+<li><strong>Transcoders (Linux pods):</strong> NFSv4.1 on a private subnet. Use Kerberos if the network is shared with other tenants.</li>
+<li><strong>Marketing (Windows + AD):</strong> SMB 3.1.1 with Kerberos via AD, encryption on, SMB1 off.</li>
+<li><strong>Analysts on Macs and Linux:</strong> SMB also works well from macOS and Linux. A single SMB share is often simpler than running both protocols.</li>
+</ul>
+</div>
+<details class="note">
+<summary>Multiprotocol NAS and the permission trap</summary>
+<p>Enterprise NAS (NetApp ONTAP, Dell PowerScale, Amazon FSx for NetApp ONTAP) can serve the same folder over NFS and SMB at once. The hard part is mapping identities and permissions: POSIX mode bits and UIDs vs NTFS ACLs and Windows SIDs. Pick one <strong>security style</strong> per volume (UNIX or NTFS) and configure name mapping (for example, AD user <code>PICSHARE\priya</code> ↔ UNIX user <code>priya</code>), or users will get surprising "access denied" errors.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>NAS appliances and SANs live in one data centre and are sized and bought up front. Cloud VMs and Kubernetes pods appear and vanish every minute, move between zones, and need storage created <strong>by API</strong>, not by a ticket to the storage team.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Cloud block and file services, attached to pods through <strong>CSI</strong>.</p>
+</div>
+<h2 id="6-cloud-volumes-and-kubernetes-storage">6. Cloud volumes and Kubernetes storage<a class="headerlink" href="#6-cloud-volumes-and-kubernetes-storage" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Self-service, elastic storage whose lifecycle follows the workload, with the same block-vs-file choice underneath.</p>
+</div>
+<h3 id="61-cloud-equivalents">6.1 Cloud equivalents<a class="headerlink" href="#61-cloud-equivalents" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>On-prem idea</th>
+<th>AWS</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAN LUN / iSCSI</td>
+<td><strong>EBS</strong> (block)</td>
+<td>One <strong>Availability Zone</strong>. gp3: 3,000 IOPS and 125 MiB/s baseline, up to 80,000 IOPS and 2,000 MiB/s, 1 GiB–64 TiB [5]. Multi-Attach only for io1/io2-class volumes, up to 16 Nitro instances in the same AZ, and needs a cluster file system [6].</td>
+</tr>
+<tr>
+<td>Local DAS</td>
+<td><strong>Instance store</strong> (NVMe)</td>
+<td>Fastest, but <strong>lost when the instance stops</strong>. Use for caches and scratch only.</td>
+</tr>
+<tr>
+<td>NFS NAS</td>
+<td><strong>EFS</strong></td>
+<td>NFSv4.0/4.1, <strong>Regional</strong> (data across multiple AZs) or One Zone. Read latency about 1 ms, write about 2.7 ms (Regional) [7].</td>
+</tr>
+<tr>
+<td>SMB NAS</td>
+<td><strong>FSx for Windows File Server</strong></td>
+<td>SMB with Active Directory integration.</td>
+</tr>
+<tr>
+<td>Multiprotocol NAS</td>
+<td><strong>FSx for NetApp ONTAP</strong></td>
+<td>NFS, SMB and iSCSI from one service.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Worked example: sizing PicShare's database volume</p>
+<p>PostgreSQL needs 4,000 write IOPS at peak, plus reads. Say <strong>10,000 IOPS</strong> total with headroom and 500 GiB of data. gp3 includes 3,000 IOPS, so provision 10,000 (allowed: 500 IOPS/GiB × 500 GiB = 250,000 cap, above the 80,000 volume maximum). Throughput: 10,000 × 8 KB ≈ 80 MB/s, within the 125 MiB/s baseline. Because EBS lives in one AZ, high availability comes from a <strong>database replica in a second AZ</strong>, not from the disk (see <a href="../../#distributed-data">Replication</a>).</p>
+</div>
+<h3 id="62-kubernetes-pv-pvc-storageclass-and-csi">6.2 Kubernetes: PV, PVC, StorageClass and CSI<a class="headerlink" href="#62-kubernetes-pv-pvc-storageclass-and-csi" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>PersistentVolumeClaim (PVC)</strong> is a pod's request: size, access mode, StorageClass.</li>
+<li>A <strong>StorageClass</strong> names a provisioner (a <strong>CSI driver</strong>) and its parameters (<code>type: gp3</code>, IOPS).</li>
+<li>With dynamic provisioning, the CSI driver creates the real volume (an EBS volume, an EFS access point) and a <strong>PersistentVolume (PV)</strong> representing it, then binds it to the claim.</li>
+<li><strong>CSI</strong> (Container Storage Interface) [8] is the plug-in standard, so vendors ship drivers outside the Kubernetes codebase. The same model works on OpenShift and ROSA.</li>
+</ul>
+<figure>
+  <img alt="Pod uses a PVC of 100Gi RWO class gp3, bound to a PV created by a CSI driver, which provisions either EBS block storage (RWO) or EFS/FSx file storage (RWX)" src="../img/k8s-storage.svg" width="740" />
+<br />
+<figcaption>The claim says what the pod needs. The CSI driver decides how to make it real.</figcaption>
+</figure>
+<p><strong>Access modes</strong> are where block-vs-file shows up in Kubernetes [9]:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+<th>Typical backing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ReadWriteOnce</code> (RWO)</td>
+<td>Read-write by <strong>one node</strong> (pods on that node may share it)</td>
+<td>Block: EBS, iSCSI, Ceph RBD</td>
+</tr>
+<tr>
+<td><code>ReadWriteOncePod</code> (RWOP)</td>
+<td>Read-write by <strong>one pod</strong> in the whole cluster</td>
+<td>Block, CSI only</td>
+</tr>
+<tr>
+<td><code>ReadOnlyMany</code> (ROX)</td>
+<td>Read-only by many nodes</td>
+<td>File, or block mounted read-only</td>
+</tr>
+<tr>
+<td><code>ReadWriteMany</code> (RWX)</td>
+<td>Read-write by <strong>many nodes</strong></td>
+<td>File: NFS, EFS, FSx, CephFS, Azure Files (SMB)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersistentVolumeClaim</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">transcode-shared</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">accessModes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ReadWriteMany</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># 20 worker pods on many nodes</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">efs-sc</span><span class="w">           </span><span class="c1"># EFS CSI driver</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">requests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">storage</span><span class="p">:</span><span class="w"> </span><span class="nv">1Ti</span><span class="p p-Indicator">}}</span>
+</code></pre></div>
+<p>Two operational gotchas: an EBS-backed RWO volume is <strong>zonal</strong>, so a pod rescheduled to another AZ can't attach it. Use <code>volumeBindingMode: WaitForFirstConsumer</code> so the volume is created in the pod's zone, and spread StatefulSets across zones with one volume each. And RWO is a <strong>node</strong>-level promise, so two pods on the same node can still both mount it. Use <code>ReadWriteOncePod</code> when exactly one writer must be guaranteed (our section 3.2 lab is the reason).</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Block volumes are tied to one AZ and one writer. File systems share well inside a VPC, but their metadata operations and POSIX semantics (rename, locks, directories) don't scale to <strong>billions of photos served to millions of users over HTTP</strong>, across regions, at low cost per GB.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Object storage</strong> (S3): flat keys, whole-object PUT/GET over HTTP, eleven nines of durability, and no file system at all. That's the <a href="../../#files-search">next post</a>.</p>
+</div>
+<h2 id="putting-it-together-picshares-storage-map">Putting it together: PicShare's storage map<a class="headerlink" href="#putting-it-together-picshares-storage-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Access style</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL data files</td>
+<td>Block, one writer</td>
+<td>EBS gp3 (RWO) via CSI, replica in another AZ</td>
+<td>Low latency, provisioned IOPS; HA through DB replication</td>
+</tr>
+<tr>
+<td>Kafka / Elasticsearch data</td>
+<td>Block, one writer per pod</td>
+<td>EBS or local NVMe per pod (StatefulSet)</td>
+<td>The software replicates across pods itself</td>
+</tr>
+<tr>
+<td>Transcoding scratch and shared queue folder</td>
+<td>File, many writers</td>
+<td>EFS (RWX)</td>
+<td>Any worker reads any file</td>
+</tr>
+<tr>
+<td>Marketing drive</td>
+<td>File, Windows users</td>
+<td>FSx for Windows (SMB 3.1.1, AD, encryption)</td>
+<td>User auth and NTFS ACLs</td>
+</tr>
+<tr>
+<td>Photos themselves (billions)</td>
+<td>Object</td>
+<td>S3</td>
+<td>Next post</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>DAS / local NVMe</th>
+<th>SAN (FC)</th>
+<th>iSCSI</th>
+<th>NFS</th>
+<th>SMB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Access</strong></td>
+<td>Block</td>
+<td>Block</td>
+<td>Block</td>
+<td>File</td>
+<td>File</td>
+</tr>
+<tr>
+<td><strong>Shared by many hosts?</strong></td>
+<td>No</td>
+<td>Only with a cluster FS</td>
+<td>Only with a cluster FS</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>None (PCIe/SAS)</td>
+<td>Dedicated FC fabric</td>
+<td>Ethernet, TCP 3260</td>
+<td>Ethernet, TCP 2049</td>
+<td>Ethernet, TCP 445</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Lowest (~100 µs NVMe)</td>
+<td>Low, predictable</td>
+<td>Low; depends on network</td>
+<td>~1 ms+ per metadata op</td>
+<td>~1 ms+ per op</td>
+</tr>
+<tr>
+<td><strong>Auth</strong></td>
+<td>Physical</td>
+<td>Zoning + LUN masking</td>
+<td>IQN ACL + CHAP</td>
+<td>Host + claimed UID (<code>sys</code>) or Kerberos</td>
+<td>User: NTLM / Kerberos</td>
+</tr>
+<tr>
+<td><strong>Encryption in transit</strong></td>
+<td>n/a</td>
+<td>Rarely</td>
+<td>IPsec (rare)</td>
+<td><code>krb5p</code> or TLS</td>
+<td>SMB 3.x built in</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Caches, replicated DBs</td>
+<td>Enterprise DBs, VMware</td>
+<td>Budget SAN, VM disks</td>
+<td>Linux shared data, home dirs</td>
+<td>Windows shares, mixed offices</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What's the difference between block, file and object storage? Give one use case each.</summary>
+<p><strong>Block</strong> exposes a raw disk addressed by block number. The host runs the file system, so it's fast and needs one writer per volume: databases, VM disks (EBS, iSCSI LUN). <strong>File</strong> exposes a shared directory tree. The server runs the file system and many clients can read and write by path: shared uploads, home directories (NFS, SMB, EFS). <strong>Object</strong> exposes whole immutable objects by key over HTTP, with metadata and huge scale: photos, backups, data lakes (S3). The deciding question is who owns the file system and how many writers you need.</p>
+</details>
+<details class="question">
+<summary>Q2. Two VMs mount the same iSCSI LUN with ext4. What happens?</summary>
+<p>Silent corruption. Each kernel caches metadata (bitmaps, inodes, directory blocks) and assumes it is the only writer, so each overwrites the other's changes. In our lab, two hosts each wrote 50 files. After unmounting, only the last host's 50 survived, and <code>e2fsck</code> reported the file system clean. Fixes: one writer at a time (failover with SCSI-3 persistent reservations), a cluster file system (GFS2, OCFS2, VMFS), ext4 MMP to block a second mount, or switch to file storage (NFS) if sharing is the goal.</p>
+</details>
+<details class="question">
+<summary>Q3. How does iSCSI work, and how do you secure it?</summary>
+<p>The initiator wraps SCSI commands (<code>READ(16)</code>, <code>WRITE(16)</code>, <code>INQUIRY</code>) in iSCSI PDUs over TCP port 3260 to a target that exposes LUNs, and the OS then sees a normal block device. Initiators and targets are named by IQNs. Secure it with: target ACLs on initiator IQN (like LUN masking), <strong>CHAP</strong> (mutual if possible) since IQNs can be spoofed, a dedicated storage VLAN or subnet with no user traffic, jumbo frames and multipathing for performance and availability, and IPsec if data crosses untrusted links, because iSCSI itself is clear text.</p>
+</details>
+<details class="question">
+<summary>Q4. NFS vs SMB: how do they authenticate, and what's the classic NFS security problem?</summary>
+<p>NFS with <code>sec=sys</code> (AUTH_SYS) sends the client's numeric UID/GID with each call, and the server trusts it, so anyone with root on an allowed client can claim any UID. Our lab read a mode-600 file just by claiming UID 1234. The fix is Kerberos (<code>sec=krb5</code>, <code>krb5i</code>, <code>krb5p</code>) plus host restrictions and <code>root_squash</code>. SMB authenticates the <strong>user</strong> in session setup (NTLM challenge-response or Kerberos in AD), enforces NTFS ACLs per user, and since 3.0 can encrypt everything (our capture showed no plaintext). SMB1 must be disabled.</p>
+</details>
+<details class="question">
+<summary>Q5. What do NFSv4 and v4.1 improve over NFSv3?</summary>
+<p>v4.0: one well-known port (2049) instead of rpcbind/mountd/NLM side protocols (firewall-friendly), a stateful protocol with built-in locking and delegations, COMPOUND requests to cut round trips, string user@domain identities, and mandatory support for strong security via RPCSEC_GSS/Kerberos. v4.1: <strong>sessions</strong> with exactly-once semantics (safe retries after network blips) and <strong>pNFS</strong>, where clients fetch data in parallel directly from multiple data servers while the metadata server handles the namespace.</p>
+</details>
+<details class="question">
+<summary>Q6. You need shared storage for 50 Kubernetes pods across three AZs. What do you choose and why?</summary>
+<p>A <code>ReadWriteMany</code> file system, such as EFS (Regional, NFSv4.1, multi-AZ) via the EFS CSI driver, or CephFS/ODF on OpenShift. EBS can't work: it's zonal and single-writer (Multi-Attach is io-class only, same AZ, and needs a cluster FS). Check the workload's metadata pattern first: many small files in one directory can bottleneck on metadata latency (about 1 ms reads, 2.7 ms writes on EFS Regional). If the data is really write-once blobs, use S3 instead.</p>
+</details>
+<details class="question">
+<summary>Q7. Size an EBS volume for a database needing 12,000 IOPS at 16 KB and 2 TB of data.</summary>
+<p>Throughput = 12,000 × 16 KB = 192 MB/s ≈ 183 MiB/s. gp3 includes 3,000 IOPS and 125 MiB/s, so provision <strong>12,000 IOPS</strong> and about <strong>200 MiB/s</strong>. Check the ratios: 2,000 GiB × 500 IOPS/GiB allows up to the 80,000 cap, and 12,000 IOPS × 0.25 MiB/s per IOPS allows 3,000 MiB/s (capped at 2,000), so 200 MiB/s is fine. Also confirm the <strong>instance's EBS bandwidth</strong> limit can carry 200 MiB/s. For HA, replicate the database to another AZ, because the volume itself is zonal.</p>
+</details>
+<details class="question">
+<summary>Q8. What are RWO, RWOP and RWX in Kubernetes, and which storage backs each?</summary>
+<p><code>ReadWriteOnce</code>: mounted read-write by a single <strong>node</strong> (several pods on that node can share it). Backed by block storage such as EBS, Ceph RBD or iSCSI. <code>ReadWriteOncePod</code>: exactly one <strong>pod</strong> cluster-wide (CSI only). Use it when a second writer would corrupt data. <code>ReadWriteMany</code>: many nodes read-write. Needs a shared file system such as NFS, EFS, CephFS or SMB-based Azure Files. A StatefulSet usually gives each replica its own RWO volume, and the application replicates the data.</p>
+</details>
+<details class="question">
+<summary>Q9. Fibre Channel vs iSCSI vs NVMe-oF: when does each make sense?</summary>
+<p><strong>FC</strong>: existing enterprise SANs that need predictable, lossless, isolated storage networking, with mature multipathing and zoning, at the cost of separate hardware and skills. <strong>iSCSI</strong>: block storage on existing Ethernet, cheaper and routable. Good for VM disks and mid-tier databases, with a dedicated VLAN and jumbo frames. <strong>NVMe-oF</strong> (RDMA, FC-NVMe, NVMe/TCP): for all-flash arrays where SCSI's single-queue design is the bottleneck. Many parallel queues and microsecond-level added latency. NVMe/TCP gives most of the benefit on ordinary Ethernet.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p>Hands-on references for this topic:</p>
+<ul>
+<li><strong>Red Hat Enterprise Linux documentation</strong>, "Managing storage devices": configuring iSCSI targets with <code>targetcli</code>, initiators with <code>iscsiadm</code>, multipath and NFS. These match sections 3 and 4. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_storage_devices/index">docs.redhat.com</a></li>
+<li><strong>Samba Wiki</strong>, "Setting up Samba as a Standalone Server", a step-by-step version of the lab in section 5.1. <a href="https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Standalone_Server">wiki.samba.org</a></li>
+<li><strong>Kubernetes documentation</strong>, "Persistent Volumes", for access modes, StorageClasses and volume binding in section 6.2. <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/">kubernetes.io</a></li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>M. Chadalapaka, J. Satran, K. Meth and D. Black, RFC 7143, "Internet Small Computer System Interface (iSCSI) Protocol (Consolidated)", 2014. <a href="https://www.rfc-editor.org/rfc/rfc7143">rfc-editor.org</a></li>
+<li>T. Haynes and D. Noveck (eds.), RFC 7530, "Network File System (NFS) Version 4 Protocol", 2015. <a href="https://www.rfc-editor.org/rfc/rfc7530">rfc-editor.org</a></li>
+<li>D. Noveck (ed.), RFC 8881, "Network File System (NFS) Version 4 Minor Version 1 Protocol", 2020. <a href="https://www.rfc-editor.org/rfc/rfc8881">rfc-editor.org</a></li>
+<li>Microsoft, "SMB overview" (Windows Server) and [MS-SMB2] "Server Message Block (SMB) Protocol Versions 2 and 3". <a href="https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview">learn.microsoft.com</a></li>
+<li>AWS, "Amazon EBS General Purpose SSD volumes" (gp3 limits). <a href="https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html">docs.aws.amazon.com</a></li>
+<li>AWS, "Attach a volume to multiple instances with Amazon EBS Multi-Attach". <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">docs.aws.amazon.com</a></li>
+<li>AWS, "Amazon EFS performance specifications" and "What is Amazon EFS?". <a href="https://docs.aws.amazon.com/efs/latest/ug/performance.html">docs.aws.amazon.com</a></li>
+<li>Container Storage Interface specification, CNCF. <a href="https://github.com/container-storage-interface/spec">github.com/container-storage-interface/spec</a></li>
+<li>Kubernetes documentation, "Persistent Volumes". <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/">kubernetes.io</a></li>
+<li>M. Kleppmann, <em>Designing Data-Intensive Applications</em>, O'Reilly, 2017. Chapter 5 (replication) for why database HA comes from replicas, not shared disks.</li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Pillar 2: Storage">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Pillar 2: Storage
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../network/" class="md-footer__link md-footer__link--next" aria-label="Next: Pillar 3: Network &amp; Communication">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Pillar 3: Network & Communication
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>
