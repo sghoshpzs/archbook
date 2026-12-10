@@ -363,7 +363,7 @@ TCP delivers bytes **strictly in order**. If segment 5 of 100 is lost, segments 
     Neither TCP nor UDP protects the data. Every router, Wi-Fi hotspot and ISP on the path can **read and modify** the bytes, including passwords and session cookies. They also can't prove that `203.0.113.10` is really PicShare and not an attacker who poisoned DNS.
 
 !!! success "What came next"
-    **TLS** adds encryption, integrity and server identity on top of TCP, and **mTLS** adds client identity too. HTTP versions 1.1, 2 and 3 change how requests share connections. Both are covered in the next post.
+    **TLS** adds encryption, integrity and server identity on top of TCP, and **mTLS** adds client identity too. HTTP versions 1.1, 2 and 3 change how requests share connections. Both are covered in the [next post](http-tls.md).
 
 ## Trade-offs at a glance
 

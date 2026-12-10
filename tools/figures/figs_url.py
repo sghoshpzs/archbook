@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, "/home/user/scripts")
+import sys; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 OUT, PNG = sys.argv[1], sys.argv[2]
 

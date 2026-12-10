@@ -130,7 +130,7 @@ PATHS = [
              "why": "Every design is machines talking over a network. Know what happens between a click and a response.",
              "topics": [
                  T("url-to-response", "From URL to Response: Layers, IP, TCP, UDP & DNS", "deep", "Plain-text requests that anyone on the path can read or change"),
-                 T("http-tls", "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS", None, "Explains the protocols, not the boxes packets cross"),
+                 T("http-tls", "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS", "deep", "Explains the protocols, not the boxes packets cross"),
                  T("network-devices", "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)", None, "Physical boxes; containers on one host need virtual networks"),
                  T("container-networking", "Container Networking: Namespaces, veth, Bridges, VXLAN & CNI", None, "Cloud tenants need isolated networks on shared hardware"),
                  T("cloud-networking", "Cloud Networking: VPCs, Subnets & Private Connectivity"),
