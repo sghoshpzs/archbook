@@ -38,7 +38,7 @@ PATHS = [
             {"key": "thinking", "title": "Thinking in Systems",
              "why": "Before drawing boxes, know what the system must do, how big it is, and which trade-offs matter.",
              "topics": [
-                 T("what-is-system-design", "What is System Design? Requirements, Quality Attributes & Trade-offs", None, "We know what to build, but not how big it is"),
+                 T("what-is-system-design", "What is System Design? Requirements, Quality Attributes & Trade-offs", "deep", "We know what to build, but not how big it is"),
                  T("estimation", "Back-of-the-Envelope Estimation: QPS, Storage & Bandwidth", None, "Numbers are known; need a repeatable way to run the design"),
                  T("interview-framework", "The System Design Interview: A 45-Minute Framework"),
              ]},

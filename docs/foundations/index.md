@@ -5,8 +5,8 @@ kind: path
 
 <p class="lead">How to think about a design, size it with rough numbers, and how requests travel between machines.</p>
 
-<div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
-<p class="path-progress__label">0 of 9 posts written</p>
+<div class="path-progress"><div class="path-progress__bar" style="width:11%"></div></div>
+<p class="path-progress__label">1 of 9 posts written</p>
 
 
 ## 1. Thinking in Systems {#thinking}
@@ -14,7 +14,7 @@ kind: path
 Before drawing boxes, know what the system must do, how big it is, and which trade-offs matter.
 
 <div class="post-list">
-<div class="post-item post-item--planned"><span class="post-item__title">What is System Design? Requirements, Quality Attributes &amp; Trade-offs</span><span class="pill pill--planned">Planned</span></div>
+<a class="post-item" href="thinking/what-is-system-design/"><span class="post-item__title">What is System Design? Requirements, Quality Attributes &amp; Trade-offs</span><span class="pill pill--deep">In-depth</span></a>
 <div class="post-item post-item--planned"><span class="post-item__title">Back-of-the-Envelope Estimation: QPS, Storage &amp; Bandwidth</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">The System Design Interview: A 45-Minute Framework</span><span class="pill pill--planned">Planned</span></div>
 </div>

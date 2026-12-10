@@ -41,6 +41,8 @@ nav:
   - Home: index.md
   - "Foundations":
       - foundations/index.md
+      - "1. Thinking in Systems":
+          - "What is System Design? Requirements, Quality Attributes & Trade-offs": foundations/thinking/what-is-system-design.md
   - "Building Blocks":
       - building-blocks/index.md
   - "Distributed Systems":
