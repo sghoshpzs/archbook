@@ -47,6 +47,8 @@ nav:
       - compute/index.md
   - "Pillar 2: Storage":
       - storage/index.md
+      - "4. Files, Objects & Search":
+          - "Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB": storage/files-search/block-file-storage.md
   - "Pillar 3: Network & Communication":
       - network/index.md
       - "1. Networking Basics":

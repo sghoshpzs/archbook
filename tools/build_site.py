@@ -116,7 +116,7 @@ PATHS = [
             {"key": "files-search", "title": "Files, Objects & Search",
              "why": "Not all data fits in rows: disks, shared folders, images, videos and free text need their own stores.",
              "topics": [
-                 T("block-file-storage", "Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB", None, "Shared file systems don't scale to billions of files over the internet"),
+                 T("block-file-storage", "Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB", "deep", "Shared file systems don't scale to billions of files over the internet"),
                  T("object-storage", "Object Storage: S3 and How It Scales", None, "Stores blobs, but can't search inside text"),
                  T("search-indexes", "Search: Inverted Indexes & Elasticsearch"),
              ]},
