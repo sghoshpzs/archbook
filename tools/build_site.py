@@ -174,7 +174,7 @@ PATHS = [
              "why": "Every request must answer: who are you, can you prove it, and what may you do?",
              "topics": [
                  T("identity-authentication", "Identity & Authentication: LDAP, SAML, OIDC & Kerberos", "deep", "Logged in, but what are you allowed to do?"),
-                 T("authorization", "Authorization: OAuth 2.0, JWT, RBAC & ABAC", None, "Data and secrets still travel and sit exposed"),
+                 T("authorization", "Authorization: OAuth 2.0, JWT, RBAC & ABAC", "deep", "Data and secrets still travel and sit exposed"),
                  T("encryption-secrets", "Encryption, TLS/mTLS & Secrets Management", None, "Trusting anything inside the network is still risky"),
                  T("zero-trust", "Zero Trust Architecture"),
              ]},

@@ -3,7 +3,7 @@ title: "Identity & Authentication: LDAP, SAML, OIDC & Kerberos"
 status: deep
 ---
 
-LDAP, Active Directory, Kerberos, SAML, OAuth, OIDC and JWT are usually listed together as if they competed with each other. They don't. **Each one answers a different question** in the same architecture. This post sorts them by the problem they solve, then follows how authentication evolved: from a password in every app, to central directories, to tickets, to browser federation, to OIDC tokens that work for web, mobile and Kubernetes. Authorization (OAuth scopes, JWT access tokens, RBAC and ABAC) is the [next post](../index.md#security).
+LDAP, Active Directory, Kerberos, SAML, OAuth, OIDC and JWT are usually listed together as if they competed with each other. They don't. **Each one answers a different question** in the same architecture. This post sorts them by the problem they solve, then follows how authentication evolved: from a password in every app, to central directories, to tickets, to browser federation, to OIDC tokens that work for web, mobile and Kubernetes. Authorization (OAuth scopes, JWT access tokens, RBAC and ABAC) is the [next post](authorization.md).
 
 !!! tip "TL;DR: remember these five things"
     1. **Four questions, four steps:** *identity* (who are you?), *authentication* (prove it), *authorization* (what may you do?), *audit* (what did you do?). Authenticated doesn't mean authorized.
@@ -65,7 +65,7 @@ Authentication factors come in three kinds: something you **know** (password), s
   <figcaption>The technologies grouped by the problem they solve. They're layers of one design, not alternatives: an IdP can store users in Active Directory, log them into apps with OIDC, and issue JWTs that RBAC rules then evaluate.</figcaption>
 </figure>
 
-This post covers the top-left two boxes. The [next post](../index.md#security) covers delegated authorization, token formats and authorization models, and [HTTP, TLS & mTLS](../../network/networking/http-tls.md) covered transport identity.
+This post covers the top-left two boxes. The [next post](authorization.md) covers delegated authorization, token formats and authorization models, and [HTTP, TLS & mTLS](../../network/networking/http-tls.md) covered transport identity.
 
 ## 1. Passwords in every app
 
@@ -309,7 +309,7 @@ And for people, Kubernetes and OpenShift API servers can be configured to trust 
     After all this, PicShare knows **who** the user or workload is, very reliably. It still doesn't know **what they may do**: may Priya delete production deployments? May the photo-printing partner read private albums? May `upload-service` write to the billing database?
 
 !!! success "What came next"
-    **Authorization**: OAuth 2.0 scopes and grant types, JWT vs opaque access tokens, and the models that decide access (RBAC, ABAC, ReBAC), including Kubernetes and OpenShift RBAC. That's the [next post](../index.md#security).
+    **Authorization**: OAuth 2.0 scopes and grant types, JWT vs opaque access tokens, and the models that decide access (RBAC, ABAC, ReBAC), including Kubernetes and OpenShift RBAC. That's the [next post](authorization.md).
 
 ## Putting it together: one enterprise login, end to end
 

@@ -5,8 +5,8 @@ kind: path
 
 <p class="lead">Concerns that wrap around all three pillars: reliability, security, observability, delivery, cost and governance.</p>
 
-<div class="path-progress"><div class="path-progress__bar" style="width:5%"></div></div>
-<p class="path-progress__label">1 of 21 posts written</p>
+<div class="path-progress"><div class="path-progress__bar" style="width:10%"></div></div>
+<p class="path-progress__label">2 of 21 posts written</p>
 
 
 ## 1. Reliability & Resilience {#reliability}
@@ -26,7 +26,7 @@ Every request must answer: who are you, can you prove it, and what may you do?
 
 <div class="post-list">
 <a class="post-item" href="security/identity-authentication/"><span class="post-item__title">Identity &amp; Authentication: LDAP, SAML, OIDC &amp; Kerberos</span><span class="pill pill--deep">In-depth</span></a>
-<div class="post-item post-item--planned"><span class="post-item__title">Authorization: OAuth 2.0, JWT, RBAC &amp; ABAC</span><span class="pill pill--planned">Planned</span></div>
+<a class="post-item" href="security/authorization/"><span class="post-item__title">Authorization: OAuth 2.0, JWT, RBAC &amp; ABAC</span><span class="pill pill--deep">In-depth</span></a>
 <div class="post-item post-item--planned"><span class="post-item__title">Encryption, TLS/mTLS &amp; Secrets Management</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">Zero Trust Architecture</span><span class="pill pill--planned">Planned</span></div>
 </div>

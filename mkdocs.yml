@@ -59,6 +59,7 @@ nav:
       - layers/index.md
       - "2. Security & Identity":
           - "Identity & Authentication: LDAP, SAML, OIDC & Kerberos": layers/security/identity-authentication.md
+          - "Authorization: OAuth 2.0, JWT, RBAC & ABAC": layers/security/authorization.md
   - "Case Studies":
       - case-studies/index.md
 # <<< nav
