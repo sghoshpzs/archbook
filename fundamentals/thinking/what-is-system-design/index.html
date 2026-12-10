@@ -1,0 +1,2384 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../../../compute/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>What is System Design? Requirements, Quality Attributes & Trade-offs - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              What is System Design? Requirements, Quality Attributes & Trade-offs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../../network/">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Functional requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-non-functional-requirements-and-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Non-functional requirements and quality attributes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Non-functional requirements and quality attributes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-standard-list-isoiec-25010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The standard list: ISO/IEC 25010
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-make-every-quality-measurable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Make every quality measurable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-measure-latency-with-percentiles-not-averages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Measure latency with percentiles, not averages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-availability-in-nines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Availability in "nines"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trade-offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Trade-offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-trade-offs-that-come-up-again-and-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The trade-offs that come up again and again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-worked-trade-off-availability-of-a-chain-vs-a-team-of-replicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Worked trade-off: availability of a chain vs a team of replicas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-how-to-talk-about-a-trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 How to talk about a trade-off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-architecture-patterns-and-building-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Architecture patterns and building blocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Architecture patterns and building blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-architecture-patterns-the-overall-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Architecture patterns: the overall shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-building-blocks-the-standard-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Building blocks: the standard parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../network/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Functional requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-non-functional-requirements-and-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Non-functional requirements and quality attributes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Non-functional requirements and quality attributes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-standard-list-isoiec-25010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The standard list: ISO/IEC 25010
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-make-every-quality-measurable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Make every quality measurable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-measure-latency-with-percentiles-not-averages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Measure latency with percentiles, not averages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-availability-in-nines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Availability in "nines"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trade-offs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Trade-offs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-trade-offs-that-come-up-again-and-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The trade-offs that come up again and again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-worked-trade-off-availability-of-a-chain-vs-a-team-of-replicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Worked trade-off: availability of a chain vs a team of replicas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-how-to-talk-about-a-trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 How to talk about a trade-off
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-architecture-patterns-and-building-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Architecture patterns and building blocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Architecture patterns and building blocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-architecture-patterns-the-overall-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Architecture patterns: the overall shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-building-blocks-the-standard-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Building blocks: the standard parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Fundamentals</a><span class="post-crumb__sep">›</span>
+        <span>1. Thinking in Systems</span>
+      </div>
+    
+    <h1 class="post-title">What is System Design? Requirements, Quality Attributes & Trade-offs</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 26 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+            </li>
+          
+            <li>
+              <a href="#1-functional-requirements">1. Functional requirements</a>
+              
+            </li>
+          
+            <li>
+              <a href="#2-non-functional-requirements-and-quality-attributes">2. Non-functional requirements and quality attributes</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-the-standard-list-isoiec-25010">2.1 The standard list: ISO/IEC 25010</a></li>
+                  
+                    <li><a href="#22-make-every-quality-measurable">2.2 Make every quality measurable</a></li>
+                  
+                    <li><a href="#23-measure-latency-with-percentiles-not-averages">2.3 Measure latency with percentiles, not averages</a></li>
+                  
+                    <li><a href="#24-availability-in-nines">2.4 Availability in "nines"</a></li>
+                  
+                    <li><a href="#25-constraints">2.5 Constraints</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-trade-offs">3. Trade-offs</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-the-trade-offs-that-come-up-again-and-again">3.1 The trade-offs that come up again and again</a></li>
+                  
+                    <li><a href="#32-worked-trade-off-availability-of-a-chain-vs-a-team-of-replicas">3.2 Worked trade-off: availability of a chain vs a team of replicas</a></li>
+                  
+                    <li><a href="#33-how-to-talk-about-a-trade-off">3.3 How to talk about a trade-off</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-architecture-patterns-and-building-blocks">4. Architecture patterns and building blocks</a>
+              
+                <ul>
+                  
+                    <li><a href="#41-architecture-patterns-the-overall-shape">4.1 Architecture patterns: the overall shape</a></li>
+                  
+                    <li><a href="#42-building-blocks-the-standard-parts">4.2 Building blocks: the standard parts</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p><strong>System design</strong> is deciding which parts a software system has, what each part does, and how the parts talk to each other, so that the system does what users need <em>and</em> does it well enough: fast enough, available enough, secure enough and cheap enough. This first post sets up the vocabulary the rest of Archbook uses: requirements, quality attributes, trade-offs and the standard building blocks.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>Requirements come in three kinds.</strong> <em>Functional</em> (what it does), <em>non-functional</em> (how well it does it) and <em>constraints</em> (what you can't change: budget, team, deadline, law).</li>
+<li><strong>Non-functional requirements are the real design drivers.</strong> Two systems with the same features can need completely different designs at 1k users and at 10M users.</li>
+<li><strong>Make every quality measurable.</strong> "Fast" is not a requirement. "p99 feed latency under 300 ms at 17k requests per second" is.</li>
+<li><strong>Every design decision is a trade-off.</strong> You can't max out latency, consistency, availability and cost at once. Name what you gave up and why.</li>
+<li><strong>Systems are assembled from standard building blocks.</strong> Load balancers, caches, databases, queues and CDNs. Learn each one's strengths and failure modes, then compose them.</li>
+</ol>
+<p><strong>Memory hook: "What, How well, What not, What gives."</strong> Functional, non-functional, constraints, trade-offs, asked in that order.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Fundamentals › Thinking in Systems (post 1 of 4).</p>
+<p><strong>Prerequisites:</strong> none. You should know roughly what a web server and a database are.</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>Imagine you're asked to build <strong>PicShare</strong>, a photo-sharing app. Users upload photos, follow friends, and scroll a home feed of their friends' photos. We'll use PicShare as the running example through this whole post.</p>
+<p>On day one, one developer builds it in a weekend: a single server runs the web app and a database, and photos are saved on that server's disk. It works. Then PicShare grows:</p>
+<table>
+<thead>
+<tr>
+<th>Users per day</th>
+<th>What happens to the weekend version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>Fine. The server is mostly idle.</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>Feed pages take 3 seconds at 8 pm. The disk is 80% full.</td>
+</tr>
+<tr>
+<td>1,000,000</td>
+<td>The database CPU sits at 100%. A disk failure loses three days of photos.</td>
+</tr>
+<tr>
+<td>10,000,000</td>
+<td>Any restart is a full outage. Users in Europe wait 400 ms on every image. A data protection audit asks where EU users' data is stored.</td>
+</tr>
+</tbody>
+</table>
+<p>None of these failures is a bug in a feature. Every feature still "works". What broke is <strong>how well</strong> the system works: its speed, capacity, durability, availability and compliance. System design is the discipline of seeing these problems coming and choosing a structure that handles them, at a cost the business can afford.</p>
+<p>The ideas in this post build on each other like this:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Code that works on one machine"] -- "Says nothing about who needs what" --&gt; B["1. Functional requirements"]
+    B -- "Says what, but not how well" --&gt; C["2. Non-functional requirements &amp; quality attributes"]
+    C -- "Qualities conflict; you can't max them all" --&gt; D["3. Trade-offs"]
+    D -- "Same problems recur; don't reinvent each time" --&gt; E["4. Architecture patterns &amp; building blocks"]
+    E -- "Need numbers to choose between options" --&gt; F["&lt;span style='color:#fff'&gt;Next post: estimation&lt;/span&gt;"]
+    style F fill:#3c5ac8</code></pre>
+<details class="note">
+<summary>System design, software architecture, enterprise architecture: what's the difference?</summary>
+<p>These terms overlap, and people use them loosely. A useful way to separate them is by <strong>scope</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Scope</th>
+<th>Typical question</th>
+<th>Where in Archbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low-level design (LLD)</strong></td>
+<td>Classes and modules inside one service</td>
+<td>"Which classes and interfaces does the booking module need?"</td>
+<td>Not covered (object-oriented design)</td>
+</tr>
+<tr>
+<td><strong>System design / high-level design (HLD)</strong></td>
+<td>One product made of several services and data stores</td>
+<td>"How do we serve a feed to 10M users?"</td>
+<td>Fundamentals, the three pillars, Case Studies</td>
+</tr>
+<tr>
+<td><strong>Software architecture</strong></td>
+<td>The structure of a system and the decisions that are expensive to change</td>
+<td>"Monolith or microservices? Which quality attributes matter most?"</td>
+<td>Compute pillar and Add-on Layers</td>
+</tr>
+<tr>
+<td><strong>Enterprise architecture</strong></td>
+<td>Many systems across a whole organisation, tied to business strategy</td>
+<td>"How do our 200 applications support the business, and which do we retire?"</td>
+<td>Add-on Layers, ending with TOGAF</td>
+</tr>
+</tbody>
+</table>
+<p>In interviews, "system design" almost always means the HLD level: boxes, arrows, data stores and numbers.</p>
+</details>
+<h2 id="1-functional-requirements">1. Functional requirements<a class="headerlink" href="#1-functional-requirements" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>You can't design anything until you know what it must do. In an interview, jumping straight to boxes and arrows without agreeing on features is the most common way to fail.</p>
+</div>
+<p>A <strong>functional requirement</strong> describes a behaviour the system must offer: an input, an action or an output. Kleppmann and Riccomini describe them as what the application must do, such as which screens and buttons exist and what each operation does [1].</p>
+<p>Good functional requirements are:</p>
+<ul>
+<li><strong>User-centred.</strong> Written as "a user can …", not "the system uses Kafka to …".</li>
+<li><strong>Scoped.</strong> You list the few that matter for this design and say explicitly which ones are out of scope.</li>
+<li><strong>Testable.</strong> Someone could write a test that passes or fails.</li>
+</ul>
+<p>For PicShare:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Functional requirement</th>
+<th>In scope?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>A user can upload a photo with a caption</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>A user can follow and unfollow other users</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>A user sees a home feed of recent photos from people they follow</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>A user can like and comment on a photo</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Direct messages</td>
+<td>No (separate system)</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Photo filters and editing</td>
+<td>No (done on the phone)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Worked example: from features to APIs</p>
+<p>Each in-scope requirement becomes one or two operations. Writing them as API calls early forces precision:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>POST /photos</code> (body: image, caption) → <code>photo_id</code></td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>POST /users/{id}/follow</code>, <code>DELETE /users/{id}/follow</code></td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>GET /feed?cursor=…&amp;limit=20</code> → 20 photos plus the next cursor</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>POST /photos/{id}/likes</code>, <code>POST /photos/{id}/comments</code></td>
+</tr>
+</tbody>
+</table>
+<p>Four requirements gave six endpoints. The feed endpoint already raises a design question, <em>pagination</em>, which the <a href="../../../network/#apis">API Design</a> chapter covers.</p>
+</div>
+<figure>
+  <img alt="Three columns of requirements for PicShare: functional, non-functional and constraints" src="../img/requirements-map.svg" width="700" />
+<br />
+<figcaption>The three kinds of requirements for PicShare. Functional requirements say what it does, non-functional requirements say how well, and constraints say what you can't change.</figcaption>
+</figure>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>The table above is exactly the same for a hobby app with 50 users and for Instagram. Functional requirements say <strong>what</strong> the system does, but nothing about <strong>how well</strong>, so they can't tell you whether one server is enough or whether you need fifty.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Non-functional requirements add the "how well": speed, scale, availability, durability and security, each written as a number.</p>
+</div>
+<h2 id="2-non-functional-requirements-and-quality-attributes">2. Non-functional requirements and quality attributes<a class="headerlink" href="#2-non-functional-requirements-and-quality-attributes" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Non-functional requirements decide the architecture. Supporting 50 users needs one server. Supporting 10M users with 99.9% availability needs replication, caching, load balancing and more. Same features, very different systems.</p>
+</div>
+<p>A <strong>non-functional requirement (NFR)</strong> describes a quality of the system rather than a behaviour. In software architecture these qualities are called <strong>quality attributes</strong>. Bass, Clements and Kazman define a quality attribute as a measurable or testable property of a system that shows how well it satisfies its stakeholders' needs [2].</p>
+<h3 id="21-the-standard-list-isoiec-25010">2.1 The standard list: ISO/IEC 25010<a class="headerlink" href="#21-the-standard-list-isoiec-25010" title="Permanent link">&para;</a></h3>
+<p>You don't have to invent a list of qualities. The international standard <strong>ISO/IEC 25010:2023</strong> defines a product quality model with nine characteristics [3]:</p>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Plain-English question</th>
+<th>PicShare example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional suitability</td>
+<td>Does it do the right things, correctly?</td>
+<td>The feed shows only people I follow</td>
+</tr>
+<tr>
+<td><strong>Performance efficiency</strong></td>
+<td>Is it fast, and does it use resources well?</td>
+<td>Feed loads in under 300 ms</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Does it work alongside other systems?</td>
+<td>Share to other apps</td>
+</tr>
+<tr>
+<td>Interaction capability</td>
+<td>Is it easy and pleasant to use, for everyone?</td>
+<td>Works with screen readers</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Does it keep working, and recover from faults?</td>
+<td>99.9% available; photos never lost</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Is data protected from people who shouldn't see it?</td>
+<td>Private accounts stay private</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Can engineers change it safely?</td>
+<td>A new feature ships in days</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>Can it adapt to new environments and scale?</td>
+<td>Handles a 10× traffic spike</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Does it avoid causing harm?</td>
+<td>Matters for cars, medical devices</td>
+</tr>
+</tbody>
+</table>
+<p>The 2023 edition renamed two characteristics from the 2011 edition (usability became <strong>interaction capability</strong>, portability became <strong>flexibility</strong>), added <strong>safety</strong>, and moved <strong>scalability</strong> in as a sub-characteristic of flexibility [3].</p>
+<p>In system design interviews, the four in bold come up again and again, usually under these everyday names:</p>
+<ul>
+<li><strong>Latency</strong> (how long one request takes) and <strong>throughput</strong> (how many requests per second). Both are part of performance efficiency.</li>
+<li><strong>Availability</strong> (fraction of time or requests that succeed) and <strong>durability</strong> (data, once stored, is never lost). Both are part of reliability.</li>
+<li><strong>Scalability</strong>: the system can handle more load by adding resources, without a redesign.</li>
+<li><strong>Consistency</strong>: after a write, do all readers see it? This is not a separate ISO characteristic. It is a correctness property, and it gets its own chapter in <a href="../../#distributed-basics">Distributed Systems Basics</a>.</li>
+</ul>
+<details class="note">
+<summary>Other lists you'll meet: DDIA and AWS Well-Architected</summary>
+<p><em>Designing Data-Intensive Applications</em> [1] groups nonfunctional requirements under <strong>performance, reliability, scalability and maintainability</strong>. The <strong>AWS Well-Architected Framework</strong> [4] uses six "pillars": operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability.</p>
+<p>The lists differ in grouping, not in substance. Notice that AWS treats <strong>cost</strong> and <strong>sustainability</strong> as first-class qualities. ISO 25010 doesn't, because it describes the product, not the bill. In real design work, cost is almost always on the list.</p>
+</details>
+<h3 id="22-make-every-quality-measurable">2.2 Make every quality measurable<a class="headerlink" href="#22-make-every-quality-measurable" title="Permanent link">&para;</a></h3>
+<p>"The feed should be fast" can't be tested, so it can't guide a design. Bass, Clements and Kazman recommend writing each quality as a <strong>quality attribute scenario</strong> with six parts [2]:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+<th>PicShare feed example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>Who or what triggers it</td>
+<td>Logged-in users</td>
+</tr>
+<tr>
+<td>Stimulus</td>
+<td>What happens</td>
+<td>Open the home feed</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Which part of the system</td>
+<td>Feed service</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Under what conditions</td>
+<td>Evening peak, 3× average traffic</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>What the system does</td>
+<td>Returns 20 photos</td>
+</tr>
+<tr>
+<td>Response measure</td>
+<td>How we test it</td>
+<td>p99 latency ≤ 300 ms, error rate ≤ 0.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Read as one sentence: <em>"When logged-in users open their home feed during the evening peak, the feed service returns 20 photos with p99 latency at or below 300 ms and an error rate at or below 0.1%."</em> That sentence can be load-tested, monitored and argued about with numbers.</p>
+<h3 id="23-measure-latency-with-percentiles-not-averages">2.3 Measure latency with percentiles, not averages<a class="headerlink" href="#23-measure-latency-with-percentiles-not-averages" title="Permanent link">&para;</a></h3>
+<p>The response measure above says <strong>p99</strong>, not "average". This matters so much that it deserves its own example.</p>
+<p>A <strong>percentile</strong> tells you the value below which a given share of requests fall. The <strong>median (p50)</strong> is the latency half the requests beat. The <strong>p99</strong> is the latency 99% of requests beat, so 1 in 100 requests is slower. DDIA [1] and the Google SRE book [5] both recommend percentiles over averages, because averages hide the slow requests that users actually notice.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: 20 feed requests</p>
+<p>PicShare logs 20 feed requests (in ms). Eighteen are quick; two hit a slow database query:</p>
+<p><code>80, 85, 90, 90, 95, 100, 100, 105, 110, 110, 115, 120, 120, 125, 130, 140, 150, 180, 1500, 3000</code></p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>(2,045 + 1,500 + 3,000) ÷ 20 = 6,545 ÷ 20</td>
+<td><strong>327 ms</strong></td>
+</tr>
+<tr>
+<td>Median (p50)</td>
+<td>10th of 20 sorted values (nearest-rank: ⌈0.50 × 20⌉ = 10)</td>
+<td><strong>110 ms</strong></td>
+</tr>
+<tr>
+<td>p90</td>
+<td>⌈0.90 × 20⌉ = 18th value</td>
+<td><strong>180 ms</strong></td>
+</tr>
+<tr>
+<td>p95</td>
+<td>⌈0.95 × 20⌉ = 19th value</td>
+<td><strong>1,500 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The mean (327 ms) describes <strong>no actual request</strong>: 18 requests were far faster and 2 were far slower. The median says the typical user is happy. The p95 says 1 in 20 users waits 1.5 seconds or more. That's the number to fix.</p>
+</div>
+<figure>
+  <img alt="Bar chart of 20 sorted request latencies with lines for the median, the mean and the 95th percentile" src="../img/latency-percentiles.svg" width="700" />
+<br />
+<figcaption>Two slow requests drag the mean up to 327 ms, a value no request actually had. The median shows the typical experience, and the p95 shows the tail.</figcaption>
+</figure>
+<p>Why care about 1 slow request in 100? Because one user action often fans out to many servers, and the user waits for the <strong>slowest</strong> one. Dean and Barroso showed this in <em>The Tail at Scale</em> [6]: if each server is slow on 1% of calls, a page that waits on 100 servers is slow for</p>
+<div class="arithmatex">\[
+1 - 0.99^{100} = 1 - 0.366 = 0.634 \approx 63\% \text{ of users.}
+\]</div>
+<p>A rare problem on one server becomes the common case for the user. That's why large systems set targets at p99 or even p99.9.</p>
+<figure>
+  <img alt="Line chart: share of slow user requests rising with the number of servers each request touches" src="../img/fan-out-tail.svg" width="700" />
+<br />
+<figcaption>Tail latency gets amplified by fan-out. With a 1% slow rate per server, a request touching 100 servers is slow 63% of the time. Pushing the per-server slow rate down to 0.1% brings it to about 10%.</figcaption>
+</figure>
+<h3 id="24-availability-in-nines">2.4 Availability in "nines"<a class="headerlink" href="#24-availability-in-nines" title="Permanent link">&para;</a></h3>
+<p><strong>Availability</strong> is usually stated as a percentage, nicknamed by its number of nines. The Google SRE book gives the downtime each level allows [7]:</p>
+<table>
+<thead>
+<tr>
+<th>Availability</th>
+<th>Downtime per year</th>
+<th>Per quarter</th>
+<th>Per day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99% ("two nines")</td>
+<td>3.65 days</td>
+<td>21.6 hours</td>
+<td>14.4 minutes</td>
+</tr>
+<tr>
+<td>99.9% ("three nines")</td>
+<td>8.76 hours</td>
+<td>2.16 hours</td>
+<td>1.44 minutes</td>
+</tr>
+<tr>
+<td>99.99% ("four nines")</td>
+<td>52.6 minutes</td>
+<td>12.96 minutes</td>
+<td>8.64 seconds</td>
+</tr>
+<tr>
+<td>99.999% ("five nines")</td>
+<td>5.26 minutes</td>
+<td>1.30 minutes</td>
+<td>0.87 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>The SRE book also shows a second way to measure it [5]. Instead of uptime, count <strong>successful requests ÷ total requests</strong>. This fits large systems that are never fully up or fully down, only partly degraded.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: error budget</p>
+<p>PicShare serves 2.5M feed requests a day and targets 99.99% success.</p>
+<p>Allowed failures = 2,500,000 × (1 − 0.9999) = 2,500,000 × 0.0001 = <strong>250 failed requests per day</strong>.</p>
+<p>This allowance is called an <strong>error budget</strong>. While the budget isn't used up, the team can ship risky changes. Once it is, they slow down and fix reliability. Error budgets get a full post in <a href="../../../layers/#observability">Observability &amp; Operations</a>.</p>
+</div>
+<h3 id="25-constraints">2.5 Constraints<a class="headerlink" href="#25-constraints" title="Permanent link">&para;</a></h3>
+<p>A <strong>constraint</strong> is a limit you must design within, not a quality you aim for. Typical constraints are:</p>
+<ul>
+<li><strong>Budget:</strong> "$40k a month for infrastructure."</li>
+<li><strong>Team:</strong> "six engineers, all strong in Java, none in Go."</li>
+<li><strong>Time:</strong> "launch in four months."</li>
+<li><strong>Regulation:</strong> "EU users' personal data must stay in the EU" (GDPR data residency).</li>
+<li><strong>Existing systems:</strong> "must use the company's identity provider and Oracle database."</li>
+</ul>
+<p>Constraints often rule out designs before quality attributes even come into play. A brilliant design that needs a 20-person platform team is wrong for a team of six.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Once every quality is written down as a number, a new problem shows up: <strong>they conflict</strong>. Making the feed faster (cache it) makes it less fresh. Making it more available (more replicas in more regions) makes it more expensive and harder to keep consistent. You can't max out every quality at once.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Design becomes the art of <strong>trade-offs</strong>: choosing which quality wins in which part of the system, and saying out loud what you gave up.</p>
+</div>
+<h2 id="3-trade-offs">3. Trade-offs<a class="headerlink" href="#3-trade-offs" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>There is no "best" architecture, only one that fits a given set of priorities. Interviewers at senior and staff level care less about the boxes you draw than about whether you can explain <em>why</em> you drew them and what each choice costs.</p>
+</div>
+<p>A <strong>trade-off</strong> is a decision where improving one quality makes another worse. The skill is not to avoid trade-offs (that's impossible) but to make them <strong>on purpose</strong>, in the places where the business can afford them.</p>
+<h3 id="31-the-trade-offs-that-come-up-again-and-again">3.1 The trade-offs that come up again and again<a class="headerlink" href="#31-the-trade-offs-that-come-up-again-and-again" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Trade-off</th>
+<th>You gain</th>
+<th>You pay</th>
+<th>PicShare example</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consistency vs availability</strong></td>
+<td>Every reader sees the latest write</td>
+<td>Some requests fail during a network split</td>
+<td>Like counts may lag; payments must not</td>
+<td><a href="../../#distributed-basics">Distributed Systems Basics</a></td>
+</tr>
+<tr>
+<td><strong>Latency vs consistency</strong></td>
+<td>Fast reads from a nearby copy</td>
+<td>Copy may be a few seconds stale</td>
+<td>Feed reads from a cache or a replica</td>
+<td><a href="../../../storage/#caching">Caching</a></td>
+</tr>
+<tr>
+<td><strong>Read speed vs write speed</strong></td>
+<td>Precomputed feeds load instantly</td>
+<td>Every upload fans out writes to followers</td>
+<td>"Fan-out on write" vs "fan-out on read"</td>
+<td><a href="../../../case-studies/#large-scale">Case Studies</a></td>
+</tr>
+<tr>
+<td><strong>Availability vs cost</strong></td>
+<td>Survive a whole region failing</td>
+<td>Pay for 2× infrastructure</td>
+<td>Multi-region for the feed, single region for admin tools</td>
+<td><a href="../../../layers/#reliability">Reliability</a></td>
+</tr>
+<tr>
+<td><strong>Simplicity vs flexibility</strong></td>
+<td>One codebase, one deploy, easy to debug</td>
+<td>Teams block each other as the system grows</td>
+<td>Monolith now, split later</td>
+<td><a href="../../../compute/#application-architecture">Application Architecture</a></td>
+</tr>
+<tr>
+<td><strong>Synchronous vs asynchronous</strong></td>
+<td>Immediate, simple result</td>
+<td>Coupling: one slow service slows everything</td>
+<td>Make thumbnails in the background via a queue</td>
+<td><a href="../../../network/#messaging">Messaging</a></td>
+</tr>
+<tr>
+<td><strong>Security vs convenience</strong></td>
+<td>Stronger protection</td>
+<td>More friction for users and engineers</td>
+<td>MFA for admins, not for every like</td>
+<td><a href="../../../layers/#security">Security &amp; Identity</a></td>
+</tr>
+<tr>
+<td><strong>Time to market vs scalability</strong></td>
+<td>Ship in weeks</td>
+<td>Rework later</td>
+<td>Managed services first, custom later</td>
+<td><a href="../../../layers/#cost">Cost</a></td>
+</tr>
+</tbody>
+</table>
+<p>Two famous results formalise the first two rows. The <strong>CAP theorem</strong> (conjectured by Brewer in 2000 and proved by Gilbert and Lynch in 2002 [8]) says that when the network splits (a <strong>partition</strong>), a replicated system must choose between consistency and availability. <strong>PACELC</strong> (Abadi, 2012 [9]) adds that <em>even with no partition</em>, there's a trade-off between latency and consistency. Both get a full post later. For now, remember: <strong>when copies of data exist, freshness costs something.</strong></p>
+<h3 id="32-worked-trade-off-availability-of-a-chain-vs-a-team-of-replicas">3.2 Worked trade-off: availability of a chain vs a team of replicas<a class="headerlink" href="#32-worked-trade-off-availability-of-a-chain-vs-a-team-of-replicas" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">Worked example: series and parallel availability</p>
+<p><strong>In series.</strong> A PicShare request passes through a load balancer, an app server and a database, each 99.9% available. All three must work, so (assuming independent failures):</p>
+<div class="arithmatex">\[
+A_{\text{series}} = 0.999 \times 0.999 \times 0.999 = 0.997 \;(99.7\%)
+\]</div>
+<p>Downtime = (1 − 0.997) × 8,760 hours ≈ <strong>26 hours a year</strong>, three times worse than any single part.</p>
+<p><strong>In parallel.</strong> Two database replicas, each only 99% available, where either one can serve a read:</p>
+<div class="arithmatex">\[
+A_{\text{parallel}} = 1 - (1 - 0.99)^2 = 1 - 0.0001 = 0.9999 \;(99.99\%)
+\]</div>
+<p>Two mediocre replicas beat one excellent server. <strong>The trade-off:</strong> double the hardware cost, plus the work of keeping the two copies in sync. That's the consistency problem from row 1 again.</p>
+</div>
+<figure>
+  <img alt="Diagram: three components in series give 99.7%; two replicas in parallel give 99.99%" src="../img/availability-series-parallel.svg" width="700" />
+<br />
+<figcaption>Every part in series multiplies the downtime. Redundant parts in parallel divide it, as long as their failures are independent, which is the part that's hard in practice.</figcaption>
+</figure>
+<details class="note">
+<summary>Why each extra nine costs so much more</summary>
+<p>The Google SRE book notes that each extra step of reliability can cost far more than the last, "100x" in its words, and that users often can't tell the difference: someone on a phone that is only 99% reliable can't distinguish a 99.99% service from a 99.999% one [5]. It also measured typical ISP background error rates of 0.01% to 1%, so errors below that level disappear into the noise of the user's own connection.</p>
+<p>The lesson for design: <strong>pick the availability target from business need, not ambition.</strong> Five nines for a photo feed wastes money that could have bought features.</p>
+</details>
+<h3 id="33-how-to-talk-about-a-trade-off">3.3 How to talk about a trade-off<a class="headerlink" href="#33-how-to-talk-about-a-trade-off" title="Permanent link">&para;</a></h3>
+<p>In design reviews and interviews, a strong trade-off statement has four parts:</p>
+<ol>
+<li><strong>The options:</strong> "We could precompute each user's feed when a photo is uploaded, or build it when the feed is opened."</li>
+<li><strong>The deciding requirement:</strong> "Feed reads outnumber uploads about 250 to 1, and feed p99 must be under 300 ms."</li>
+<li><strong>The choice and its cost:</strong> "So we precompute. Uploads get slower and use more storage."</li>
+<li><strong>The escape hatch:</strong> "Celebrities with 50M followers would make uploads explode, so for them we merge their posts in at read time."</li>
+</ol>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Reasoning about every trade-off from scratch is slow, and the same problems (too many reads, a single point of failure, slow background work) appear in nearly every system. Reinventing the solution each time wastes effort and invites mistakes.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Engineers collected the recurring answers into <strong>architecture patterns</strong> and standard <strong>building blocks</strong>, so a design becomes a composition of well-understood parts.</p>
+</div>
+<h2 id="4-architecture-patterns-and-building-blocks">4. Architecture patterns and building blocks<a class="headerlink" href="#4-architecture-patterns-and-building-blocks" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>A shared toolbox lets you design quickly and lets others understand your design instantly. When you say "put a cache in front of the database", everyone knows the benefit (fast reads) and the risk (stale data).</p>
+</div>
+<h3 id="41-architecture-patterns-the-overall-shape">4.1 Architecture patterns: the overall shape<a class="headerlink" href="#41-architecture-patterns-the-overall-shape" title="Permanent link">&para;</a></h3>
+<p>An <strong>architecture pattern</strong> (or <em>style</em>) is a proven overall structure for a whole system. The main ones you'll meet in this blog:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Idea</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Client–server</strong></td>
+<td>Clients send requests; servers own data and logic</td>
+<td>Almost every web and mobile app</td>
+<td>Server becomes the bottleneck</td>
+</tr>
+<tr>
+<td><strong>Layered (n-tier)</strong></td>
+<td>Presentation → business logic → data, each layer calls only the one below</td>
+<td>Clear separation; classic enterprise apps</td>
+<td>Changes can ripple through every layer</td>
+</tr>
+<tr>
+<td><strong>Monolith</strong></td>
+<td>One deployable unit with all features</td>
+<td>Small teams, early products</td>
+<td>Teams block each other as it grows</td>
+</tr>
+<tr>
+<td><strong>Microservices</strong></td>
+<td>Many small services, each owning its data, deployed independently</td>
+<td>Many teams, parts that scale differently</td>
+<td>Network calls, distributed data, operational load</td>
+</tr>
+<tr>
+<td><strong>Event-driven</strong></td>
+<td>Services react to events on a broker instead of calling each other</td>
+<td>Decoupling, spikes, audit trails</td>
+<td>Harder to trace and debug; eventual consistency</td>
+</tr>
+</tbody>
+</table>
+<p>These get full posts in <a href="../../../compute/#application-architecture">Application Architecture</a>. A key insight for now: <strong>they're trade-offs too</strong>. Microservices trade simplicity for team independence. They aren't "more advanced" than monoliths, just suited to a different set of constraints.</p>
+<h3 id="42-building-blocks-the-standard-parts">4.2 Building blocks: the standard parts<a class="headerlink" href="#42-building-blocks-the-standard-parts" title="Permanent link">&para;</a></h3>
+<p>Most large web systems are assembled from the same dozen components, and each one belongs to one of three <strong>pillars</strong>: <strong>compute</strong> (where code runs), <strong>storage</strong> (where data lives) and <strong>network</strong> (how requests and messages travel). Reliability, security, observability and delivery are <strong>layers</strong> that wrap around all three. Here's PicShare at 10M users, built from these parts:</p>
+<figure>
+  <img alt="Reference architecture for PicShare: users, DNS, CDN, load balancer, stateless app servers, cache, database with replicas, message queue, workers and object storage" src="../img/reference-architecture.svg" width="760" />
+<br />
+<figcaption>A reference web architecture. Every box solves one problem from the table at the start of this post, and each box has its own chapter in one of the three pillars.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Building block</th>
+<th>Problem it solves for PicShare</th>
+<th>Pillar › Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Turns <code>picshare.com</code> into server addresses, and can route users to the nearest region</td>
+<td>Network › <a href="../../../network/#networking">Networking Basics</a></td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>Serves images from a location near each user, fixing the 400 ms wait in Europe</td>
+<td>Network › <a href="../../../network/#traffic">Traffic Management</a></td>
+</tr>
+<tr>
+<td><strong>Load balancer</strong></td>
+<td>Spreads requests over many app servers; removes a failed one</td>
+<td>Network › <a href="../../../network/#traffic">Traffic Management</a></td>
+</tr>
+<tr>
+<td><strong>Stateless app servers</strong></td>
+<td>Any server can handle any request, so you scale by adding servers</td>
+<td>Compute › <a href="../../../compute/#scaling-compute">Scaling Compute</a></td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Serves hot feeds from memory instead of the database</td>
+<td>Storage › <a href="../../../storage/#caching">Caching</a></td>
+</tr>
+<tr>
+<td><strong>Database + replicas</strong></td>
+<td>Stores users, follows and likes durably; replicas take read load and survive failures</td>
+<td>Storage › <a href="../../../storage/#databases">Databases</a>, <a href="../../../storage/#distributed-data">Distributing Data</a></td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>Stores billions of photo files cheaply and durably (instead of a server's disk)</td>
+<td>Storage › <a href="../../../storage/#files-search">Files, Objects &amp; Search</a></td>
+</tr>
+<tr>
+<td><strong>Message queue + workers</strong></td>
+<td>Makes thumbnails and fans out feed updates in the background</td>
+<td>Network › <a href="../../../network/#messaging">Messaging</a></td>
+</tr>
+</tbody>
+</table>
+<p>Compare this with the failure table at the top of the post. Every failure now has a box that answers it: the CDN fixes slow images abroad, replicas and object storage stop data loss, stateless servers behind a load balancer survive restarts, and the cache takes the 8 pm load off the database.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: does PicShare need all this?</p>
+<p>Rough numbers for 10M daily active users decide which boxes are justified (the <a href="../../#thinking">next post</a> shows how to make these estimates):</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Working</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feed reads per second (average)</td>
+<td>10M users × 50 photos viewed ÷ 86,400 s</td>
+<td>≈ <strong>5,800 /s</strong></td>
+</tr>
+<tr>
+<td>Feed reads at peak (3× average)</td>
+<td>5,800 × 3</td>
+<td>≈ <strong>17,000 /s</strong></td>
+</tr>
+<tr>
+<td>Uploads per second</td>
+<td>10M × 0.2 uploads ÷ 86,400 s</td>
+<td>≈ <strong>23 /s</strong></td>
+</tr>
+<tr>
+<td>Read : write ratio</td>
+<td>5,800 ÷ 23</td>
+<td>≈ <strong>250 : 1</strong></td>
+</tr>
+<tr>
+<td>New photo storage per day</td>
+<td>2M photos × 2 MB</td>
+<td><strong>4 TB/day</strong> ≈ 1.5 PB/year</td>
+</tr>
+</tbody>
+</table>
+<p>A 250:1 read-heavy load justifies a cache and read replicas. 1.5 PB a year rules out storing photos on app servers' disks and points to object storage. Only 23 uploads a second means the write path can stay simple. <strong>The numbers tell you which boxes to draw, and which to leave out.</strong></p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Building blocks tell you <em>what</em> you could use, but not <em>how many</em> or <em>whether at all</em>. Without numbers, a design either over-builds (a Kafka cluster for 23 events a second) or under-builds (one database for 17,000 reads a second).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Back-of-the-envelope estimation</strong> turns requirements into numbers such as requests per second, storage and bandwidth, so you can size each block and justify each trade-off. It's the next post in this chapter, followed by latency and bottlenecks, and then a <strong>45-minute framework</strong> for running the whole conversation in an interview.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<p>A one-screen summary of the ideas in this post, for revision:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>One-line definition</th>
+<th>Key number or rule</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional requirement</td>
+<td>What the system does</td>
+<td>3–5 in scope, rest out of scope</td>
+<td>Designing before agreeing on scope</td>
+</tr>
+<tr>
+<td>Non-functional requirement</td>
+<td>How well it does it</td>
+<td>Write as a scenario with a response measure</td>
+<td>"It should be fast and scalable"</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>What you can't change</td>
+<td>Budget, team, time, law, existing systems</td>
+<td>Ignoring the team's size and skills</td>
+</tr>
+<tr>
+<td>Latency percentile</td>
+<td>Value that X% of requests beat</td>
+<td>Target p99 (or p99.9), not the mean</td>
+<td>Reporting averages</td>
+</tr>
+<tr>
+<td>Tail amplification</td>
+<td>Fan-out makes rare slowness common</td>
+<td>1 − 0.99¹⁰⁰ ≈ 63%</td>
+<td>Measuring one server, not the user request</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Share of time or requests that succeed</td>
+<td>99.9% ≈ 8.8 h/yr; 99.99% ≈ 53 min/yr</td>
+<td>Picking five nines by default</td>
+</tr>
+<tr>
+<td>Series vs parallel</td>
+<td>Chains multiply failure; replicas divide it</td>
+<td>0.999³ = 99.7%; 1 − 0.01² = 99.99%</td>
+<td>Assuming replica failures are independent</td>
+</tr>
+<tr>
+<td>Trade-off</td>
+<td>Gaining one quality costs another</td>
+<td>State options, driver, choice, cost</td>
+<td>Presenting a choice with no downside</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What's the difference between functional and non-functional requirements? Give an example of each for a URL shortener.</summary>
+<p><strong>Functional</strong> requirements describe behaviour: "given a long URL, return a short one" and "visiting the short URL redirects to the long one". <strong>Non-functional</strong> requirements describe qualities: "redirects complete in under 50 ms at p99", "99.99% availability for redirects", "short links never collide and are never lost". The non-functional ones drive the design: a 100:1 read/write ratio and a 50 ms redirect target push you towards caching and read replicas, while "never collide" drives the choice of ID generation scheme.</p>
+</details>
+<details class="question">
+<summary>Q2. Why is the average a poor measure of latency? What would you use instead?</summary>
+<p>The average mixes fast and slow requests into a number that may describe no real request, and a few extreme values pull it far from the typical case. In the 20-request example in this post, the mean was 327 ms while the median was 110 ms and the p95 was 1,500 ms. Use <strong>percentiles</strong>: p50 for the typical user and p99 or p99.9 for the tail. The tail matters because fan-out amplifies it. With 100 backend calls per page and a 1% slow rate each, 63% of page loads are slow.</p>
+</details>
+<details class="question">
+<summary>Q3. Your service depends on three downstream services, each 99.95% available. What's the best availability you can promise, and what would you do about it?</summary>
+<p>If all three are required on every request and fail independently: 0.9995³ ≈ 0.9985, so <strong>99.85%</strong>, about 13 hours of downtime a year. You can't promise more than your dependencies give you. Options: (1) make some calls optional, with graceful degradation (show the page without recommendations); (2) cache dependency responses so a short outage doesn't fail requests; (3) call redundant copies of a dependency in parallel; (4) move non-critical work to an asynchronous queue so it's off the request path.</p>
+</details>
+<details class="question">
+<summary>Q4. A product manager asks for 99.999% availability for an internal reporting dashboard. How do you respond?</summary>
+<p>Translate it into cost and downtime: five nines allows about <strong>5 minutes of downtime a year</strong>, which needs multi-region redundancy, automated failover, and very careful deployments, at many times the cost of three nines. Then ask what the business actually loses when the dashboard is down for an hour. For an internal report, usually very little. Propose 99.5% to 99.9% (about 9 to 44 hours a year) and spend the difference on features. Cite the SRE principle that each extra nine costs far more and users often can't perceive it.</p>
+</details>
+<details class="question">
+<summary>Q5. Write a quality attribute scenario for the scalability of a checkout service.</summary>
+<p>Source: shoppers. Stimulus: traffic rises to 10× normal during a flash sale. Artifact: checkout service. Environment: normal operation, with autoscaling enabled. Response: the service adds capacity and keeps processing orders. Response measure: <strong>p99 checkout latency stays under 800 ms and fewer than 0.1% of orders fail, with new capacity online within 3 minutes of the spike starting.</strong> The measure is what makes it testable with a load test.</p>
+</details>
+<details class="question">
+<summary>Q6. What is a trade-off you'd make in designing a social media feed, and how would you justify it?</summary>
+<p>Precompute feeds on write ("fan-out on write") instead of building them on read. <strong>Driver:</strong> reads outnumber writes about 250:1 and feed p99 must be under 300 ms. <strong>Cost:</strong> each upload writes to every follower's feed, which uses more storage and makes uploads slower, and feeds are eventually consistent (a new photo may take seconds to appear). <strong>Escape hatch:</strong> for accounts with millions of followers, skip the fan-out and merge their posts in at read time (a hybrid model).</p>
+</details>
+<details class="question">
+<summary>Q7. How do constraints differ from non-functional requirements? Why do they matter in a design interview?</summary>
+<p>Non-functional requirements are qualities you aim for and can trade against each other. Constraints are fixed limits you must work within: budget, team size and skills, deadline, regulation, existing systems. They matter because they eliminate options early. For example, "EU data must stay in the EU" forces regional data partitioning, and "a team of four" argues against operating fifteen microservices and a self-hosted Kafka cluster. Asking about constraints shows the seniority interviewers look for.</p>
+</details>
+<details class="question">
+<summary>Q8. Two replicas, each 99% available, serve reads. What's the combined availability, and why might the real figure be lower?</summary>
+<p>In theory, 1 − (0.01 × 0.01) = <strong>99.99%</strong>. In practice, replica failures are often <strong>correlated</strong>: both run the same software (a bad deploy breaks both), sit in the same data centre (a power or network failure hits both), or depend on the same database primary. The real figure can be much closer to 99%. That's why designs spread replicas across failure domains (racks, availability zones, regions) and roll out changes to one replica at a time.</p>
+</details>
+<details class="question">
+<summary>Q9. Which of these is an architecture pattern and which is a building block: microservices, load balancer, event-driven architecture, cache?</summary>
+<p><strong>Patterns</strong> (the overall shape of the system): microservices, event-driven architecture. <strong>Building blocks</strong> (individual components you place in a design): load balancer, cache. A pattern decides how the system is divided and how its parts communicate. Building blocks are the parts you assemble within any pattern. You can use a cache in a monolith or in microservices.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=i7twT3x5yv8">
+  <img src="https://img.youtube.com/vi/i7twT3x5yv8/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">System Design Interview: A Step-By-Step Guide</span>
+    <span class="video-card__meta">ByteByteGo · YouTube</span>
+    <span class="video-card__text">A short walk through the interview flow, starting with clarifying functional and non-functional requirements, as in sections 1 and 2 here.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=m8Icp_Cid5o">
+  <img src="https://img.youtube.com/vi/m8Icp_Cid5o/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">System Design for Beginners Course</span>
+    <span class="video-card__meta">freeCodeCamp.org (Gaurav Sen) · YouTube</span>
+    <span class="video-card__text">A 1.5-hour beginner course that designs a live-streaming app end to end, a good second running example after PicShare.</span>
+  </span>
+</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>M. Kleppmann and C. Riccomini, <em>Designing Data-Intensive Applications</em>, 2nd ed., O'Reilly, 2026. Ch. 1 "Trade-Offs in Data Systems Architecture" and ch. 2 "Defining Nonfunctional Requirements". <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch02.html">oreilly.com</a></li>
+<li>L. Bass, P. Clements and R. Kazman, <em>Software Architecture in Practice</em>, 4th ed., Addison-Wesley, 2021. Ch. 3 "Understanding Quality Attributes" (quality attribute scenarios). <a href="https://www.pearson.com/en-us/subject-catalog/p/software-architecture-in-practice/P200000000111/9780137468218">pearson.com</a></li>
+<li>ISO/IEC 25010:2023, <em>Systems and software engineering: Systems and software Quality Requirements and Evaluation (SQuaRE): Product quality model</em>. <a href="https://www.iso.org/standard/78176.html">iso.org</a></li>
+<li>Amazon Web Services, "AWS Well-Architected Framework: Definitions". <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html">docs.aws.amazon.com</a></li>
+<li>B. Beyer, C. Jones, J. Petoff and N. R. Murphy (eds.), <em>Site Reliability Engineering</em>, O'Reilly, 2016. Ch. 3 "Embracing Risk". <a href="https://sre.google/sre-book/embracing-risk/">sre.google</a></li>
+<li>J. Dean and L. A. Barroso, "The Tail at Scale", <em>Communications of the ACM</em> 56(2), 2013. <a href="https://research.google/pubs/pub40801/">research.google</a></li>
+<li><em>Site Reliability Engineering</em>, Appendix A "Availability Table". <a href="https://sre.google/sre-book/availability-table/">sre.google</a></li>
+<li>S. Gilbert and N. Lynch, "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services", <em>ACM SIGACT News</em> 33(2), 2002.</li>
+<li>D. Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story", <em>IEEE Computer</em> 45(2), 2012.</li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Fundamentals">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Fundamentals
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../compute/" class="md-footer__link md-footer__link--next" aria-label="Next: Pillar 1: Compute">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Pillar 1: Compute
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>

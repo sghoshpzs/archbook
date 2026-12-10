@@ -5,23 +5,31 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://sghoshpzs.github.io/archbook/architecture/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
-         <loc>https://sghoshpzs.github.io/archbook/building-blocks/</loc>
-         <lastmod>2026-12-10</lastmod>
-    </url>
-    <url>
          <loc>https://sghoshpzs.github.io/archbook/case-studies/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://sghoshpzs.github.io/archbook/distributed-systems/</loc>
+         <loc>https://sghoshpzs.github.io/archbook/compute/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
-         <loc>https://sghoshpzs.github.io/archbook/foundations/</loc>
+         <loc>https://sghoshpzs.github.io/archbook/fundamentals/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sghoshpzs.github.io/archbook/layers/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sghoshpzs.github.io/archbook/network/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sghoshpzs.github.io/archbook/storage/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>
