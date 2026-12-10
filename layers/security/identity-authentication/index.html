@@ -18,7 +18,7 @@
         <link rel="prev" href="../../">
       
       
-        <link rel="next" href="../../../case-studies/">
+        <link rel="next" href="../authorization/">
       
       
         
@@ -980,6 +980,8 @@
       
         
       
+        
+      
     
     
     
@@ -1288,6 +1290,41 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization: OAuth 2.0, JWT, RBAC & ABAC
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
     </li>
   
 
@@ -1704,7 +1741,7 @@
   
 
   <div class="post-content">
-    <p>LDAP, Active Directory, Kerberos, SAML, OAuth, OIDC and JWT are usually listed together as if they competed with each other. They don't. <strong>Each one answers a different question</strong> in the same architecture. This post sorts them by the problem they solve, then follows how authentication evolved: from a password in every app, to central directories, to tickets, to browser federation, to OIDC tokens that work for web, mobile and Kubernetes. Authorization (OAuth scopes, JWT access tokens, RBAC and ABAC) is the <a href="../../#security">next post</a>.</p>
+    <p>LDAP, Active Directory, Kerberos, SAML, OAuth, OIDC and JWT are usually listed together as if they competed with each other. They don't. <strong>Each one answers a different question</strong> in the same architecture. This post sorts them by the problem they solve, then follows how authentication evolved: from a password in every app, to central directories, to tickets, to browser federation, to OIDC tokens that work for web, mobile and Kubernetes. Authorization (OAuth scopes, JWT access tokens, RBAC and ABAC) is the <a href="../authorization/">next post</a>.</p>
 <div class="admonition tip">
 <p class="admonition-title">TL;DR: remember these five things</p>
 <ol>
@@ -1791,7 +1828,7 @@
 <br />
 <figcaption>The technologies grouped by the problem they solve. They're layers of one design, not alternatives: an IdP can store users in Active Directory, log them into apps with OIDC, and issue JWTs that RBAC rules then evaluate.</figcaption>
 </figure>
-<p>This post covers the top-left two boxes. The <a href="../../#security">next post</a> covers delegated authorization, token formats and authorization models, and <a href="../../../network/networking/http-tls/">HTTP, TLS &amp; mTLS</a> covered transport identity.</p>
+<p>This post covers the top-left two boxes. The <a href="../authorization/">next post</a> covers delegated authorization, token formats and authorization models, and <a href="../../../network/networking/http-tls/">HTTP, TLS &amp; mTLS</a> covered transport identity.</p>
 <h2 id="1-passwords-in-every-app">1. Passwords in every app<a class="headerlink" href="#1-passwords-in-every-app" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">Why needed?</p>
@@ -2122,7 +2159,7 @@
 </div>
 <div class="admonition success">
 <p class="admonition-title">What came next</p>
-<p><strong>Authorization</strong>: OAuth 2.0 scopes and grant types, JWT vs opaque access tokens, and the models that decide access (RBAC, ABAC, ReBAC), including Kubernetes and OpenShift RBAC. That's the <a href="../../#security">next post</a>.</p>
+<p><strong>Authorization</strong>: OAuth 2.0 scopes and grant types, JWT vs opaque access tokens, and the models that decide access (RBAC, ABAC, ReBAC), including Kubernetes and OpenShift RBAC. That's the <a href="../authorization/">next post</a>.</p>
 </div>
 <h2 id="putting-it-together-one-enterprise-login-end-to-end">Putting it together: one enterprise login, end to end<a class="headerlink" href="#putting-it-together-one-enterprise-login-end-to-end" title="Permanent link">&para;</a></h2>
 <table>
@@ -2317,13 +2354,13 @@
         
         
           
-          <a href="../../../case-studies/" class="md-footer__link md-footer__link--next" aria-label="Next: Case Studies">
+          <a href="../authorization/" class="md-footer__link md-footer__link--next" aria-label="Next: Authorization: OAuth 2.0, JWT, RBAC &amp; ABAC">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Case Studies
+                Authorization: OAuth 2.0, JWT, RBAC & ABAC
               </div>
             </div>
             <div class="md-footer__button md-icon">

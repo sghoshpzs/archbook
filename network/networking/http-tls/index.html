@@ -1224,6 +1224,8 @@
       
         
       
+        
+      
     
     
     
@@ -1279,6 +1281,41 @@
     
   
     Identity & Authentication: LDAP, SAML, OIDC & Kerberos
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../layers/security/authorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization: OAuth 2.0, JWT, RBAC & ABAC
   
 
     
@@ -2172,7 +2209,7 @@
 </div>
 <div class="admonition failure">
 <p class="admonition-title">Drawback</p>
-<p>mTLS proves <strong>who</strong> is calling, not <strong>what they may do</strong>. <code>upload-service</code> being authenticated doesn't mean it may delete users. That's authorization (covered in <a href="../../../layers/#security">Security &amp; Identity</a>). Running a private CA, rotating certificates and debugging handshake failures is real operational work. And all these protocols still need packets to cross physical and virtual network devices.</p>
+<p>mTLS proves <strong>who</strong> is calling, not <strong>what they may do</strong>. <code>upload-service</code> being authenticated doesn't mean it may delete users. That's authorization (covered in <a href="../../../layers/security/authorization/">Authorization</a>). Running a private CA, rotating certificates and debugging handshake failures is real operational work. And all these protocols still need packets to cross physical and virtual network devices.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">What came next</p>

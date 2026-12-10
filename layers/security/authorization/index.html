@@ -1,0 +1,2419 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/layers/security/authorization/">
+      
+      
+        <link rel="prev" href="../identity-authentication/">
+      
+      
+        <link rel="next" href="../../../case-studies/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Authorization: OAuth 2.0, JWT, RBAC & ABAC - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Authorization: OAuth 2.0, JWT, RBAC & ABAC
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../../network/">Network</a></li>
+        
+          <li><a href="../../">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../network/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/http-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/network-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/container-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../network/networking/cloud-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking: VPCs, Subnets & Private Connectivity
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Security & Identity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Security & Identity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Authentication: LDAP, SAML, OIDC & Kerberos
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization: OAuth 2.0, JWT, RBAC & ABAC
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authorization: OAuth 2.0, JWT, RBAC & ABAC
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-give-the-app-your-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Give the app your password
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-oauth-20-grants-and-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OAuth 2.0: grants and scopes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. OAuth 2.0: grants and scopes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-which-grant-flow-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Which grant (flow) to use
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-access-tokens-jwt-vs-opaque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Access tokens: JWT vs opaque
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Access tokens: JWT vs opaque">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-a-resource-servers-checks-and-why-revocation-differs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: a resource server's checks, and why revocation differs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-rbac-role-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RBAC: role-based access control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. RBAC: role-based access control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kubernetes-and-openshift-rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Kubernetes and OpenShift RBAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-abac-attribute-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ABAC: attribute-based access control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rebac-relationship-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. ReBAC: relationship-based access control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-policy-engines-pdp-pep-and-opa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Policy engines: PDP, PEP and OPA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together-one-picshare-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together: one PicShare request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-give-the-app-your-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Give the app your password
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-oauth-20-grants-and-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OAuth 2.0: grants and scopes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. OAuth 2.0: grants and scopes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-which-grant-flow-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Which grant (flow) to use
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-access-tokens-jwt-vs-opaque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Access tokens: JWT vs opaque
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Access tokens: JWT vs opaque">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-a-resource-servers-checks-and-why-revocation-differs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: a resource server's checks, and why revocation differs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-rbac-role-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RBAC: role-based access control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. RBAC: role-based access control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kubernetes-and-openshift-rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Kubernetes and OpenShift RBAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-abac-attribute-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. ABAC: attribute-based access control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-rebac-relationship-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. ReBAC: relationship-based access control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-policy-engines-pdp-pep-and-opa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Policy engines: PDP, PEP and OPA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together-one-picshare-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together: one PicShare request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Add-on Layers</a><span class="post-crumb__sep">›</span>
+        <span>2. Security & Identity</span>
+      </div>
+    
+    <h1 class="post-title">Authorization: OAuth 2.0, JWT, RBAC & ABAC</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 25 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+            </li>
+          
+            <li>
+              <a href="#1-give-the-app-your-password">1. Give the app your password</a>
+              
+            </li>
+          
+            <li>
+              <a href="#2-oauth-20-grants-and-scopes">2. OAuth 2.0: grants and scopes</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-which-grant-flow-to-use">2.1 Which grant (flow) to use</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-access-tokens-jwt-vs-opaque">3. Access tokens: JWT vs opaque</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-lab-a-resource-servers-checks-and-why-revocation-differs">3.1 Lab: a resource server's checks, and why revocation differs</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-rbac-role-based-access-control">4. RBAC: role-based access control</a>
+              
+                <ul>
+                  
+                    <li><a href="#41-kubernetes-and-openshift-rbac">4.1 Kubernetes and OpenShift RBAC</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#5-abac-attribute-based-access-control">5. ABAC: attribute-based access control</a>
+              
+            </li>
+          
+            <li>
+              <a href="#6-rebac-relationship-based-access-control">6. ReBAC: relationship-based access control</a>
+              
+            </li>
+          
+            <li>
+              <a href="#7-policy-engines-pdp-pep-and-opa">7. Policy engines: PDP, PEP and OPA</a>
+              
+            </li>
+          
+            <li>
+              <a href="#putting-it-together-one-picshare-request">Putting it together: one PicShare request</a>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>The <a href="../identity-authentication/">previous post</a> answered "who are you?". This one answers "what may you do?", which is really two questions. <strong>Delegated authorization</strong> asks what an <em>app</em> may do on a user's behalf: OAuth 2.0, scopes and access tokens. <strong>Access control models</strong> ask what a <em>user or workload</em> may do to a given resource: RBAC, ABAC, ReBAC and policy engines. Interviews mix the two up all the time, so this post keeps them apart and then joins them at the end.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>OAuth 2.0 = delegated, limited, revocable access.</strong> The user approves at the authorization server, and the app gets an <strong>access token</strong> with <strong>scopes</strong> instead of the user's password. Use <strong>authorization code + PKCE</strong> for user apps, <strong>client credentials</strong> for machines and <strong>device code</strong> for TVs. Implicit and password grants are out (RFC 9700).</li>
+<li><strong>An access token is for the API, an ID token is for the app.</strong> The API checks signature, <code>iss</code>, <code>aud</code>, <code>exp</code> and the scope on every request. Never accept an ID token as an access token.</li>
+<li><strong>JWT vs opaque is a trade-off:</strong> a JWT is verified locally in microseconds but stays valid until it expires. An opaque token needs a lookup (introspection) but can be revoked instantly. Keep JWT lifetimes short.</li>
+<li><strong>RBAC → ABAC → ReBAC:</strong> roles are simple and auditable but explode in number. Attributes add context (owner, region, time). Relationships model sharing ("viewer of the album that contains this photo"). Kubernetes and OpenShift use RBAC, which is additive only, with no deny rules.</li>
+<li><strong>Decouple the decision from the code:</strong> a <strong>PEP</strong> (gateway, sidecar or app) asks a <strong>PDP</strong> (OPA, Cedar, a Zanzibar-style service) and enforces the answer. Default deny, least privilege, and log every decision.</li>
+</ol>
+<p><strong>Memory hook: "Scopes limit the app, roles limit the person, attributes add context, relationships add sharing, policies add one place to decide."</strong></p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Add-on Layers › Security &amp; Identity (post 2 of 4).</p>
+<p><strong>Prerequisites:</strong> <a href="../identity-authentication/">Identity &amp; Authentication</a> (OIDC, ID tokens, JWT validation) and <a href="../../../network/networking/http-tls/">HTTP, TLS &amp; mTLS</a>.</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare's login works. Now four new requests land in the same week:</p>
+<ul>
+<li><strong>PrintPal</strong>, a third-party printing service, wants to read a user's albums so it can print them. It must not delete anything, and the user must be able to cut it off.</li>
+<li>The <strong>smart TV app</strong> needs to log in on a device with no keyboard.</li>
+<li><strong>Moderators</strong> in India may hide reported photos from Indian users, but only during their shift.</li>
+<li><strong>Family albums:</strong> anyone in Priya's "family" group can view every photo in the Goa album, including photos added later.</li>
+</ul>
+<p>And inside the company, <strong>40 teams</strong> share one OpenShift cluster. Developers must be able to deploy to their own namespace, read production, and never read production Secrets.</p>
+<p>No single mechanism does all of this. The ideas below evolved one after another, each fixing the previous one's gap.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["1. Give the app your password"] -- "Full power, forever; can't revoke one app" --&gt; B["2. OAuth 2.0 grants and scopes"]
+    B -- "How does the API check a token on every call, fast?" --&gt; C["3. Access tokens: JWT vs opaque"]
+    C -- "Scopes limit the app, not what the user may touch" --&gt; D["4. RBAC"]
+    D -- "Role explosion; no context such as owner, region, time" --&gt; E["5. ABAC"]
+    E -- "Sharing graphs are hard to express; who-can-see-this is hard to answer" --&gt; F["6. ReBAC"]
+    F -- "Checks still scattered across services and languages" --&gt; G["7. Policy engines: PDP / PEP, OPA"]
+    G -- "Data in transit and at rest still exposed" --&gt; H["&lt;span style='color:#fff'&gt;Next post: Encryption &amp; Secrets&lt;/span&gt;"]
+    style H fill:#3c5ac8</code></pre>
+<h2 id="1-give-the-app-your-password">1. Give the app your password<a class="headerlink" href="#1-give-the-app-your-password" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Before 2007 or so, if a website wanted your contacts from webmail, it asked for your webmail password and logged in as you. This was called the <strong>password anti-pattern</strong>.</p>
+</div>
+<p>How it works: PrintPal stores Priya's PicShare password and calls the API as Priya.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: what PrintPal could do</p>
+<p>With the password, PrintPal can read photos, but it can also delete all 3,200 of them, change the email address and lock Priya out. If PrintPal is breached, attackers get every user's PicShare password. If Priya wants to cut PrintPal off, her only option is to change her password, which also breaks the TV app and every other app she has connected.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p><strong>All or nothing, forever, for everyone.</strong> No way to limit what the app does, for how long, or to revoke just that one app. And it trains users to type passwords into third-party sites, which is exactly what phishing relies on.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>OAuth 2.0</strong>: the user approves a <em>limited</em> grant at the service itself, and the app gets a token, not a password.</p>
+</div>
+<h2 id="2-oauth-20-grants-and-scopes">2. OAuth 2.0: grants and scopes<a class="headerlink" href="#2-oauth-20-grants-and-scopes" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>We want <strong>delegated</strong> access: PrintPal may <em>read albums</em>, for a limited time, until Priya says stop, and without ever seeing her password.</p>
+</div>
+<p><strong>OAuth 2.0</strong> (RFC 6749 [1]) defines four roles:</p>
+<ul>
+<li><strong>Resource owner:</strong> the user (Priya).</li>
+<li><strong>Client:</strong> the app that wants access (PrintPal).</li>
+<li><strong>Authorization server (AS):</strong> issues tokens after the user approves (PicShare's login service, Keycloak, Entra ID, Okta).</li>
+<li><strong>Resource server (RS):</strong> the API that holds the data (the Photos API).</li>
+</ul>
+<figure>
+  <img alt="Four boxes: resource owner, client, authorization server and resource server, with numbered arrows for the request, redirect with scope, user login and consent, access token, and API call with bearer token" src="../img/oauth-roles.svg" width="740" />
+<br />
+<figcaption>The four OAuth roles. The client gets a limited token, never the password.</figcaption>
+</figure>
+<p>A <strong>scope</strong> is a named permission the client asks for, such as <code>photos.read</code>. The user sees "PrintPal wants to view your photos" and clicks Allow. The AS then issues:</p>
+<ul>
+<li>an <strong>access token</strong>: short-lived (minutes to an hour), sent as <code>Authorization: Bearer &lt;token&gt;</code> on every API call (RFC 6750 [2]);</li>
+<li>optionally a <strong>refresh token</strong>: long-lived, used only at the AS to get new access tokens, and revocable.</li>
+</ul>
+<h3 id="21-which-grant-flow-to-use">2.1 Which grant (flow) to use<a class="headerlink" href="#21-which-grant-flow-to-use" title="Permanent link">&para;</a></h3>
+<p>A <strong>grant</strong> is the way the client obtains the token. Pick it by <strong>who is present</strong> and <strong>whether the client can keep a secret</strong>. A server-side app is a <strong>confidential client</strong>. A mobile app or SPA is a <strong>public client</strong>: anything shipped to a device can be extracted.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Grant</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User present, web/mobile/SPA</td>
+<td><strong>Authorization code + PKCE</strong> [3]</td>
+<td>The default. Shown step by step in the <a href="../identity-authentication/#51-the-flow-authorization-code-with-pkce">identity post</a>.</td>
+</tr>
+<tr>
+<td>No user: service-to-service, cron, CI</td>
+<td><strong>Client credentials</strong></td>
+<td>Client authenticates with a secret, private-key JWT or mTLS; token represents the client itself.</td>
+</tr>
+<tr>
+<td>Device with no browser/keyboard (TV, CLI)</td>
+<td><strong>Device authorization grant</strong> (RFC 8628 [4])</td>
+<td>TV shows a short code; user approves on a phone.</td>
+</tr>
+<tr>
+<td>Keep a session going</td>
+<td><strong>Refresh token</strong></td>
+<td>Rotate on every use for public clients.</td>
+</tr>
+<tr>
+<td>Service calls another service <em>as the user</em></td>
+<td><strong>Token exchange</strong> (RFC 8693 [5])</td>
+<td>Swap a token for a narrower one aimed at the next API.</td>
+</tr>
+<tr>
+<td>~~Implicit~~</td>
+<td>Don't use</td>
+<td>Token in the URL fragment leaks via history and referrers. RFC 9700: clients <strong>SHOULD NOT</strong> use it [6].</td>
+</tr>
+<tr>
+<td>~~Resource owner password~~</td>
+<td>Don't use</td>
+<td>The app collects the password: section 1 again. RFC 9700: <strong>MUST NOT</strong> be used [6].</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Worked example: PKCE in numbers</p>
+<p>The mobile app generates a random <strong>code_verifier</strong> of 43 to 128 characters [3], hashes it with SHA-256 and sends the hash (<strong>code_challenge</strong>, method <code>S256</code>) with the authorization request. When it exchanges the code for tokens, it sends the original verifier. An attacker who steals the code from a redirect can't redeem it, because they'd need a 43+ character random string whose hash matches. With 32 random bytes (256 bits) that's 2²⁵⁶ guesses. RFC 9700 makes PKCE mandatory for public clients and recommended for confidential ones [6].</p>
+</div>
+<details class="note">
+<summary>Device grant: how the TV logs in</summary>
+<ol>
+<li>The TV calls <code>POST /device_authorization</code> and receives a <code>device_code</code> (secret, kept on the TV), a <code>user_code</code> such as <code>WDJB-MJHT</code> and a <code>verification_uri</code>.</li>
+<li>The TV shows "Go to picshare.example/device and enter WDJB-MJHT" (or a QR code).</li>
+<li>The TV polls the token endpoint with the <code>device_code</code>. The answer is <code>authorization_pending</code> until the user approves on the phone. The default polling interval is <strong>5 seconds</strong>, and <code>slow_down</code> tells the client to add 5 more [4].</li>
+<li>After approval, the next poll returns the tokens. Same pattern as <code>az login --use-device-code</code> and <code>gh auth login</code>.</li>
+</ol>
+</details>
+<details class="note">
+<summary>Sender-constrained tokens: when a stolen bearer token is too dangerous</summary>
+<p>A <strong>bearer</strong> token works for whoever holds it, like cash. RFC 9700 recommends <strong>sender-constraining</strong> where possible [6]: <strong>mTLS-bound tokens</strong> (RFC 8705) tie the token to the client's certificate, and <strong>DPoP</strong> (RFC 9449) ties it to a key the client proves it holds on each request. A token stolen from a log file is then useless without the private key. Open banking (FAPI) profiles require this.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>The resource server now receives a token on every request. <strong>How does it check it?</strong> Calling the AS for each of PicShare's 20,000 API requests per second adds latency and makes the AS a single point of failure. And what does the token even contain?</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Two token formats with opposite trade-offs: <strong>self-contained JWTs</strong> and <strong>opaque tokens with introspection</strong>.</p>
+</div>
+<h2 id="3-access-tokens-jwt-vs-opaque">3. Access tokens: JWT vs opaque<a class="headerlink" href="#3-access-tokens-jwt-vs-opaque" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>The API must decide, in well under a millisecond, whether a token is genuine, unexpired, meant for this API, and carries the right scope.</p>
+</div>
+<p><strong>Self-contained (JWT) access tokens.</strong> The AS signs a JWT with its private key. RFC 9068 [7] standardises this profile: header <code>typ: at+jwt</code>, and required claims <code>iss</code>, <code>exp</code>, <code>aud</code>, <code>sub</code>, <code>client_id</code>, <code>iat</code>, <code>jti</code>, usually with <code>scope</code>. The API verifies the signature with the AS's public keys (JWKS, cached) and checks the claims. No network call.</p>
+<p><strong>Opaque access tokens.</strong> The token is a random string, a pointer to a record held by the AS. The API asks the AS's <strong>introspection endpoint</strong> (RFC 7662 [8]), which returns <code>{"active": true, "scope": ..., "sub": ...}</code> or just <code>{"active": false}</code>.</p>
+<figure>
+  <img alt="Two rows: a JWT verified locally by the resource server with only periodic key refresh from the authorization server, and an opaque token that the resource server introspects at the authorization server on each call" src="../img/jwt-vs-opaque.svg" width="740" />
+<br />
+<figcaption>JWT: verify locally. Opaque: ask the issuer.</figcaption>
+</figure>
+<h3 id="31-lab-a-resource-servers-checks-and-why-revocation-differs">3.1 Lab: a resource server's checks, and why revocation differs<a class="headerlink" href="#31-lab-a-resource-servers-checks-and-why-revocation-differs" title="Permanent link">&para;</a></h3>
+<p>I wrote a small resource server in Python (PyJWT), issued an RS256 access token, and sent it some good and bad requests. The token header was <code>{"alg": "RS256", "kid": "k1", "typ": "at+jwt"}</code>, the payload carried <code>aud: https://api.picshare.example/photos</code> and <code>scope: photos.read photos.write</code>, and the whole token was <strong>705 bytes</strong>. Output:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>GET  /photos  (photos.read)        -&gt; 200 OK for sub=248289761001 via client=picshare-mobile
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>DELETE /account (account.delete)   -&gt; 403 insufficient_scope (has 'photos.read photos.write', needs 'account.delete')
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ID token sent as access token      -&gt; 401 not an access token (typ=JWT)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Token replayed at billing API      -&gt; 401 InvalidAudienceError: Audience doesn't match
+</code></pre></div>
+<p>The status codes follow RFC 6750 [2]: a bad or expired token is <strong>401 <code>invalid_token</code></strong>, and a valid token without the needed scope is <strong>403 <code>insufficient_scope</code></strong>. The third line is the RFC 9068 <code>typ</code> check: an ID token proves login to the <em>app</em> and must never open the <em>API</em>. The fourth line is the audience check that stops one API replaying a token at another.</p>
+<p>Then I revoked both kinds of token (the user clicked "log out of all devices"):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>introspect before revoke: {'active': True, 'sub': '248289761001', 'scope': 'photos.read photos.write', ...}
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>introspect after revoke:  {'active': False}
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>JWT after the same revoke: 200 OK for sub=248289761001 (still valid until exp, 600 s)
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>RS256 JWT local verify: 55 us per request
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Introspection dict lookup (no network): 0.4 us; add ~1 ms same-AZ round trip in real life
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Worked example: cost of each choice at PicShare scale</p>
+<p>At <strong>20,000 requests/s</strong>, JWT verification costs 20,000 × 55 µs = <strong>1.1 CPU-seconds per second</strong>, about one core spread over the API fleet, with zero calls to the AS. Introspection instead means <strong>20,000 calls/s</strong> to the AS, each adding roughly 1 ms. A 30-second introspection cache per token cuts that sharply, but then revocation is no longer instant either. With 10-minute JWTs, a revoked or stolen token works for <strong>at most 10 minutes</strong>. With 60-minute JWTs, up to an hour.</p>
+</div>
+<details class="note">
+<summary>Real systems: who uses which</summary>
+<ul>
+<li><strong>Kubernetes service-account tokens</strong> are JWTs (bound, time-limited, audience-scoped), validated by the API server (see <a href="../identity-authentication/#53-oidc-for-machines-kubernetes-service-accounts">identity post §5.3</a>).</li>
+<li><strong>OpenShift's built-in OAuth server</strong> issues <strong>opaque</strong> tokens, not JWTs. They start with <code>sha256~</code>. The server stores only a SHA-256 hash of each token as an <code>OAuthAccessToken</code> object, and since OpenShift 4.8 tokens without the prefix are rejected [9]. <code>oc whoami -t</code> prints yours. Validation is therefore a lookup, so <code>oc delete oauthaccesstoken</code> revokes immediately.</li>
+<li><strong>Hybrid ("phantom token") pattern:</strong> clients get opaque tokens, and the API gateway introspects once and forwards a short-lived JWT to internal services. Outsiders can't read the claims, and insiders verify locally.</li>
+</ul>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>A scope says what the <strong>app</strong> may do on the user's behalf (<code>photos.read</code>). It says nothing about <strong>which</strong> photos this <strong>user</strong> may read, or whether Arjun may hide Priya's photo. Scopes are coarse by design. The API still needs a real access-control model.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Access control models, starting with the most widely deployed: <strong>roles</strong>.</p>
+</div>
+<h2 id="4-rbac-role-based-access-control">4. RBAC: role-based access control<a class="headerlink" href="#4-rbac-role-based-access-control" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Granting permissions user by user (an <strong>access control list</strong>, or ACL, on every resource) doesn't scale: 1,200 employees × 30 tools is 36,000 grants to keep correct. Most people in the same job need the same access.</p>
+</div>
+<p><strong>RBAC</strong> puts a level of indirection in between: <strong>users → roles → permissions</strong>. Grant permissions to a role once, and then assign people to roles, ideally via directory groups. When someone changes team, you change one group membership.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">roles</span>    <span class="o">=</span> <span class="p">{</span><span class="s2">"viewer"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"photo:read"</span><span class="p">},</span> <span class="s2">"editor"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"photo:read"</span><span class="p">,</span> <span class="s2">"photo:write"</span><span class="p">},</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>            <span class="s2">"moderator"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"photo:read"</span><span class="p">,</span> <span class="s2">"photo:hide"</span><span class="p">}}</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">bindings</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"priya"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"editor"</span><span class="p">],</span> <span class="s2">"arjun"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"viewer"</span><span class="p">],</span> <span class="s2">"mod-bot"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"moderator"</span><span class="p">]}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># rbac(priya, photo:write) = True; rbac(arjun, photo:write) = False   (lab output)</span>
+</code></pre></div>
+<h3 id="41-kubernetes-and-openshift-rbac">4.1 Kubernetes and OpenShift RBAC<a class="headerlink" href="#41-kubernetes-and-openshift-rbac" title="Permanent link">&para;</a></h3>
+<p>Kubernetes RBAC [10] has four object kinds:</p>
+<ul>
+<li><strong>Role</strong> (namespaced) and <strong>ClusterRole</strong> (cluster-wide) hold <strong>rules</strong>: API groups, resources and verbs (<code>get</code>, <code>list</code>, <code>watch</code>, <code>create</code>, <code>update</code>, <code>patch</code>, <code>delete</code>).</li>
+<li><strong>RoleBinding</strong> grants a role in one namespace. <strong>ClusterRoleBinding</strong> grants it everywhere.</li>
+<li><strong>Subjects</strong> are users and groups (from the authenticator: OIDC claims, certificates, the OpenShift OAuth server) and ServiceAccounts.</li>
+</ul>
+<figure>
+  <img alt="Subjects connected to a RoleBinding in namespace photos-dev pointing to role edit, and to a ClusterRoleBinding pointing to ClusterRole view" src="../img/k8s-rbac.svg" width="740" />
+<br />
+<figcaption>Bindings connect subjects to roles. A RoleBinding may reference a ClusterRole to reuse it in one namespace.</figcaption>
+</figure>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rbac.authorization.k8s.io/v1</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RoleBinding</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">photo-devs-edit</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">photos-dev</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nt">subjects</span><span class="p">:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="nv">Group</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">photo-devs</span><span class="p p-Indicator">,</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">rbac.authorization.k8s.io</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">roleRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="nv">ClusterRole</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">edit</span><span class="p p-Indicator">,</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">rbac.authorization.k8s.io</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>The OpenShift equivalent is <code>oc adm policy add-role-to-group edit photo-devs -n photos-dev</code>. Check the result with <code>kubectl auth can-i delete deployments -n photos-prod --as priya</code> (or <code>oc auth can-i</code>). Facts worth knowing for interviews, all from the Kubernetes docs [10]:</p>
+<ul>
+<li><strong>Permissions are purely additive. There are no deny rules.</strong> Effective access is the union of every binding.</li>
+<li>The built-in <strong><code>view</code></strong> role can't read Secrets, "since reading the contents of Secrets enables access to ServiceAccount credentials". <strong><code>edit</code></strong> <em>can</em> read Secrets and run pods as any ServiceAccount in the namespace, so in effect it holds every ServiceAccount's permissions there. <strong><code>admin</code></strong> can also create Roles and RoleBindings in the namespace. <strong><code>cluster-admin</code></strong> is everything.</li>
+<li><strong>Escalation prevention:</strong> you can only create a role containing permissions you already hold, unless you have the <code>escalate</code> verb. You can only bind roles you hold, unless you have <code>bind</code>.</li>
+<li>A binding's <strong><code>roleRef</code> is immutable</strong>. To change it, delete the binding and create it again.</li>
+<li>The default roles are <strong>aggregated ClusterRoles</strong>: label your CRD's ClusterRole with <code>rbac.authorization.k8s.io/aggregate-to-edit: "true"</code> and every <code>edit</code> holder gets it.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Worked example: the 40-team cluster</p>
+<p>Each team gets <code>admin</code> in its dev namespace, <code>edit</code> in staging (granted to the CI ServiceAccount, not to humans) and <code>view</code> in prod. That's 40 × 3 = <strong>120 RoleBindings</strong>, all to 3 built-in ClusterRoles, generated from Git by GitOps. Production deploys go through the pipeline's ServiceAccount, so no human needs <code>edit</code> in prod, and <code>view</code> keeps prod Secrets out of reach.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p><strong>Role explosion and no context.</strong> PicShare wants "moderators may hide photos <em>in their own region</em> <em>during their shift</em>". In pure RBAC that means a role per combination: 5 regions × 8 departments × 3 levels = <strong>120 roles</strong>, and "during their shift" can't be expressed at all. RBAC also can't say "a user may edit <strong>their own</strong> photos", because ownership belongs to the resource, not the role.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Decide on <strong>attributes</strong> of the user, the resource and the environment, not only on role names.</p>
+</div>
+<h2 id="5-abac-attribute-based-access-control">5. ABAC: attribute-based access control<a class="headerlink" href="#5-abac-attribute-based-access-control" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Real rules mention properties: owner, region, classification, time, device posture. NIST defines <strong>ABAC</strong> as access determined by evaluating attributes of the subject, the object, the requested operation and sometimes the environment against policy [11].</p>
+</div>
+<p>A rule is a boolean expression over four kinds of attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute kind</th>
+<th>PicShare examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Subject</strong></td>
+<td><code>id</code>, <code>groups</code>, <code>region</code>, <code>employment_type</code>, MFA used</td>
+</tr>
+<tr>
+<td><strong>Resource</strong></td>
+<td><code>owner</code>, <code>visibility</code>, <code>region</code>, <code>classification</code></td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td><code>photo:read</code>, <code>photo:hide</code></td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>time of day, source network, device compliance</td>
+</tr>
+</tbody>
+</table>
+<p>The moderator rule from my lab, with default deny:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">if</span> <span class="p">(</span><span class="n">action</span> <span class="o">==</span> <span class="s2">"photo:hide"</span> <span class="ow">and</span> <span class="s2">"moderator"</span> <span class="ow">in</span> <span class="n">subject</span><span class="p">[</span><span class="s2">"groups"</span><span class="p">]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>        <span class="ow">and</span> <span class="n">subject</span><span class="p">[</span><span class="s2">"region"</span><span class="p">]</span> <span class="o">==</span> <span class="n">resource</span><span class="p">[</span><span class="s2">"region"</span><span class="p">]</span> <span class="ow">and</span> <span class="mi">8</span> <span class="o">&lt;=</span> <span class="n">env</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">):</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">allow</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>hide IN photo at 10:00 -&gt; (True,  'moderator, same region, working hours')
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>hide IN photo at 23:00 -&gt; (False, 'no rule matched (default deny)')
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>hide EU photo at 10:00 -&gt; (False, 'no rule matched (default deny)')
+</code></pre></div>
+<p>One rule replaced all 120 roles, and the time condition, which RBAC couldn't express, is now one clause. Real examples are <strong>AWS IAM</strong> policy <code>Condition</code> blocks and tag-based access control (<code>aws:PrincipalTag/team</code> equals <code>aws:ResourceTag/team</code>). IAM's evaluation is a good model to memorise: default deny, an explicit allow grants, and <strong>an explicit deny overrides any allow</strong> [12].</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: owner-only editing</p>
+<p>"Users may edit their own photos" is <code>subject.id == resource.owner</code>, one line. In RBAC it would need a role per photo, which across PicShare's 500 million photos is plainly absurd.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>ABAC is powerful but hard to <strong>review</strong>: answering "who can see photo 42?" means evaluating every rule against every user. Rules depend on attributes being present and fresh (a stale <code>region</code> silently grants or denies). And <strong>sharing</strong> is awkward: "anyone Priya shared the album with, plus members of groups the album was shared with, inherited by every photo inside" is a graph, not an attribute.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Model the relationships directly as a graph: <strong>ReBAC</strong>.</p>
+</div>
+<h2 id="6-rebac-relationship-based-access-control">6. ReBAC: relationship-based access control<a class="headerlink" href="#6-rebac-relationship-based-access-control" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Google Drive, GitHub and PicShare's family albums all grant access through <strong>relationships</strong>: owner of, member of, parent folder of, shared with. You need to answer "can user U do X to object O?" by following those edges, at very large scale.</p>
+</div>
+<p>Google's <strong>Zanzibar</strong> paper (USENIX ATC 2019) [13] describes the model. Store <strong>relation tuples</strong> of the form <code>object#relation@subject</code>, plus a per-namespace config that says how relations imply each other (an owner is also an editor, an editor is also a viewer, a viewer of a folder is a viewer of its files). A <code>check</code> request walks the graph. The paper reports <strong>trillions of access control lists</strong>, <strong>millions of authorization requests per second</strong>, <strong>95th-percentile latency under 10 ms</strong> and <strong>over 99.999% availability</strong> across 3 years in production.</p>
+<figure>
+  <img alt="Three columns comparing RBAC (user to role to permission), ABAC (rule over attributes) and ReBAC (graph of relationship tuples), each with a PicShare example and the question it asks" src="../img/authz-models.svg" width="740" />
+<br />
+<figcaption>Three models, three questions.</figcaption>
+</figure>
+<p>My lab's tuple set, and the checks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>album:goa     owner   user:arjun
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>album:goa     viewer  group:family#member     &lt;- a "userset": every member of family
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>group:family  member  user:priya
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>group:family  member  user:ravi
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>photo:beach   parent  album:goa               &lt;- photos inherit from their album
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>check(photo:beach, viewer, user:arjun) = True    (owner implies viewer, inherited)
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>check(photo:beach, viewer, user:priya) = True    (family member -&gt; album viewer -&gt; photo)
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>check(photo:beach, viewer, user:sam)   = False
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>before: check(photo:beach, viewer, user:ravi) = True
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>after removing ravi from family: check(photo:beach, viewer, user:ravi) = False
+</code></pre></div>
+<p>Removing <strong>one tuple</strong> revoked Ravi's access to every photo in the album, including ones uploaded tomorrow.</p>
+<details class="note">
+<summary>The 'new enemy' problem and zookies</summary>
+<p>Zanzibar must avoid a subtle bug. Alice removes Bob from a folder, <em>then</em> adds a secret file. If a stale replica evaluates the check on the new file against the old ACL, Bob sees it. Zanzibar fixes this by returning a consistency token (a <strong>zookie</strong>) on content writes. Later checks are evaluated at a snapshot at least as fresh as that token, which relies on Spanner's TrueTime ordering [13]. This ties back to the <a href="../../../fundamentals/#distributed-basics">CAP, PACELC &amp; Consistency Models</a> topic.</p>
+</details>
+<p>Open-source and SaaS implementations include <strong>SpiceDB</strong>, <strong>OpenFGA</strong> (CNCF) and <strong>Ory Keto</strong>.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Every service still contains its own <code>if allowed(...)</code> code, in Go, Java and Python, calling different systems with different logic. Auditors ask "show me every rule that grants access to customer data", and the honest answer is "grep 60 repositories". Admission-time rules for the cluster (no privileged pods, images only from our registry) need yet another mechanism.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Pull the decision out of the code into a <strong>policy engine</strong> that every service calls the same way.</p>
+</div>
+<h2 id="7-policy-engines-pdp-pep-and-opa">7. Policy engines: PDP, PEP and OPA<a class="headerlink" href="#7-policy-engines-pdp-pep-and-opa" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>One place to write, test, version and audit decisions, used by APIs, gateways, Kubernetes admission and CI alike.</p>
+</div>
+<p>The vocabulary comes from XACML and NIST [11]:</p>
+<ul>
+<li><strong>PEP (policy enforcement point):</strong> intercepts the request and enforces the decision. Examples: the API gateway, an Envoy sidecar, a middleware, the Kubernetes admission webhook.</li>
+<li><strong>PDP (policy decision point):</strong> evaluates policy and returns allow or deny (and why).</li>
+<li><strong>PIP (policy information point):</strong> supplies attributes (HR system, database, ReBAC graph).</li>
+<li><strong>PAP (policy administration point):</strong> where policies are authored. Today that's usually Git with code review.</li>
+</ul>
+<figure>
+  <img alt="A request reaches the PEP, which sends input JSON to the PDP and receives allow or deny with a reason; the PDP reads policies from the PAP and attributes from the PIP" src="../img/pdp-pep.svg" width="740" />
+<br />
+<figcaption>Separate who enforces from who decides.</figcaption>
+</figure>
+<p><strong>Open Policy Agent (OPA)</strong> is a general-purpose PDP, a CNCF graduated project since February 2021 [14]. Policies are written in <strong>Rego</strong> and evaluated against JSON input. The moderator rule:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">package</span><span class="w"> </span><span class="n">picshare</span><span class="p">.</span><span class="n">authz</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">import</span><span class="w"> </span><span class="n">rego</span><span class="p">.</span><span class="n">v1</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">default</span><span class="w"> </span><span class="n">allow</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">false</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">allow</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">action</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"photo:hide"</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="s2">"moderator"</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">groups</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="nb">input</span><span class="p">.</span><span class="n">subject</span><span class="p">.</span><span class="n">region</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">input</span><span class="p">.</span><span class="n">resource</span><span class="p">.</span><span class="n">region</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="n">hour</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">clock</span><span class="p">(</span><span class="n">time</span><span class="p">.</span><span class="n">now_ns</span><span class="p">())[</span><span class="m">0</span><span class="p">]</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="n">hour</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">8</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="n">hour</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">20</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">}</span>
+</code></pre></div>
+<p>OPA runs as a sidecar or library next to the PEP, so a decision is a local call (typically well under a millisecond for simple policies), and policy bundles are pulled from a server. On Kubernetes, <strong>Gatekeeper</strong> runs OPA as a validating admission webhook ("deny pods that run as root", "images must come from registry.picshare.example"). OpenShift also ships <strong>Security Context Constraints (SCCs)</strong> for pod-level privileges. <strong>AWS Cedar</strong> (behind Amazon Verified Permissions) is another policy language, designed to be analysable.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: policy tests in CI</p>
+<p>The policy repo holds 40 Rego rules and 300 unit tests (<code>opa test</code>). A pull request that lets moderators hide photos outside their region fails the test <code>test_eu_moderator_cannot_hide_in_photo</code> before it ever reaches production, and the PR itself is the audit trail of who changed access and when.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>The PDP is now on the critical path: it must be <strong>fast</strong> (run it locally, not across the network), <strong>available</strong> (decide on fail-closed vs fail-open per endpoint), and <strong>fed fresh data</strong>. Authorization is also only one layer: tokens, data and secrets still travel and sit on disks, readable by anyone who intercepts or steals them.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Encryption and secrets management</strong>: TLS everywhere, encryption at rest, KMS and Vault. That's the next post in this chapter.</p>
+</div>
+<h2 id="putting-it-together-one-picshare-request">Putting it together: one PicShare request<a class="headerlink" href="#putting-it-together-one-picshare-request" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+<th>Question answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Edge / gateway (PEP)</td>
+<td>Is the <strong>access token</strong> valid? (<code>typ</code>, signature, <code>iss</code>, <code>aud</code>, <code>exp</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gateway</td>
+<td>Does the token's <strong>scope</strong> allow this endpoint? (<code>photos.read</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Photos service → PDP</td>
+<td>May <strong>this user</strong> do <strong>this action</strong> to <strong>this photo</strong>? (ReBAC check for sharing + ABAC rule for moderators)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Data layer</td>
+<td>Row-level filters as defence in depth (<code>WHERE owner_id = ?</code> or a sharing join)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Audit</td>
+<td>Log subject, action, resource, decision and policy version</td>
+</tr>
+</tbody>
+</table>
+<p>On the platform side: OIDC login to OpenShift → groups → RBAC bindings decide what each team can do with the API, Gatekeeper or SCCs decide what pods may run, and ServiceAccount tokens carry workload identity.</p>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Strength</th>
+<th>Weakness</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JWT access token</strong></td>
+<td>Local verification (55 µs), no AS dependency</td>
+<td>Valid until <code>exp</code>; claims readable</td>
+<td>High-QPS internal APIs; keep <code>exp</code> at 5–15 min</td>
+</tr>
+<tr>
+<td><strong>Opaque + introspection</strong></td>
+<td>Instant revocation; claims hidden</td>
+<td>A lookup per call (~1 ms) or a cache</td>
+<td>Public clients, high-risk APIs, OpenShift-style platforms</td>
+</tr>
+<tr>
+<td><strong>Auth code + PKCE</strong></td>
+<td>User-approved, no password in app</td>
+<td>Redirects, browser needed</td>
+<td>Any app with a user</td>
+</tr>
+<tr>
+<td><strong>Client credentials</strong></td>
+<td>Simple machine auth</td>
+<td>No user context</td>
+<td>Service-to-service, jobs</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Simple, auditable, fast</td>
+<td>Role explosion, no context</td>
+<td>Platforms (Kubernetes), internal tools, coarse grants</td>
+</tr>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>Context-aware, few rules</td>
+<td>Harder to audit; needs fresh attributes</td>
+<td>Ownership, region, time, data classification</td>
+</tr>
+<tr>
+<td><strong>ReBAC</strong></td>
+<td>Models sharing and inheritance</td>
+<td>Needs a graph service and consistency care</td>
+<td>Documents, albums, orgs/teams, multi-tenant SaaS</td>
+</tr>
+<tr>
+<td><strong>Policy engine (OPA, Cedar)</strong></td>
+<td>One language, tested and versioned</td>
+<td>Extra component on the hot path</td>
+<td>Many services, compliance requirements, Kubernetes admission</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What's the difference between an ID token and an access token? What goes wrong if an API accepts an ID token?</summary>
+<p>An <strong>ID token</strong> (OIDC) tells the <strong>client app</strong> who logged in: <code>aud</code> is the client ID. An <strong>access token</strong> (OAuth) lets the client call an <strong>API</strong>: <code>aud</code> is the API, and it carries scopes. If an API accepts ID tokens, any app that received a user's ID token (any site where the user logged in with the same IdP) can replay it at the API and act as the user. That's a confused deputy attack. Defences: check <code>aud</code> equals this API, and with RFC 9068 tokens check <code>typ: at+jwt</code>.</p>
+</details>
+<details class="question">
+<summary>Q2. Which OAuth grant would you use for a SPA, a mobile app, a nightly batch job, a smart TV and a CLI tool?</summary>
+<p>SPA and mobile: <strong>authorization code + PKCE</strong> (public clients, so no client secret). Batch job: <strong>client credentials</strong> (no user), ideally with private-key JWT or mTLS client authentication. Smart TV: <strong>device authorization grant</strong>. CLI: device grant, or auth code + PKCE with a loopback redirect (<code>http://127.0.0.1:port</code>). Not implicit (RFC 9700: should not), never resource owner password (must not).</p>
+</details>
+<details class="question">
+<summary>Q3. JWT or opaque access tokens? Quantify the revocation problem.</summary>
+<p>A JWT can't be revoked before <code>exp</code> without adding state (a denylist of <code>jti</code>s, which brings back the lookup). With 15-minute tokens, a stolen token works for up to 15 minutes. An opaque token is revoked instantly but costs an introspection call (~1 ms plus AS load: 20,000 requests/s means 20,000 introspections/s, unless cached, which reintroduces a revocation delay equal to the cache TTL). A common answer: short JWTs (5–15 min) plus rotating refresh tokens, revoking at the refresh step, or opaque tokens at the edge exchanged for internal JWTs (phantom token).</p>
+</details>
+<details class="question">
+<summary>Q4. Why is PKCE needed, and why does RFC 9700 recommend it even for confidential clients?</summary>
+<p>An authorization code travels through the browser and can be intercepted (a malicious app registered for the same custom URL scheme, logs, referrers) or injected into another session. With PKCE, the client sends <code>S256(code_verifier)</code> up front and the verifier at redemption, so a stolen code is useless without the verifier. For confidential clients the client secret already blocks redemption by outsiders, but PKCE also prevents <strong>code injection</strong> (an attacker swapping in their own code), so RFC 9700 recommends it for everyone.</p>
+</details>
+<details class="question">
+<summary>Q5. Design authorization for a multi-tenant Kubernetes cluster with 40 teams.</summary>
+<p>Authenticate humans via OIDC (groups claim from the IdP). Per team: <code>admin</code> in dev, <code>edit</code> for the CI ServiceAccount in staging/prod, <code>view</code> for humans in prod, which matters because <code>view</code> excludes Secrets and <code>edit</code> includes them. Generate the RoleBindings from Git via GitOps. Restrict <code>cluster-admin</code> to a break-glass group and audit its use. Add admission policy (Gatekeeper/Kyverno, or SCCs on OpenShift) for pod security, registries and resource limits. NetworkPolicies isolate traffic. Review with <code>kubectl auth can-i --list --as</code>. Remember RBAC is additive: you remove access by removing bindings, not by adding a deny.</p>
+</details>
+<details class="question">
+<summary>Q6. RBAC vs ABAC vs ReBAC: give a PicShare example where each is the right tool.</summary>
+<p><strong>RBAC</strong>: internal admin console, where "support agents can view accounts, support leads can also refund". <strong>ABAC</strong>: "moderators may hide photos in their own region during their shift" or "users may edit photos they own". <strong>ReBAC</strong>: "family group members can view every photo in albums shared with the group, including future photos". Real systems combine them: roles for staff, relationships for sharing, attribute conditions on top.</p>
+</details>
+<details class="question">
+<summary>Q7. How did Zanzibar reach &lt; 10 ms p95 at millions of checks per second, and what is the 'new enemy' problem?</summary>
+<p>Tuples are stored in Spanner, replicated globally. Checks are served from distributed caches with request hedging and de-duplication of concurrent identical checks, and the "Leopard" index flattens deeply nested group memberships so they don't need recursive walks. The <strong>new enemy problem</strong>: removing a user and then adding new content must never let the removed user see the new content because a replica was stale. Zanzibar returns a <strong>zookie</strong> (snapshot token) with content changes and evaluates later checks at a snapshot at least that fresh, using Spanner's TrueTime ordering.</p>
+</details>
+<details class="question">
+<summary>Q8. Where should authorization be enforced: gateway, service or database?</summary>
+<p>In layers. The <strong>gateway</strong> checks token validity and coarse scopes, so junk is rejected cheaply. The <strong>service</strong> checks fine-grained, resource-level rules (only it knows which photo and who owns it), ideally via a shared PDP. The <strong>database</strong> adds row-level filters or row-level security as defence in depth, because a bug in one layer shouldn't expose everything. Default deny everywhere, and log decisions with the policy version for audits.</p>
+</details>
+<details class="question">
+<summary>Q9. Your PDP (OPA service) is down. Fail open or fail closed?</summary>
+<p>Depends on the action's risk. Writes, admin actions and data exports <strong>fail closed</strong> (deny). Some low-risk reads may fail open with a cached last-known decision, which is a business decision to document. Better: avoid the dilemma by running OPA as a <strong>sidecar or library</strong> with policy bundles cached locally, so a central outage only delays policy updates and doesn't stop decisions. Monitor bundle age and alert if policies go stale.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p>Hands-on references for this topic:</p>
+<ul>
+<li><strong>OAuth.net</strong>, "OAuth 2.0" grant-type pages, maintained by an author of the OAuth 2.1 draft. A short page per grant, matching section 2.1. <a href="https://oauth.net/2/">oauth.net</a></li>
+<li><strong>Kubernetes documentation</strong>, "Using RBAC Authorization": the default roles table and the escalation rules from section 4.1. <a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">kubernetes.io</a></li>
+<li><strong>Open Policy Agent documentation</strong>, the Rego playground and the Kubernetes admission tutorial for section 7. <a href="https://www.openpolicyagent.org/docs/latest/">openpolicyagent.org</a></li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>D. Hardt (ed.), RFC 6749, "The OAuth 2.0 Authorization Framework", 2012. <a href="https://www.rfc-editor.org/rfc/rfc6749">rfc-editor.org</a></li>
+<li>M. Jones and D. Hardt, RFC 6750, "The OAuth 2.0 Authorization Framework: Bearer Token Usage", 2012. <a href="https://www.rfc-editor.org/rfc/rfc6750">rfc-editor.org</a></li>
+<li>N. Sakimura et al., RFC 7636, "Proof Key for Code Exchange by OAuth Public Clients", 2015. <a href="https://www.rfc-editor.org/rfc/rfc7636">rfc-editor.org</a></li>
+<li>W. Denniss et al., RFC 8628, "OAuth 2.0 Device Authorization Grant", 2019. <a href="https://www.rfc-editor.org/rfc/rfc8628">rfc-editor.org</a></li>
+<li>M. Jones et al., RFC 8693, "OAuth 2.0 Token Exchange", 2020. <a href="https://www.rfc-editor.org/rfc/rfc8693">rfc-editor.org</a></li>
+<li>T. Lodderstedt et al., RFC 9700, "Best Current Practice for OAuth 2.0 Security", January 2025. <a href="https://www.rfc-editor.org/rfc/rfc9700">rfc-editor.org</a></li>
+<li>V. Bertocci, RFC 9068, "JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens", 2021. <a href="https://www.rfc-editor.org/rfc/rfc9068">rfc-editor.org</a></li>
+<li>J. Richer (ed.), RFC 7662, "OAuth 2.0 Token Introspection", 2015. <a href="https://www.rfc-editor.org/rfc/rfc7662">rfc-editor.org</a></li>
+<li>Red Hat, OpenShift Container Platform "OAuthAccessToken [oauth.openshift.io/v1]" API reference, and Red Hat Bugzilla 1986504 (<code>sha256~</code> token naming). <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/4.15/html/oauth_apis/oauthaccesstoken-oauth-openshift-io-v1">docs.redhat.com</a></li>
+<li>Kubernetes documentation, "Using RBAC Authorization". <a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">kubernetes.io</a></li>
+<li>V. Hu et al., NIST SP 800-162, "Guide to Attribute Based Access Control (ABAC) Definition and Considerations", 2014 (updated 2019). <a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">csrc.nist.gov</a></li>
+<li>AWS, "Policy evaluation logic", IAM User Guide. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html">docs.aws.amazon.com</a></li>
+<li>R. Pang et al., "Zanzibar: Google's Consistent, Global Authorization System", USENIX ATC 2019. <a href="https://www.usenix.org/conference/atc19/presentation/pang">usenix.org</a></li>
+<li>CNCF, "Cloud Native Computing Foundation Announces Open Policy Agent Graduation", 4 February 2021. <a href="https://www.cncf.io/announcements/2021/02/04/cloud-native-computing-foundation-announces-open-policy-agent-graduation/">cncf.io</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../identity-authentication/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Identity &amp; Authentication: LDAP, SAML, OIDC &amp; Kerberos">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Identity & Authentication: LDAP, SAML, OIDC & Kerberos
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../case-studies/" class="md-footer__link md-footer__link--next" aria-label="Next: Case Studies">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Case Studies
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>

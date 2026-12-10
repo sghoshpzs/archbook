@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="600.3pt" height="258.712477pt" viewBox="0 0 600.3 258.712477" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T15:56:23.625945</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.712477 
+L 600.3 258.712477 
+L 600.3 0 
+L 0 0 
+L 0 258.712477 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.918 91.8153 
+L 151.722 91.8153 
+Q 156.4092 91.8153 156.4092 87.2415 
+L 156.4092 30.069 
+Q 156.4092 25.4952 151.722 25.4952 
+L 18.918 25.4952 
+Q 14.2308 25.4952 14.2308 30.069 
+L 14.2308 87.2415 
+Q 14.2308 91.8153 18.918 91.8153 
+z
+" clip-path="url(#p060764513a)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.918 229.0293 
+L 151.722 229.0293 
+Q 156.4092 229.0293 156.4092 224.4555 
+L 156.4092 167.283 
+Q 156.4092 162.7092 151.722 162.7092 
+L 18.918 162.7092 
+Q 14.2308 162.7092 14.2308 167.283 
+L 14.2308 224.4555 
+Q 14.2308 229.0293 18.918 229.0293 
+z
+" clip-path="url(#p060764513a)" style="fill: #fbe8d4; stroke: #d9822b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 425.142 91.8153 
+L 581.382 91.8153 
+Q 586.0692 91.8153 586.0692 87.2415 
+L 586.0692 30.069 
+Q 586.0692 25.4952 581.382 25.4952 
+L 425.142 25.4952 
+Q 420.4548 25.4952 420.4548 30.069 
+L 420.4548 87.2415 
+Q 420.4548 91.8153 425.142 91.8153 
+z
+" clip-path="url(#p060764513a)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 425.142 229.0293 
+L 581.382 229.0293 
+Q 586.0692 229.0293 586.0692 224.4555 
+L 586.0692 167.283 
+Q 586.0692 162.7092 581.382 162.7092 
+L 425.142 162.7092 
+Q 420.4548 162.7092 420.4548 167.283 
+L 420.4548 224.4555 
+Q 420.4548 229.0293 425.142 229.0293 
+z
+" clip-path="url(#p060764513a)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(37.813242 55.081354)">Resource owner</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(36.850195 67.684225)">(Priya, the user)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(68.059805 192.295764)">Client</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(44.101758 204.898635)">(PrintPal app)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(442.293094 55.081764)">Authorization server</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(429.469148 67.684635)">(login.picshare.example)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(455.253211 192.295354)">Resource server</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(466.338094 204.898225)">(Photos API)</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 46.26 94.956158 
+Q 46.26 127.262867 46.26 158.004329 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 48.46 153.604329 
+L 46.26 158.004329 
+L 44.06 153.604329 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(54.072 127.840596)">1. 'Print my</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(54.072 139.243193)">Goa album'</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 159.461823 162.800376 
+Q 288.43083 116.781043 415.925628 71.287743 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 411.042191 70.694413 
+L 415.925628 71.287743 
+L 412.520902 74.838495 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #7a7a7a" x="343.116" y="89.14725" transform="rotate(-0 343.116 89.14725)">2. redirect, scope=photos.read</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 159.581621 37.692 
+Q 288.431722 37.692 415.716574 37.692 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 411.316574 35.492 
+L 415.716574 37.692 
+L 411.316574 39.892 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="288.432" y="29.692523" transform="rotate(-0 288.432 29.692523)">3. Priya logs in at the AS and clicks 'Allow'</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 417.410163 87.937051 
+Q 288.433228 135.837669 160.923614 183.19334 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 165.814278 183.723825 
+L 160.923614 183.19334 
+L 164.2824 179.5991 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #7a7a7a" x="257.184" y="173.00025" transform="rotate(-0 257.184 173.00025)">4. access token (read-only, 1 h)</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 159.581621 213.021 
+Q 288.431722 213.021 415.716574 213.021 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 411.316574 210.821 
+L 415.716574 213.021 
+L 411.316574 215.221 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="288.432" y="205.021523" transform="rotate(-0 288.432 205.021523)">5. GET /albums/goa  Authorization: Bearer &lt;token&gt;</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="249.23025" transform="rotate(-0 300.15 249.23025)">The client never sees Priya's password; the token is limited (scope), short-lived (exp) and revocable.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p060764513a">
+   <rect x="7.2" y="7.2" width="585.9" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>
