@@ -275,7 +275,7 @@ It's the same `DNAT` we wrote by hand for Docker, generated automatically and sp
     Everything here assumes **you own the network**: you can run BGP, choose MTUs, and send VXLAN between hosts. In a public cloud, the "physical" network is itself a virtual network run by the provider, with its own rules about which IPs exist, how routes work, and what traffic is allowed.
 
 !!! success "What came next"
-    **Cloud networking**: VPCs, subnets, route tables, security groups, NAT gateways and private connectivity. These are the provider's version of every device in this chapter. That's the final post of Networking Basics.
+    **Cloud networking**: VPCs, subnets, route tables, security groups, NAT gateways and private connectivity. These are the provider's version of every device in this chapter. That's the [final post](cloud-networking.md) of Networking Basics.
 
 ## Trade-offs at a glance
 

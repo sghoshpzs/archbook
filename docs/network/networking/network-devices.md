@@ -3,7 +3,7 @@ title: "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)"
 status: deep
 ---
 
-Packets don't teleport. They cross **hubs, switches, bridges and routers**, and in modern infrastructure most of those devices are **software inside the Linux kernel**. This post explains what each device does, at which layer it works, and how to build each one with `ip` and `bridge` commands. Those same building blocks power Docker, Kubernetes and cloud networks in the next two posts.
+Packets don't teleport. They cross **hubs, switches, bridges and routers**, and in modern infrastructure most of those devices are **software inside the Linux kernel**. This post explains what each device does, at which layer it works, and how to build each one with `ip` and `bridge` commands. Those same building blocks power Docker, Kubernetes and cloud networks in the next two posts: [Container Networking](container-networking.md) and [Cloud Networking](cloud-networking.md).
 
 !!! tip "TL;DR: remember these five things"
     1. **Hub = L1 repeater** (sends every frame out of every port). **Switch = L2**: it learns which MAC address lives behind which port and forwards only there. **Router = L3**: it forwards between subnets using IP routing tables.
@@ -139,7 +139,7 @@ To carry several VLANs over one cable between switches, frames are **tagged** wi
 !!! example "Worked example: VLAN arithmetic"
     - VLAN ID field = 12 bits gives 2¹² = 4,096 values. IDs 0 and 4,095 are reserved, so **4,094 usable VLANs**.
     - Tag overhead = 4 bytes per frame. On a full 1,518-byte frame that's 4 ÷ 1,522 ≈ **0.26%**, which is negligible.
-    - A cloud provider with 1 million customer networks can't give each one a VLAN: 1,000,000 ÷ 4,094 ≈ 244 times too few. That limit is why **VXLAN** (24-bit ID, about 16.7 million segments) was invented. It's in the next post.
+    - A cloud provider with 1 million customer networks can't give each one a VLAN: 1,000,000 ÷ 4,094 ≈ 244 times too few. That limit is why **VXLAN** (24-bit ID, about 16.7 million segments) was invented. It's in the [next post](container-networking.md).
 
 ### 2.1 VLANs on Linux
 
@@ -241,7 +241,7 @@ IP 10.2.0.20 > 10.2.0.1: ICMP echo reply, id 1389, seq 1, length 64
     - PicShare's 500 servers each keep 200 connections open to one external payment API (same IP:443): 500 × 200 = 100,000. That's more than 64,000, so connections start failing (**SNAT port exhaustion**).
     - The fix: add public IPs to the NAT gateway (2 IPs give about 128,000), or reuse connections with pooling.
 
-    Cloud NAT gateways document exactly this per-destination limit, so it's a common production incident.
+    Cloud NAT gateways have the same per-destination limit. AWS documents 55,000 simultaneous connections per IP to each unique destination (see [Cloud Networking](cloud-networking.md)), so this is a common production incident.
 
 ??? note "Inter-VLAN routing: router-on-a-stick and L3 switches"
     To route between VLANs, give the router one **sub-interface per VLAN** on a single trunk link (`eth0.10` with 10.10.0.1, `eth0.20` with 10.20.0.1). This is "router on a stick". Every inter-VLAN packet crosses that one link twice, so data centres instead use **L3 switches**, which route between VLANs in hardware. Each VLAN gets a virtual interface (SVI) as its gateway. On Linux, the equivalent is a VLAN-aware bridge with an IP address on each VLAN interface of the bridge, plus `ip_forward=1`.
@@ -250,7 +250,7 @@ IP 10.2.0.20 > 10.2.0.1: ICMP echo reply, id 1389, seq 1, length 64
     Physical switches and routers are configured by hand, through change tickets, in minutes or hours. A Kubernetes node creates and deletes **pods every few seconds**, each needing its own interface, IP address, switch port and routes, on hundreds of nodes at once.
 
 !!! success "What came next"
-    Linux provides all of these devices **in software**, created with one command each. The next section lists them, and the next post wires them together automatically for containers.
+    Linux provides all of these devices **in software**, created with one command each. The next section lists them, and the [next post](container-networking.md) wires them together automatically for containers.
 
 ## 4. Virtual network devices in Linux
 
@@ -276,7 +276,7 @@ IP 10.2.0.20 > 10.2.0.1: ICMP echo reply, id 1389, seq 1, length 64
     We wired every veth, bridge port, IP address and route **by hand**. A container platform must do this automatically for every container on every host, give each one a unique IP across the cluster, and connect containers on **different hosts**, which a single bridge can't do.
 
 !!! success "What came next"
-    **Container networking** (Docker's bridge mode, port publishing with NAT, VXLAN overlays and Kubernetes CNI plugins) automates exactly these devices. That's the next post.
+    **Container networking** (Docker's bridge mode, port publishing with NAT, VXLAN overlays and Kubernetes CNI plugins) automates exactly these devices. That's the [next post](container-networking.md).
 
 ## Trade-offs at a glance
 

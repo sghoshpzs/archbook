@@ -12,8 +12,8 @@ PALETTE = {"blue": (LBLUE, BLUE), "orange": (LORANGE, ORANGE), "green": (LGREEN,
 
 def box(ax, x, y, w, h, text, color="blue", fs=10, solid=False, bold=False, ls="-"):
     lf, ef = PALETTE[color]
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", fc=ef if solid else lf, ec=ef, lw=1.4, ls=ls))
-    ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=fs, color="#fff" if solid else DARK, weight="bold" if bold else "normal")
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", fc=ef if solid else lf, ec=ef, lw=1.4, ls=ls, zorder=2))
+    ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=fs, color="#fff" if solid else DARK, weight="bold" if bold else "normal", zorder=3)
 
 def arrow(ax, a, b, color="#9a9a9a", dashed=False, text=None, tpos=0.5, toff=(0, 0.15), fs=9.5, both=False):
     ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="<->" if both else "->", color=color, lw=1.4, ls="--" if dashed else "-"))

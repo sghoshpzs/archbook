@@ -133,7 +133,7 @@ PATHS = [
                  T("http-tls", "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS", "deep", "Explains the protocols, not the boxes packets cross"),
                  T("network-devices", "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)", "deep", "Physical boxes; containers on one host need virtual networks"),
                  T("container-networking", "Container Networking: Namespaces, veth, Bridges, VXLAN & CNI", "deep", "Cloud tenants need isolated networks on shared hardware"),
-                 T("cloud-networking", "Cloud Networking: VPCs, Subnets & Private Connectivity"),
+                 T("cloud-networking", "Cloud Networking: VPCs, Subnets & Private Connectivity", "deep"),
             ]},
             {"key": "traffic", "title": "Traffic Management",
              "why": "Spread load, keep it close to users, and protect services from too much of it.",
