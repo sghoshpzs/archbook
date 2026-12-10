@@ -1,0 +1,2192 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/network/networking/http-tls/">
+      
+      
+        <link rel="prev" href="../url-to-response/">
+      
+      
+        <link rel="next" href="../../../layers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-http11-request-and-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. HTTP/1.1: request and response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. HTTP/1.1: request and response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-keep-alive-and-the-six-connection-workaround" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Keep-alive and the six-connection workaround
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tls-encryption-integrity-and-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TLS: encryption, integrity and identity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. TLS: encryption, integrity and identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-tls-13-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The TLS 1.3 handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-certificates-and-the-chain-of-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Certificates and the chain of trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-where-tls-ends-termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Where TLS ends: termination
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-http2-many-streams-on-one-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HTTP/2: many streams on one connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-http3-and-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HTTP/3 and QUIC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mtls-both-sides-authenticate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. mTLS: both sides authenticate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. mTLS: both sides authenticate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mtls-in-our-lab-three-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 mTLS in our lab: three outcomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-where-mtls-is-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Where mTLS is used
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-http11-request-and-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. HTTP/1.1: request and response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. HTTP/1.1: request and response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-keep-alive-and-the-six-connection-workaround" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Keep-alive and the six-connection workaround
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tls-encryption-integrity-and-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TLS: encryption, integrity and identity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. TLS: encryption, integrity and identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-tls-13-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The TLS 1.3 handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-certificates-and-the-chain-of-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Certificates and the chain of trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-where-tls-ends-termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Where TLS ends: termination
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-http2-many-streams-on-one-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HTTP/2: many streams on one connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-http3-and-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HTTP/3 and QUIC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-mtls-both-sides-authenticate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. mTLS: both sides authenticate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. mTLS: both sides authenticate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-mtls-in-our-lab-three-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 mTLS in our lab: three outcomes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-where-mtls-is-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Where mTLS is used
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 3: Network & Communication</a><span class="post-crumb__sep">›</span>
+        <span>1. Networking Basics</span>
+      </div>
+    
+    <h1 class="post-title">HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 20 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+            </li>
+          
+            <li>
+              <a href="#1-http11-request-and-response">1. HTTP/1.1: request and response</a>
+              
+                <ul>
+                  
+                    <li><a href="#11-keep-alive-and-the-six-connection-workaround">1.1 Keep-alive and the six-connection workaround</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#2-tls-encryption-integrity-and-identity">2. TLS: encryption, integrity and identity</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-the-tls-13-handshake">2.1 The TLS 1.3 handshake</a></li>
+                  
+                    <li><a href="#22-certificates-and-the-chain-of-trust">2.2 Certificates and the chain of trust</a></li>
+                  
+                    <li><a href="#23-where-tls-ends-termination">2.3 Where TLS ends: termination</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-http2-many-streams-on-one-connection">3. HTTP/2: many streams on one connection</a>
+              
+            </li>
+          
+            <li>
+              <a href="#4-http3-and-quic">4. HTTP/3 and QUIC</a>
+              
+            </li>
+          
+            <li>
+              <a href="#5-mtls-both-sides-authenticate">5. mTLS: both sides authenticate</a>
+              
+                <ul>
+                  
+                    <li><a href="#51-mtls-in-our-lab-three-outcomes">5.1 mTLS in our lab: three outcomes</a></li>
+                  
+                    <li><a href="#52-where-mtls-is-used">5.2 Where mTLS is used</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p><strong>HTTP</strong> is the language almost every API and web page speaks. <strong>TLS</strong> wraps it in encryption and proves the server's identity, and <strong>mTLS</strong> goes one step further, proving the <em>client's</em> identity too, which is how services inside a data centre trust each other. This post follows how HTTP evolved from one request per connection to multiplexed streams over QUIC, and how TLS and mTLS secure each step.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>HTTP/1.1 sends one request at a time per connection,</strong> so browsers open about 6 connections per host, and slow responses block the ones behind them.</li>
+<li><strong>TLS gives three guarantees:</strong> confidentiality (encryption), integrity (tamper detection) and authentication (the server's certificate chains up to a CA the client trusts). TLS 1.3 needs <strong>1 RTT</strong> to set up; TLS 1.2 needed 2.</li>
+<li><strong>HTTP/2 multiplexes</strong> many requests over one TCP connection, but one lost packet still stalls all of them (TCP head-of-line blocking).</li>
+<li><strong>HTTP/3 runs over QUIC (UDP),</strong> with TLS 1.3 built in: one combined handshake, independent streams, and connections that survive a change of network.</li>
+<li><strong>mTLS = both sides present certificates.</strong> It's the standard way to authenticate service-to-service calls (service meshes, Kubernetes components, zero trust). Its real cost is certificate issuance and rotation, not CPU.</li>
+</ol>
+<p><strong>Memory hook: "One lane, locked lane, many lanes, own lanes, ID check both ways."</strong> HTTP/1.1, TLS, HTTP/2, HTTP/3, mTLS.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Network &amp; Communication › Networking Basics (post 2 of 5).</p>
+<p><strong>Prerequisites:</strong> <a href="../url-to-response/">From URL to Response</a> (TCP handshake, RTT, slow start, UDP).</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>The <a href="../url-to-response/">previous post</a> ended with PicShare's bytes crossing the internet <strong>in plain text</strong>. Anyone on the café Wi-Fi, the ISP, or a compromised router could:</p>
+<ul>
+<li><strong>read</strong> the session cookie and log in as the user,</li>
+<li><strong>change</strong> the response, for example inject ads or malware into the feed, or</li>
+<li><strong>pretend</strong> to be <code>picshare.example</code> after poisoning DNS.</li>
+</ul>
+<p>Meanwhile, the feed page needs <strong>60 small images</strong>, and the user is 200 ms away from the Virginia region. Every extra round trip is visible. So we need two things at once: <strong>security</strong> and <strong>fewer round trips</strong>. The history of HTTP and TLS is the story of delivering both.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["HTTP/1.1: text requests over TCP"] -- "Plain text: anyone on the path can read or change it" --&gt; B["2. TLS: encryption + server identity"]
+    B -- "Extra handshake RTTs; still one request at a time per connection" --&gt; C["3. HTTP/2: many streams on one connection"]
+    C -- "One lost TCP packet stalls every stream; TCP and TLS handshakes are separate" --&gt; D["4. HTTP/3 over QUIC"]
+    D -- "Only the server proves who it is; services need to know who's calling" --&gt; E["5. mTLS: both sides authenticate"]
+    E -- "These are protocols; packets still cross physical and virtual boxes" --&gt; F["&lt;span style='color:#fff'&gt;Next post: Network Devices&lt;/span&gt;"]
+    style F fill:#3c5ac8</code></pre>
+<h2 id="1-http11-request-and-response">1. HTTP/1.1: request and response<a class="headerlink" href="#1-http11-request-and-response" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>HTTP's semantics (methods, status codes, headers, caching rules) are shared by every version. HTTP/2 and HTTP/3 change only how the bytes travel. Learn the semantics once, here.</p>
+</div>
+<p><strong>HTTP</strong> is a request/response protocol. Its semantics are defined in RFC 9110 [1], and the HTTP/1.1 wire format in RFC 9112 [2]. The request we captured in the last post was plain text:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">GET</span> <span class="nn">/feed</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">Host</span><span class="o">:</span> <span class="l">10.0.0.2</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">User-Agent</span><span class="o">:</span> <span class="l">curl/8.5.0</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="na">Accept</span><span class="o">:</span> <span class="l">*/*</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Purpose</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Method</strong></td>
+<td>What to do</td>
+<td><code>GET</code> (read), <code>POST</code> (create), <code>PUT</code> (replace), <code>PATCH</code> (modify), <code>DELETE</code></td>
+</tr>
+<tr>
+<td><strong>Path</strong></td>
+<td>Which resource</td>
+<td><code>/feed</code>, <code>/photos/42</code></td>
+</tr>
+<tr>
+<td><strong>Headers</strong></td>
+<td>Metadata</td>
+<td><code>Host</code>, <code>Authorization</code>, <code>Content-Type</code>, <code>Cache-Control</code>, <code>Cookie</code></td>
+</tr>
+<tr>
+<td><strong>Status code</strong></td>
+<td>Result class</td>
+<td><code>2xx</code> success, <code>3xx</code> redirect, <code>4xx</code> client error, <code>5xx</code> server error</td>
+</tr>
+</tbody>
+</table>
+<p>Two properties matter a lot for system design:</p>
+<ul>
+<li><strong>Safe</strong> methods (<code>GET</code>, <code>HEAD</code>) don't change state, so caches and CDNs can store their responses.</li>
+<li><strong>Idempotent</strong> methods (<code>GET</code>, <code>PUT</code>, <code>DELETE</code>) can be repeated with the same effect. That makes them safe to <strong>retry</strong> after a timeout. <code>POST</code> isn't idempotent, which is why payment APIs add idempotency keys (see <a href="../../#apis">API Design</a>).</li>
+</ul>
+<h3 id="11-keep-alive-and-the-six-connection-workaround">1.1 Keep-alive and the six-connection workaround<a class="headerlink" href="#11-keep-alive-and-the-six-connection-workaround" title="Permanent link">&para;</a></h3>
+<p>HTTP/1.1 keeps connections open by default (<strong>persistent connections</strong>), so later requests skip the TCP handshake. But on one connection, requests are answered <strong>one at a time, in order</strong>. A slow response blocks the ones queued behind it. <strong>Pipelining</strong> (sending several requests without waiting) was specified, but browsers never enabled it widely because buggy proxies broke it.</p>
+<p>Browsers work around this by opening <strong>about six parallel connections per host</strong>. That's a browser convention, not a protocol rule.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: 60 thumbnails over HTTP/1.1</p>
+<p>PicShare's feed loads 60 small thumbnails from Virginia (RTT 200 ms). Assume each thumbnail is small enough that one round trip fetches it once the connection is warm.</p>
+<ul>
+<li>Six connections, each fetching 60 ÷ 6 = 10 images one after another, gives 10 rounds × 200 ms = <strong>2.0 s</strong>,</li>
+<li>plus opening the six connections (TCP + TLS 1.3 = 2 RTT, done in parallel) = 400 ms,</li>
+<li>total ≈ <strong>2.4 s</strong>, nearly all of it spent waiting on distance.</li>
+</ul>
+<p>Teams used to fight this with <strong>domain sharding</strong> (spreading images over <code>img1.</code>, <code>img2.</code> … to get more connections) and <strong>sprites</strong> (packing many images into one). Both are hacks around a protocol limit.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Everything travels in <strong>plain text</strong>: cookies, tokens, photos, passwords. And the client has no proof that the server at <code>203.0.113.10</code> really is PicShare.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>TLS</strong> encrypts the connection and proves the server's identity with a certificate.</p>
+</div>
+<h2 id="2-tls-encryption-integrity-and-identity">2. TLS: encryption, integrity and identity<a class="headerlink" href="#2-tls-encryption-integrity-and-identity" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Without TLS, any network hop can read or modify traffic, and DNS spoofing lets an attacker pose as your server. Browsers now mark plain-HTTP pages "Not secure", and HTTP/2 and HTTP/3 are, in practice, only ever used over TLS.</p>
+</div>
+<p><strong>TLS</strong> (Transport Layer Security; version 1.3 is RFC 8446 [3]) sits between TCP and HTTP. HTTPS is simply "HTTP over TLS" on port 443. It provides:</p>
+<table>
+<thead>
+<tr>
+<th>Guarantee</th>
+<th>Meaning</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confidentiality</strong></td>
+<td>Eavesdroppers see only ciphertext</td>
+<td>Symmetric encryption (AES-GCM, ChaCha20-Poly1305) with session keys</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>Any modification is detected</td>
+<td>Authenticated encryption (AEAD)</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>The server is who it claims to be</td>
+<td><strong>X.509 certificate</strong> signed by a trusted CA, plus a signature proving the server holds the private key</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-the-tls-13-handshake">2.1 The TLS 1.3 handshake<a class="headerlink" href="#21-the-tls-13-handshake" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C-&gt;&gt;S: ClientHello (versions, cipher suites, key share)
+    S--&gt;&gt;C: ServerHello (key share) + {Certificate, CertificateVerify, Finished}
+    Note over C,S: Both derive session keys from the two key shares (ECDHE)
+    C-&gt;&gt;S: {Finished} + {GET /feed}
+    S--&gt;&gt;C: {200 OK ...}</code></pre>
+<p>Braces <code>{}</code> mean "encrypted". The client sends its <strong>key share</strong> in the very first message, so after <strong>one round trip</strong> both sides can derive the same secret keys with <strong>ephemeral Diffie–Hellman (ECDHE)</strong>. Because these keys are thrown away after the session, a stolen server key later can't decrypt recorded traffic. This property is called <strong>forward secrecy</strong>. TLS 1.3 removed the old RSA key exchange that lacked it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TLS 1.2 (RFC 5246)</th>
+<th>TLS 1.3 (RFC 8446)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handshake round trips</td>
+<td>2</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Resumption</td>
+<td>1 RTT</td>
+<td><strong>0-RTT</strong> possible (early data)</td>
+</tr>
+<tr>
+<td>Key exchange</td>
+<td>RSA or (EC)DHE</td>
+<td>(EC)DHE only, so always forward secret</td>
+</tr>
+<tr>
+<td>Certificate sent</td>
+<td>In clear text</td>
+<td><strong>Encrypted</strong></td>
+</tr>
+<tr>
+<td>Cipher suites</td>
+<td>Dozens, some weak</td>
+<td>5, all AEAD</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">0-RTT data can be replayed</p>
+<p>With TLS 1.3 0-RTT, a returning client sends its request in the first flight, before the handshake completes. An attacker can <strong>replay</strong> that flight. RFC 8446 warns about this, so servers should accept 0-RTT only for <strong>idempotent</strong> requests such as <code>GET /feed</code>, never for <code>POST /payments</code>.</p>
+</div>
+<h3 id="22-certificates-and-the-chain-of-trust">2.2 Certificates and the chain of trust<a class="headerlink" href="#22-certificates-and-the-chain-of-trust" title="Permanent link">&para;</a></h3>
+<p>How does the browser know the certificate is genuine? The server's <strong>leaf certificate</strong> is signed by an <strong>intermediate CA</strong>, which is signed by a <strong>root CA</strong> that is already in the client's <strong>trust store</strong> (shipped with the OS or browser). The client checks every signature up the chain, plus:</p>
+<ul>
+<li>the <strong>hostname</strong> is in the certificate's Subject Alternative Name (SAN),</li>
+<li>the current date is within the validity period,</li>
+<li>the <strong>key usage</strong> allows server authentication, and</li>
+<li>(optionally) the certificate isn't revoked.</li>
+</ul>
+<figure>
+  <img alt="Chain of trust: root CA signs intermediate, which signs the leaf; the client verifies upwards to a root in its trust store" src="../img/chain-of-trust.svg" width="720" />
+<br />
+<figcaption>The server sends its leaf and intermediate certificates. The client verifies the chain up to a root it already trusts. The root's private key stays offline.</figcaption>
+</figure>
+<p>Certificate lifetimes are getting much shorter. Under CA/Browser Forum ballot SC-081 [4], the maximum lifetime of public TLS certificates drops to <strong>200 days from March 2026</strong>, <strong>100 days from March 2027</strong> and <strong>47 days from March 2029</strong>. Manual renewal stops being an option, so <strong>automate issuance</strong> (ACME/Let's Encrypt, cert-manager in Kubernetes).</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: TLS in our lab, real output</p>
+<p>We created a private CA and a server certificate for <code>feed.picshare.internal</code> with <code>openssl</code>, ran <code>openssl s_server</code>, and connected with <code>openssl s_client -brief</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Protocol version: TLSv1.3
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Ciphersuite: TLS_AES_256_GCM_SHA384
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Peer certificate: CN = feed.picshare.internal
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Signature type: ECDSA
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Verification: OK
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Verified peername: feed.picshare.internal
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Server Temp Key: X25519, 253 bits
+</code></pre></div>
+<p>Reading it: TLS 1.3, AES-256-GCM for the data, an ECDSA certificate that chains to our CA, and an <strong>X25519 ephemeral key</strong> (that's the ECDHE forward-secrecy part). Asking for the wrong hostname fails exactly as a browser would:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>$ openssl s_client ... -verify_hostname evil.example
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Verification error: hostname mismatch
+</code></pre></div>
+</div>
+<h3 id="23-where-tls-ends-termination">2.3 Where TLS ends: termination<a class="headerlink" href="#23-where-tls-ends-termination" title="Permanent link">&para;</a></h3>
+<p>In a real system, TLS is often <strong>terminated</strong> before the app server: at the CDN, the load balancer or an ingress controller. These decrypt the traffic, so they can route on HTTP paths and cache responses.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terminate at the edge</strong></td>
+<td>LB decrypts and sends plain HTTP inside</td>
+<td>Simple and fast, but internal traffic is unencrypted</td>
+</tr>
+<tr>
+<td><strong>Re-encrypt</strong></td>
+<td>LB decrypts, then opens a new TLS connection to the backend</td>
+<td>Encrypted end to end, more CPU and certificates</td>
+</tr>
+<tr>
+<td><strong>Passthrough</strong></td>
+<td>L4 LB forwards encrypted bytes untouched</td>
+<td>Backend holds the key, but the LB can't route on HTTP</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>TLS adds a round trip on top of TCP's, and with HTTP/1.1 each of the six connections pays it. The feed still fetches images six at a time, waiting on distance.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>HTTP/2</strong> sends all requests over <strong>one</strong> connection at the same time, so the handshake is paid once and nothing waits in line at the HTTP level.</p>
+</div>
+<h2 id="3-http2-many-streams-on-one-connection">3. HTTP/2: many streams on one connection<a class="headerlink" href="#3-http2-many-streams-on-one-connection" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>It removes the need for six connections, domain sharding and sprites. One warm connection carries everything, which saves handshakes, slow-start ramps and server memory.</p>
+</div>
+<p><strong>HTTP/2</strong> (RFC 9113 [5]) keeps HTTP's semantics but changes the wire format:</p>
+<ul>
+<li><strong>Binary framing.</strong> Messages are split into frames, each tagged with a <strong>stream ID</strong>.</li>
+<li><strong>Multiplexing.</strong> Many requests and responses (streams) interleave on one TCP connection.</li>
+<li><strong>Header compression (HPACK, RFC 7541).</strong> Headers repeated on every request (cookies, user agent) shrink to a few bytes after the first time.</li>
+<li><strong>Stream prioritisation and flow control</strong> per stream.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Worked example: 60 thumbnails over HTTP/2</p>
+<p>Same page, same 200 ms RTT:</p>
+<ul>
+<li>One connection: TCP + TLS 1.3 = 2 RTT = 400 ms,</li>
+<li>all 60 requests sent at once; responses interleave, so about 1 RTT = 200 ms (assuming bandwidth isn't the limit),</li>
+<li>total ≈ <strong>0.6 s</strong>, versus ≈ 2.4 s over HTTP/1.1.</li>
+</ul>
+<p>Same server, same network, four times faster, just by removing the queue.</p>
+</div>
+<figure>
+  <img alt="Rows comparing round trips to first byte: TLS 1.2 needs 4, TLS 1.3 needs 3, 0-RTT and QUIC need 2, QUIC 0-RTT needs 1" src="../img/handshake-rtts.svg" width="740" />
+<br />
+<figcaption>Round trips before the first response byte on a new connection, at 200 ms per round trip. Each protocol generation removed handshake round trips. Reusing a connection beats all of them.</figcaption>
+</figure>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>All 60 streams share <strong>one TCP connection</strong>, and TCP delivers bytes strictly in order. If one packet is lost, <strong>every stream</strong> waits for its retransmission. This is TCP <strong>head-of-line blocking</strong>. On a lossy mobile network, HTTP/2 can be <em>slower</em> than six HTTP/1.1 connections. Also, TCP's handshake and TLS's handshake still happen one after the other, and the connection dies when the phone switches from Wi-Fi to 4G (the source IP changes).</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>HTTP/3</strong> moves to <strong>QUIC</strong>, a transport built on UDP that has independent streams and TLS 1.3 built in.</p>
+</div>
+<h2 id="4-http3-and-quic">4. HTTP/3 and QUIC<a class="headerlink" href="#4-http3-and-quic" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Mobile users on lossy networks that change IP addresses are now the majority of traffic. QUIC fixes TCP's two biggest problems for them, head-of-line blocking and connection setup, without needing new kernel or middlebox support.</p>
+</div>
+<p><strong>QUIC</strong> (RFC 9000 [6]) runs over <strong>UDP</strong> and implements its own reliability, congestion control and streams in user space. <strong>HTTP/3</strong> (RFC 9114 [7]) maps HTTP onto QUIC.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>How it helps PicShare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Streams are independent</strong></td>
+<td>A lost packet for thumbnail 7 delays only thumbnail 7</td>
+</tr>
+<tr>
+<td><strong>TLS 1.3 built into the handshake</strong></td>
+<td>Transport and crypto set up in <strong>1 RTT</strong> combined; 0-RTT on resumption</td>
+</tr>
+<tr>
+<td><strong>Connection IDs</strong> instead of the IP/port 4-tuple</td>
+<td>A phone moving from Wi-Fi to 4G keeps its connection</td>
+</tr>
+<tr>
+<td><strong>Always encrypted</strong>, including most transport headers</td>
+<td>Middleboxes can't meddle with or "ossify" the protocol</td>
+</tr>
+<tr>
+<td><strong>Runs in user space</strong></td>
+<td>New congestion control algorithms ship with an app update, not a kernel upgrade</td>
+</tr>
+</tbody>
+</table>
+<p>Clients discover HTTP/3 through an <code>Alt-Svc</code> response header or a DNS HTTPS record, then try QUIC on UDP 443 and fall back to TCP if UDP is blocked.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+<th>HTTP/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport</td>
+<td>TCP</td>
+<td>TCP</td>
+<td>QUIC over UDP</td>
+</tr>
+<tr>
+<td>Requests per connection</td>
+<td>One at a time</td>
+<td>Many, multiplexed</td>
+<td>Many, multiplexed</td>
+</tr>
+<tr>
+<td>Head-of-line blocking</td>
+<td>HTTP level and TCP level</td>
+<td>TCP level</td>
+<td><strong>None across streams</strong></td>
+</tr>
+<tr>
+<td>Header format</td>
+<td>Text</td>
+<td>Binary, HPACK</td>
+<td>Binary, QPACK</td>
+</tr>
+<tr>
+<td>Handshake to first byte (new)</td>
+<td>TCP + TLS 1.3 = 3 RTT</td>
+<td>3 RTT</td>
+<td><strong>2 RTT</strong> (1 with 0-RTT)</td>
+</tr>
+<tr>
+<td>Survives IP change</td>
+<td>No</td>
+<td>No</td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Everything so far authenticates <strong>only the server</strong>. The client proves who it is later, with a password, cookie or token inside HTTP. Inside a data centre, where <code>upload-service</code> calls <code>feed-service</code>, there's no human to type a password, and a compromised pod could call any service. We need <strong>machine identity at the connection level</strong>.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Mutual TLS</strong> makes the client present a certificate as well, so both ends know who they're talking to before a single HTTP byte is sent.</p>
+</div>
+<h2 id="5-mtls-both-sides-authenticate">5. mTLS: both sides authenticate<a class="headerlink" href="#5-mtls-both-sides-authenticate" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>In a microservice system, a call is only safe if the callee knows <strong>which workload</strong> is calling. Network location (an IP address inside the VPC) is a weak identity: pods get new IPs all the time, and an attacker inside the network has an IP too. mTLS gives each workload a cryptographic identity.</p>
+</div>
+<p>In <strong>mutual TLS</strong>, the server sends a <code>CertificateRequest</code> during the handshake, and the client answers with its own certificate plus a signature proving it holds the private key. The server verifies the client's chain against the CA it trusts <strong>for clients</strong>. That's usually a private, internal CA, not a public one.</p>
+<figure>
+  <img alt="Two panels: in TLS only the server sends a certificate; in mTLS both client and server send and verify certificates" src="../img/tls-vs-mtls.svg" width="720" />
+<br />
+<figcaption>TLS authenticates the server only. The client usually proves itself later with a cookie or token. mTLS authenticates both ends during the handshake.</figcaption>
+</figure>
+<h3 id="51-mtls-in-our-lab-three-outcomes">5.1 mTLS in our lab: three outcomes<a class="headerlink" href="#51-mtls-in-our-lab-three-outcomes" title="Permanent link">&para;</a></h3>
+<p>We issued a <strong>client</strong> certificate for <code>upload-service</code> from the same internal CA. Its identity is a <strong>SPIFFE ID</strong> in the SAN, the format service meshes use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">$ </span>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>cli.crt<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-ext<span class="w"> </span>subjectAltName,extendedKeyUsage
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">subject=CN = upload-service</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">issuer=CN = PicShare Internal CA</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">X509v3 Subject Alternative Name:</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="go">    URI:spiffe://picshare.internal/ns/prod/sa/upload-service</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="go">X509v3 Extended Key Usage:</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="go">    TLS Web Client Authentication</span>
+</code></pre></div>
+<p>Then we required client certificates on the server (<code>openssl s_server -Verify 1 -verify_return_error</code>) and tried three clients:</p>
+<table>
+<thead>
+<tr>
+<th>Client presents</th>
+<th>Result (real output)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No certificate</td>
+<td>Rejected: <code>tlsv13 alert certificate required (SSL alert number 116)</code></td>
+</tr>
+<tr>
+<td>Self-signed cert claiming <code>CN = upload-service</code></td>
+<td>Rejected by server: <code>verify error:num=18:self-signed certificate</code> … <code>certificate verify failed</code></td>
+</tr>
+<tr>
+<td>Cert signed by the internal CA</td>
+<td>Accepted; server log shows <code>depth=0 CN = upload-service</code>, <code>verify return:1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The second row is the important one: <strong>anyone can type any name into a certificate</strong>. What makes the identity trustworthy is the <strong>signature of a CA you trust</strong>.</p>
+<h3 id="52-where-mtls-is-used">5.2 Where mTLS is used<a class="headerlink" href="#52-where-mtls-is-used" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service mesh</strong> (Istio, Linkerd)</td>
+<td>A sidecar or node proxy terminates mTLS for every pod. The mesh CA issues short-lived certificates whose SAN is <code>spiffe://&lt;trust-domain&gt;/ns/&lt;namespace&gt;/sa/&lt;service-account&gt;</code>. Policies then allow or deny calls by that identity.</td>
+</tr>
+<tr>
+<td><strong>Kubernetes control plane</strong></td>
+<td>The kubelet and other components authenticate to the API server with client certificates; etcd peers use mTLS.</td>
+</tr>
+<tr>
+<td><strong>Partner and banking APIs</strong></td>
+<td>The API gateway requires a client certificate issued to each partner.</td>
+</tr>
+<tr>
+<td><strong>Zero trust</strong></td>
+<td>"Never trust the network": every hop authenticates both ends. See <a href="../../../layers/#security">Security &amp; Identity</a>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Worked example: certificate rotation load</p>
+<p>PicShare runs 2,000 pods. Certificates are rotated every 24 hours, a typical mesh default, chosen so a stolen key is useful for at most a day.</p>
+<p>2,000 certificates ÷ 86,400 s ≈ <strong>0.023 signatures per second</strong> on average. Even with a 100× spike when every pod restarts after a deploy, that's 2,000 signing requests in a few minutes. Signing is cheap for an internal CA. The hard part is <strong>distribution and reload</strong>: every workload must fetch its new certificate and reload it without dropping connections. That's why teams adopt a mesh, SPIRE or cert-manager rather than scripts.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>mTLS proves <strong>who</strong> is calling, not <strong>what they may do</strong>. <code>upload-service</code> being authenticated doesn't mean it may delete users. That's authorization (covered in <a href="../../../layers/#security">Security &amp; Identity</a>). Running a private CA, rotating certificates and debugging handshake failures is real operational work. And all these protocols still need packets to cross physical and virtual network devices.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>The next post goes one layer down: the <strong>switches, bridges, routers and VLANs</strong> that carry these packets, and how Linux builds each of them in software.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Choose by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP version for browsers</td>
+<td>HTTP/2 everywhere, HTTP/3 where supported</td>
+<td>HTTP/3 helps most on lossy mobile networks and far-away users. Keep HTTP/2 as fallback when UDP is blocked.</td>
+</tr>
+<tr>
+<td>Service-to-service protocol</td>
+<td>HTTP/1.1 + keep-alive, HTTP/2 / gRPC</td>
+<td>gRPC (HTTP/2) for many small calls between services. HTTP/1.1 is fine for low call rates.</td>
+</tr>
+<tr>
+<td>TLS version</td>
+<td>TLS 1.3 (1.2 for legacy clients)</td>
+<td>Disable TLS 1.0/1.1. Prefer 1.3 for 1-RTT handshakes and forward secrecy.</td>
+</tr>
+<tr>
+<td>0-RTT</td>
+<td>On for idempotent requests / off</td>
+<td>Saves 1 RTT for returning users, but early data can be replayed.</td>
+</tr>
+<tr>
+<td>TLS termination</td>
+<td>Edge / re-encrypt / passthrough</td>
+<td>Compliance and zero trust favour re-encrypt or mTLS inside. Simplicity favours edge.</td>
+</tr>
+<tr>
+<td>Internal authentication</td>
+<td>Network allowlists / mTLS / tokens</td>
+<td>mTLS for workload identity at the connection level, tokens (JWT) for user context and fine-grained permissions. Often both.</td>
+</tr>
+<tr>
+<td>Certificate lifetime</td>
+<td>Long (months) / short (hours to days)</td>
+<td>Short lifetimes limit stolen-key damage but require full automation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What does TLS protect against, and what doesn't it protect against?</summary>
+<p>It protects data <strong>in transit</strong>: confidentiality (eavesdroppers see ciphertext), integrity (tampering is detected) and server authentication (the certificate proves the hostname). It does <strong>not</strong> protect data at rest on the server, a compromised endpoint (malware on the phone, a breached server), metadata such as which IP you connect to, the timing and size of traffic, or (without other measures) the domain name in the ClientHello (SNI). It also doesn't authenticate the client unless you use mTLS.</p>
+</details>
+<details class="question">
+<summary>Q2. Why is TLS 1.3 faster than TLS 1.2? Quantify it for a user 200 ms away.</summary>
+<p>TLS 1.3 sends the client's key share in the first message, so keys are agreed in <strong>1 RTT</strong> instead of 2. For a new HTTPS connection: TCP (1 RTT) + TLS 1.2 (2) + request (1) = 4 RTT = 800 ms, versus TCP (1) + TLS 1.3 (1) + request (1) = 3 RTT = 600 ms. On resumption, TLS 1.3 0-RTT sends the request in the first flight: 2 RTT = 400 ms. HTTP/3 merges transport and TLS: 2 RTT new, 1 RTT with 0-RTT.</p>
+</details>
+<details class="question">
+<summary>Q3. Explain HTTP head-of-line blocking in HTTP/1.1, HTTP/2 and HTTP/3.</summary>
+<p><strong>HTTP/1.1:</strong> requests on one connection are answered in order, so a slow response blocks those queued behind it (browsers open ~6 connections to compensate). <strong>HTTP/2:</strong> multiplexing removes HTTP-level blocking, but all streams share one TCP byte stream, so a single lost packet stalls all streams until it's retransmitted. <strong>HTTP/3:</strong> QUIC handles loss per stream, so a lost packet only delays its own stream.</p>
+</details>
+<details class="question">
+<summary>Q4. How does a client know a certificate is valid?</summary>
+<p>It builds a chain from the leaf certificate through intermediates (sent by the server) to a root CA in its trust store, and verifies each signature. Then it checks that the hostname matches a SAN entry, that the current time is within notBefore/notAfter, that the key usage allows TLS server authentication, and optionally revocation (OCSP/CRL). Finally, the server proves it holds the private key by signing the handshake transcript (CertificateVerify). A certificate without that signature, or one that doesn't chain to a trusted root, is rejected.</p>
+</details>
+<details class="question">
+<summary>Q5. What is mTLS and when would you use it instead of an API key or JWT?</summary>
+<p>In mutual TLS, both sides present certificates and verify each other during the handshake. Use it for <strong>workload-to-workload</strong> identity: service meshes, Kubernetes control-plane components, partner APIs and zero-trust networks. It's stronger than an API key because the private key never crosses the wire, and identity is checked before any HTTP is processed. Tokens (JWTs) are still needed for <strong>end-user context</strong> and fine-grained claims ("Sourav, with read scope"). Many systems use both: mTLS between services, plus a JWT forwarded for the user.</p>
+</details>
+<details class="question">
+<summary>Q6. Your company wants every internal call encrypted and authenticated across 3,000 microservices. How do you roll it out?</summary>
+<p>Use a <strong>service mesh</strong> (Istio/Linkerd) or SPIFFE/SPIRE to issue each workload a short-lived certificate tied to its service account, and let sidecars or node proxies handle mTLS transparently. Roll out in <strong>permissive mode</strong> first (accept both plain text and mTLS), watch metrics for plain-text traffic, migrate stragglers, then switch to <strong>strict</strong>. Add authorization policies keyed on SPIFFE IDs. Plan for CA key protection, rotation (hours to days), certificate expiry alerts, and a debugging playbook for handshake failures.</p>
+</details>
+<details class="question">
+<summary>Q7. Where should TLS terminate in front of a web application?</summary>
+<p>It depends on the requirements. <strong>At the edge (CDN/LB)</strong> gives HTTP routing, caching and WAF inspection, with backends receiving plain text (simple, but internal traffic is exposed). <strong>Re-encrypt</strong> means the LB decrypts, inspects, then opens TLS to the backend (encrypted everywhere, more certificates and CPU). <strong>Passthrough</strong> means an L4 LB forwards ciphertext, so the backend holds the key (no HTTP routing at the LB). Regulated environments and zero-trust designs usually require re-encryption or mTLS inside.</p>
+</details>
+<details class="question">
+<summary>Q8. A page loads 60 images from a server 200 ms away. Estimate load time over HTTP/1.1 and HTTP/2.</summary>
+<p>HTTP/1.1 with 6 connections: 60 ÷ 6 = 10 sequential rounds × 200 ms = 2.0 s, plus 2 RTT (400 ms) to open connections ≈ <strong>2.4 s</strong>. HTTP/2 on one connection: 400 ms handshake + about 1 RTT for all requests ≈ <strong>0.6 s</strong> (if bandwidth and slow start allow). A CDN 20 ms away would cut both by about 10×. Distance usually matters more than protocol version.</p>
+</details>
+<details class="question">
+<summary>Q9. Why is TLS 1.3 0-RTT data restricted to idempotent requests?</summary>
+<p>0-RTT data is sent before the handshake completes, protected by keys from a previous session. An attacker who records it can <strong>replay</strong> it to the server, and the server can't always tell. Replaying <code>GET /feed</code> is harmless. Replaying <code>POST /transfer</code> could move money twice. So servers accept 0-RTT only for safe, idempotent requests (or use anti-replay mechanisms), and everything else waits for the full handshake.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=UMwQjFzTQXw">
+  <img src="https://img.youtube.com/vi/UMwQjFzTQXw/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">HTTP 1 Vs HTTP 2 Vs HTTP 3!</span>
+    <span class="video-card__meta">ByteByteGo · YouTube</span>
+    <span class="video-card__text">A short visual comparison of the three versions: keep-alive, multiplexing and QUIC, matching sections 1, 3 and 4.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=WvSVSbGo0wI">
+  <img src="https://img.youtube.com/vi/WvSVSbGo0wI/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">HTTP vs HTTPS Explained</span>
+    <span class="video-card__meta">ByteByteGo · YouTube</span>
+    <span class="video-card__text">What TLS adds on top of HTTP: certificates, key exchange and session keys, as in section 2.</span>
+  </span>
+</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>R. Fielding, M. Nottingham and J. Reschke (eds.), RFC 9110, "HTTP Semantics", 2022. <a href="https://www.rfc-editor.org/rfc/rfc9110">rfc-editor.org</a></li>
+<li>R. Fielding, M. Nottingham and J. Reschke (eds.), RFC 9112, "HTTP/1.1", 2022. <a href="https://www.rfc-editor.org/rfc/rfc9112">rfc-editor.org</a></li>
+<li>E. Rescorla, RFC 8446, "The Transport Layer Security (TLS) Protocol Version 1.3", 2018. <a href="https://www.rfc-editor.org/rfc/rfc8446">rfc-editor.org</a></li>
+<li>CA/Browser Forum, Ballot SC-081v3, "Introduce Schedule of Reducing Validity and Data Reuse Periods", 2025. <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">cabforum.org</a></li>
+<li>M. Thomson and C. Benfield (eds.), RFC 9113, "HTTP/2", 2022. <a href="https://www.rfc-editor.org/rfc/rfc9113">rfc-editor.org</a></li>
+<li>J. Iyengar and M. Thomson (eds.), RFC 9000, "QUIC: A UDP-Based Multiplexed and Secure Transport", 2021. <a href="https://www.rfc-editor.org/rfc/rfc9000">rfc-editor.org</a></li>
+<li>M. Bishop (ed.), RFC 9114, "HTTP/3", 2022. <a href="https://www.rfc-editor.org/rfc/rfc9114">rfc-editor.org</a></li>
+<li>D. Cooper et al., RFC 5280, "Internet X.509 Public Key Infrastructure Certificate and CRL Profile", 2008. <a href="https://www.rfc-editor.org/rfc/rfc5280">rfc-editor.org</a></li>
+<li>SPIFFE project, "SPIFFE Concepts" (SPIFFE IDs and SVIDs). <a href="https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/">spiffe.io</a></li>
+<li>Istio documentation, "Security: Mutual TLS". <a href="https://istio.io/latest/docs/concepts/security/">istio.io</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../url-to-response/" class="md-footer__link md-footer__link--prev" aria-label="Previous: From URL to Response: Layers, IP, TCP, UDP &amp; DNS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                From URL to Response: Layers, IP, TCP, UDP & DNS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../layers/" class="md-footer__link md-footer__link--next" aria-label="Next: Add-on Layers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Add-on Layers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>
