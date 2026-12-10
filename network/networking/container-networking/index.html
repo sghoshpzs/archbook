@@ -1,0 +1,2165 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/network/networking/container-networking/">
+      
+      
+        <link rel="prev" href="../network-devices/">
+      
+      
+        <link rel="next" href="../../../layers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Container Networking: Namespaces, veth, Bridges, VXLAN & CNI - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-namespaces-and-veth-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network namespaces and veth pairs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-bridge-nat-dockers-single-host-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Bridge + NAT: Docker's single-host model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Bridge + NAT: Docker&#39;s single-host model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-lab-rebuilding-dockers-network-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Lab: rebuilding Docker's network by hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-multi-host-overlay-vxlan-or-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Multi-host: overlay (VXLAN) or routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Multi-host: overlay (VXLAN) or routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-vxlan-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 VXLAN overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-routing-instead-of-tunnelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Routing instead of tunnelling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-kubernetes-network-model-and-cni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Kubernetes network model and CNI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Kubernetes network model and CNI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-cni-the-plugin-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 CNI: the plugin contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-popular-cni-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Popular CNI plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-services-where-kube-proxy-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Services: where kube-proxy comes in
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-namespaces-and-veth-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network namespaces and veth pairs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-bridge-nat-dockers-single-host-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Bridge + NAT: Docker's single-host model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Bridge + NAT: Docker&#39;s single-host model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-lab-rebuilding-dockers-network-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Lab: rebuilding Docker's network by hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-multi-host-overlay-vxlan-or-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Multi-host: overlay (VXLAN) or routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Multi-host: overlay (VXLAN) or routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-vxlan-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 VXLAN overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-routing-instead-of-tunnelling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Routing instead of tunnelling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-kubernetes-network-model-and-cni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The Kubernetes network model and CNI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The Kubernetes network model and CNI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-cni-the-plugin-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 CNI: the plugin contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-popular-cni-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Popular CNI plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-services-where-kube-proxy-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Services: where kube-proxy comes in
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 3: Network & Communication</a><span class="post-crumb__sep">›</span>
+        <span>1. Networking Basics</span>
+      </div>
+    
+    <h1 class="post-title">Container Networking: Namespaces, veth, Bridges, VXLAN & CNI</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 18 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+            </li>
+          
+            <li>
+              <a href="#1-network-namespaces-and-veth-pairs">1. Network namespaces and veth pairs</a>
+              
+            </li>
+          
+            <li>
+              <a href="#2-bridge-nat-dockers-single-host-model">2. Bridge + NAT: Docker's single-host model</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-lab-rebuilding-dockers-network-by-hand">2.1 Lab: rebuilding Docker's network by hand</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-multi-host-overlay-vxlan-or-routing">3. Multi-host: overlay (VXLAN) or routing</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-vxlan-overlay">3.1 VXLAN overlay</a></li>
+                  
+                    <li><a href="#32-routing-instead-of-tunnelling">3.2 Routing instead of tunnelling</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-the-kubernetes-network-model-and-cni">4. The Kubernetes network model and CNI</a>
+              
+                <ul>
+                  
+                    <li><a href="#41-the-model">4.1 The model</a></li>
+                  
+                    <li><a href="#42-cni-the-plugin-contract">4.2 CNI: the plugin contract</a></li>
+                  
+                    <li><a href="#43-popular-cni-plugins">4.3 Popular CNI plugins</a></li>
+                  
+                    <li><a href="#44-services-where-kube-proxy-comes-in">4.4 Services: where kube-proxy comes in</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>A container's network is built from the virtual devices in the <a href="../network-devices/">previous post</a>: a <strong>network namespace</strong> for isolation, a <strong>veth pair</strong> as its cable, a <strong>bridge</strong> as its switch, and <strong>iptables NAT</strong> for the outside world. Kubernetes adds two requirements: every pod gets a routable IP across the whole cluster, and all this must be wired automatically by a <strong>CNI plugin</strong>, often over a <strong>VXLAN overlay</strong>. In this post we build each layer by hand in Linux, then map it to Docker and Kubernetes.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>A container's network is a network namespace:</strong> its own interfaces, IPs, routes and iptables. <code>eth0</code> inside is one end of a <strong>veth pair</strong>, and the other end is plugged into a host <strong>bridge</strong> (<code>docker0</code>, <code>cni0</code>).</li>
+<li><strong>Docker's default bridge = bridge + NAT.</strong> Outbound traffic is <code>MASQUERADE</code>d to the host IP, and <code>-p 8080:5000</code> is a <code>DNAT</code> rule. Containers aren't reachable by their own IPs from outside the host.</li>
+<li><strong>Kubernetes forbids that NAT between pods.</strong> Every pod gets a unique IP and must reach every other pod directly, on any node.</li>
+<li><strong>Cross-node pod traffic is solved by an overlay</strong> (VXLAN/Geneve: wrap L2 frames in UDP, 50 bytes of overhead, so the pod MTU drops to 1450) <strong>or by routing</strong> (BGP, cloud routes: no overhead, but the underlay must know pod routes).</li>
+<li><strong>CNI is a tiny contract:</strong> the container runtime calls a plugin binary with <code>ADD</code>/<code>DEL</code> and a JSON config. Flannel, Calico, Cilium and OVN-Kubernetes are all implementations of it.</li>
+</ol>
+<p><strong>Memory hook: "Box, cable, switch, NAT; then tunnel or route; CNI wires it all."</strong></p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Network &amp; Communication › Networking Basics (post 4 of 5).</p>
+<p><strong>Prerequisites:</strong> <a href="../network-devices/">Network Devices</a> (bridge, veth, router, NAT, VXLAN in the device table).</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare moves to containers. Each server will run about <strong>50 containers</strong>, and the cluster has <strong>200 servers</strong>. That's 10,000 containers, created and destroyed many times a day. Each one needs:</p>
+<ul>
+<li>its own network stack, so two containers can both listen on port 8080,</li>
+<li>an IP address, and a way to reach other containers, on the <strong>same</strong> host and on <strong>other</strong> hosts,</li>
+<li>a way out to the internet, and a way in for users, and</li>
+<li>all of it set up in <strong>under a second</strong> when the container starts, with nobody typing <code>ip link</code> commands.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    A["Processes share the host's network stack"] -- "Port clashes; every process sees every interface" --&gt; B["1. Network namespaces + veth"]
+    B -- "Isolated, but containers can't reach each other" --&gt; C["2. Bridge + NAT: Docker's model"]
+    C -- "NAT hides pod IPs; only works inside one host" --&gt; D["3. Multi-host: VXLAN overlay or routing"]
+    D -- "Must be wired per pod, on every node, automatically" --&gt; E["4. Kubernetes model &amp; CNI plugins"]
+    E -- "On-prem tricks; the cloud has its own virtual network" --&gt; F["&lt;span style='color:#fff'&gt;Next post: Cloud Networking&lt;/span&gt;"]
+    style F fill:#3c5ac8</code></pre>
+<h2 id="1-network-namespaces-and-veth-pairs">1. Network namespaces and veth pairs<a class="headerlink" href="#1-network-namespaces-and-veth-pairs" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Without isolation, two containers can't both bind port 8080, and any process can sniff or reconfigure the host's interfaces. A <strong>network namespace</strong> gives each container a private copy of the whole network stack.</p>
+</div>
+<p>A <strong>network namespace</strong> contains its own interfaces, IP addresses, routing table, ARP table, iptables rules and sockets. A new namespace has only a loopback interface, which is down. Containers (Docker, containerd, CRI-O) create one per container, or per <strong>pod</strong> in Kubernetes: all containers in a pod share one network namespace, so they talk over <code>localhost</code>.</p>
+<p>To connect a namespace to anything, you use a <strong>veth pair</strong>: two virtual interfaces joined like a cable. One end goes inside the container and is renamed <code>eth0</code>. The other stays on the host. The commands are exactly what a runtime does:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>c1
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>c1-eth0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>veth-c1
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>c1-eth0<span class="w"> </span>netns<span class="w"> </span>c1<span class="w">                    </span><span class="c1"># one end into the container</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>c1<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>c1-eth0<span class="w"> </span>name<span class="w"> </span>eth0<span class="w">  </span><span class="c1"># containers always see "eth0"</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>c1<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">172</span>.17.0.2/16<span class="w"> </span>dev<span class="w"> </span>eth0
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>c1<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0<span class="w"> </span>up
+</code></pre></div>
+<details class="note">
+<summary>Finding a Docker container's namespace and veth on a real host</summary>
+<p>Docker keeps namespaces under <code>/var/run/docker/netns/</code> rather than <code>/var/run/netns/</code>, so <code>ip netns</code> can't see them until you link one in:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">pid</span><span class="o">=</span><span class="k">$(</span>docker<span class="w"> </span>inspect<span class="w"> </span>-f<span class="w"> </span><span class="s1">'{{.State.Pid}}'</span><span class="w"> </span>&lt;container&gt;<span class="k">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/proc/<span class="nv">$pid</span>/ns/net<span class="w"> </span>/var/run/netns/mycontainer
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>mycontainer<span class="w"> </span>ip<span class="w"> </span>addr<span class="w">     </span><span class="c1"># shows eth0@ifN</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"^N:"</span><span class="w">                       </span><span class="c1"># host side: vethXXXX@ifM master docker0</span>
+</code></pre></div>
+<p>The <code>@ifN</code> suffix is the interface index of the <strong>peer</strong> end, which is how you match a container's <code>eth0</code> to its host-side veth. <code>nsenter --net=/proc/$pid/ns/net</code> does the same without the symlink. It's also what <code>kubectl debug</code> with an ephemeral container gives you inside a pod.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>A veth pair connects exactly <strong>two</strong> endpoints. With 50 containers on a host, you'd need a pair between every two containers. And nothing yet connects them to the outside world.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Plug every container's veth into one <strong>bridge</strong> (a software switch), make the bridge their default gateway, and NAT their traffic out of the host. That's Docker's default network.</p>
+</div>
+<h2 id="2-bridge-nat-dockers-single-host-model">2. Bridge + NAT: Docker's single-host model<a class="headerlink" href="#2-bridge-nat-dockers-single-host-model" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>It's the simplest working model, used by Docker, Podman and libvirt by default. Its NAT rules also explain the port publishing (<code>-p</code>) that every developer uses daily.</p>
+</div>
+<p>On startup, Docker creates the bridge <strong><code>docker0</code></strong> with <code>172.17.0.1/16</code>. Each container gets a veth into it, an IP from <code>172.17.0.0/16</code>, and a default route via <code>172.17.0.1</code>. Docker then adds iptables rules:</p>
+<ul>
+<li><strong><code>MASQUERADE</code></strong> in <code>POSTROUTING</code> for traffic from <code>172.17.0.0/16</code> leaving through anything other than <code>docker0</code>, so outbound traffic uses the host's IP.</li>
+<li><strong><code>DNAT</code></strong> in <code>PREROUTING</code> (via the <code>DOCKER</code> chain) for each published port: <code>-p 8080:5000</code> rewrites <code>host:8080</code> to <code>container-ip:5000</code>.</li>
+</ul>
+<h3 id="21-lab-rebuilding-dockers-network-by-hand">2.1 Lab: rebuilding Docker's network by hand<a class="headerlink" href="#21-lab-rebuilding-dockers-network-by-hand" title="Permanent link">&para;</a></h3>
+<p>We recreated this setup with namespaces: a <code>host</code> namespace with bridge <code>cbr0</code> (172.17.0.1/16) and an uplink <code>198.51.100.2</code>, two containers <code>c1</code> and <code>c2</code>, and an <code>inet</code> namespace playing "the internet" (198.51.100.1).</p>
+<figure>
+  <img alt="A host with bridge cbr0, two containers attached by veth pairs, iptables NAT, and an uplink to an internet client" src="../img/docker-bridge.svg" width="740" />
+<br />
+<figcaption>Our hand-built copy of Docker's default network. The bridge switches between containers, MASQUERADE handles outbound traffic, and DNAT publishes a port.</figcaption>
+</figure>
+<p>Real results:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c1</code> → <code>c2</code> (172.17.0.3)</td>
+<td><code>ttl=64</code>, 0% loss</td>
+<td>Same bridge: pure L2 switching, no router hop</td>
+</tr>
+<tr>
+<td><code>c1</code> → internet, no NAT rule</td>
+<td>100% loss</td>
+<td>The internet has no route back to <code>172.17.0.0/16</code>, a private range</td>
+</tr>
+<tr>
+<td>Add <code>MASQUERADE</code> rule</td>
+<td><code>ttl=63</code>, 0% loss</td>
+<td>Host routes (one hop) and rewrites the source to <code>198.51.100.2</code></td>
+</tr>
+<tr>
+<td>Internet → <code>198.51.100.2:8080</code>, DNAT to <code>172.17.0.2:5000</code></td>
+<td><code>{"msg":"Hello from c1"}</code></td>
+<td>Port publishing</td>
+</tr>
+</tbody>
+</table>
+<p>The NAT table after the test (real output, columns trimmed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Chain PREROUTING
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> pkts target  prot  destination    tcp dpt:8080 to:172.17.0.2:5000
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    1 DNAT    tcp   198.51.100.2
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Chain POSTROUTING
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a> pkts target      source          out
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    1 MASQUERADE  172.17.0.0/16   !cbr0
+</code></pre></div>
+<p>These are the same two rule types <code>iptables -t nat -vnL</code> shows on any Docker host, with Docker's own chain names (<code>DOCKER</code>) in between.</p>
+<details class="note">
+<summary>Docker network drivers in one table</summary>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>What it builds</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bridge</code> (default)</td>
+<td><code>docker0</code> + veth + NAT</td>
+<td>Single-host dev and test</td>
+</tr>
+<tr>
+<td>User-defined bridge (<code>docker network create webnet</code>)</td>
+<td>A new bridge <code>br-&lt;id&gt;</code> plus <strong>embedded DNS</strong> (containers resolve each other by name)</td>
+<td>Multi-container apps on one host (Compose)</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td>No namespace: shares the host's stack</td>
+<td>Max performance, no port mapping</td>
+</tr>
+<tr>
+<td><code>macvlan</code> / <code>ipvlan</code></td>
+<td>Container gets an address on the physical LAN</td>
+<td>Legacy apps that need a "real" IP</td>
+</tr>
+<tr>
+<td><code>overlay</code></td>
+<td>VXLAN between Docker hosts (Swarm)</td>
+<td>Multi-host without Kubernetes</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Loopback only</td>
+<td>Batch jobs with no network</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Two big limits. First, <strong>NAT hides container identity</strong>: a service on another host sees the <em>host's</em> IP, not which container called, and every exposed service needs a unique host port. Second, it only works <strong>inside one host</strong>: <code>172.17.0.2</code> on server A and <code>172.17.0.2</code> on server B are different containers with the same IP, and neither is reachable from the other host.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Give each host its own slice of one cluster-wide range (say <code>10.244.1.0/24</code> on node 1, <code>10.244.2.0/24</code> on node 2), then connect the hosts, either by <strong>tunnelling</strong> pod traffic in an overlay or by <strong>routing</strong> it.</p>
+</div>
+<h2 id="3-multi-host-overlay-vxlan-or-routing">3. Multi-host: overlay (VXLAN) or routing<a class="headerlink" href="#3-multi-host-overlay-vxlan-or-routing" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Pods on different nodes must talk directly. The physical network, though, only knows the <strong>nodes'</strong> IPs, not the pods'. There are only two ways out: hide pod packets inside node-to-node packets (<strong>overlay</strong>), or teach the network the pod routes (<strong>routing</strong>).</p>
+</div>
+<h3 id="31-vxlan-overlay">3.1 VXLAN overlay<a class="headerlink" href="#31-vxlan-overlay" title="Permanent link">&para;</a></h3>
+<p><strong>VXLAN</strong> (RFC 7348 [1]) wraps a complete Ethernet frame inside a <strong>UDP packet</strong> (port 4789) between two hosts, called <strong>VTEPs</strong> (VXLAN tunnel endpoints). A 24-bit <strong>VNI</strong> identifies the virtual network, which allows about 16.7 million networks versus 4,094 VLANs. To the pods, it looks like they're on one big switch. To the physical network, it's ordinary UDP between nodes.</p>
+<p>In our lab, two "nodes" (<code>nodeA</code> 192.168.50.10, <code>nodeB</code> 192.168.50.20) each have a bridge and one pod in <code>10.244.0.0/16</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># on nodeA</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>vxlan101<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vxlan<span class="w"> </span>id<span class="w"> </span><span class="m">101</span><span class="w"> </span>dev<span class="w"> </span>ul-a<span class="w"> </span>remote<span class="w"> </span><span class="m">192</span>.168.50.20<span class="w"> </span>dstport<span class="w"> </span><span class="m">4789</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vxlan101<span class="w"> </span>master<span class="w"> </span>br0<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vxlan101<span class="w"> </span>up
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># on nodeB: the same, with remote 192.168.50.10</span>
+</code></pre></div>
+<p>Before the VXLAN link, <code>p1 → p2</code> had 100% loss. After it, the ping works, and a capture on the <strong>underlay</strong> interface shows the pod's packet inside a UDP envelope (real output):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>IP 192.168.50.10.35768 &gt; 192.168.50.20.4789: VXLAN, flags [I] (0x08), vni 101
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>IP 10.244.0.2 &gt; 10.244.0.3: ICMP echo request, id 1633, seq 1, length 64
+</code></pre></div>
+<p>The outer line is node-to-node UDP. The inner line is the pod-to-pod packet. The node's forwarding table shows that the remote pod's MAC address was learned <strong>behind a remote VTEP</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">$ </span>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>vxlan101
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="go">ea:ce:84:39:c6:ce dst 192.168.50.20 self</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="go">00:00:00:00:00:00 dst 192.168.50.20 via ul-a self permanent</span>
+</code></pre></div>
+<figure>
+  <img alt="Two nodes each with a pod, a bridge and a VXLAN device, connected over the underlay by UDP 4789; below, the encapsulated packet with 50 bytes of extra headers" src="../img/vxlan-overlay.svg" width="740" />
+<br />
+<figcaption>VXLAN carries pod frames between nodes inside UDP. The 50 bytes of outer headers are why overlay pod networks use an MTU of 1450 on a 1500-byte underlay.</figcaption>
+</figure>
+<div class="admonition example">
+<p class="admonition-title">Worked example: the MTU black hole, measured</p>
+<p>VXLAN adds 14 (outer Ethernet) + 20 (outer IP) + 8 (UDP) + 8 (VXLAN) = <strong>50 bytes</strong>. On a 1,500-byte underlay, the inner packet can be at most 1,500 − 50 = <strong>1,450 bytes</strong>. Linux set the VXLAN device's MTU to exactly that (<code>ip -d link</code> showed <code>mtu 1450</code>). But our pod's <code>eth0</code> still said <strong>1500</strong>. We tested with "don't fragment" pings:</p>
+<table>
+<thead>
+<tr>
+<th>Ping payload (<code>-s</code>)</th>
+<th>IP packet size</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,472</td>
+<td>1,472 + 28 = 1,500</td>
+<td><strong>100% loss</strong>, silently dropped</td>
+</tr>
+<tr>
+<td>1,422</td>
+<td>1,422 + 28 = 1,450</td>
+<td>0% loss</td>
+</tr>
+</tbody>
+</table>
+<p>Small requests work and large ones hang. That's the classic symptom of an MTU mismatch, and why CNI plugins set the pod MTU to the underlay MTU minus the overlay overhead (or use jumbo frames, 9,001 B on AWS, in the underlay).</p>
+<p>Overhead cost: 50 ÷ 1,500 = <strong>3.3%</strong> of bandwidth, plus CPU for encapsulation (NICs with VXLAN offload remove most of it).</p>
+</div>
+<h3 id="32-routing-instead-of-tunnelling">3.2 Routing instead of tunnelling<a class="headerlink" href="#32-routing-instead-of-tunnelling" title="Permanent link">&para;</a></h3>
+<p>The alternative is <strong>no encapsulation</strong>: each node announces "pods <code>10.244.2.0/24</code> live behind me (192.168.50.20)" and the network routes pod IPs natively. Calico does this with <strong>BGP</strong>, and cloud CNIs (AWS VPC CNI, Azure CNI) program the <strong>cloud's own route tables</strong> or give pods real VPC IPs.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Overlay (VXLAN / Geneve)</th>
+<th>Routed (BGP / cloud routes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underlay must know pod IPs?</td>
+<td>No: only node IPs</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>50 B per packet + encap CPU</td>
+<td>None</td>
+</tr>
+<tr>
+<td>MTU</td>
+<td>Reduced (for example 1450)</td>
+<td>Full</td>
+</tr>
+<tr>
+<td>Works across L3 networks / clouds</td>
+<td>Yes, anywhere UDP flows</td>
+<td>Needs BGP peering or cloud route support</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Harder: two layers of headers</td>
+<td>Easier: plain IP</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Flannel (VXLAN), Calico VXLAN mode, OVN-Kubernetes (Geneve), Cilium tunnel mode</td>
+<td>Calico BGP, Cilium native routing, AWS VPC CNI</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>We still configured everything <strong>manually</strong>: picking each pod's IP, creating veths, attaching bridges, setting MTUs and VTEP peers. Kubernetes starts and stops pods every few seconds on hundreds of nodes, and different clusters want different implementations (overlay, BGP, eBPF, cloud-native). The orchestrator shouldn't hard-code any of them.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Kubernetes defines <strong>what</strong> the network must provide (its networking model) and delegates <strong>how</strong> to a pluggable <strong>CNI</strong> plugin.</p>
+</div>
+<h2 id="4-the-kubernetes-network-model-and-cni">4. The Kubernetes network model and CNI<a class="headerlink" href="#4-the-kubernetes-network-model-and-cni" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Every Kubernetes cluster you'll design, operate or interview about sits on this contract. Knowing where the CNI plugin's job ends and where kube-proxy, Services and NetworkPolicy begin is what lets you debug "pod can't reach service" quickly.</p>
+</div>
+<h3 id="41-the-model">4.1 The model<a class="headerlink" href="#41-the-model" title="Permanent link">&para;</a></h3>
+<p>The Kubernetes networking model [2] requires:</p>
+<ol>
+<li><strong>Every pod gets its own IP address</strong>, unique across the cluster.</li>
+<li><strong>Pods can reach all other pods on any node without NAT.</strong> The source IP a pod sees is the real pod IP.</li>
+<li><strong>Agents on a node</strong> (kubelet, system daemons) can reach all pods on that node.</li>
+</ol>
+<p>Containers in the same pod share one network namespace and talk over <code>localhost</code>. Notice what the model <em>doesn't</em> say: overlay or routing, bridge or eBPF. That's the plugin's choice.</p>
+<h3 id="42-cni-the-plugin-contract">4.2 CNI: the plugin contract<a class="headerlink" href="#42-cni-the-plugin-contract" title="Permanent link">&para;</a></h3>
+<p>The <strong>Container Network Interface</strong> [3] is a small specification. When the kubelet asks the container runtime (containerd or CRI-O) to start a pod, the runtime creates the pod's network namespace, then executes a CNI <strong>plugin binary</strong> (from <code>/opt/cni/bin</code>) with:</p>
+<ul>
+<li>environment variables such as <code>CNI_COMMAND=ADD</code>, <code>CNI_NETNS=/var/run/netns/…</code>, <code>CNI_IFNAME=eth0</code>, and</li>
+<li>a JSON network configuration on stdin (from <code>/etc/cni/net.d/</code>).</li>
+</ul>
+<p>The plugin creates the interface, assigns an IP (often by calling an <strong>IPAM</strong> plugin such as <code>host-local</code>), sets up routes, and prints the result as JSON. <code>DEL</code> undoes it when the pod is removed. <code>CHECK</code> and <code>VERSION</code> complete the core verbs.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant K as kubelet
+    participant R as Runtime (containerd / CRI-O)
+    participant P as CNI plugin (e.g. bridge)
+    participant I as IPAM plugin (host-local)
+    K-&gt;&gt;R: RunPodSandbox(pod)
+    R-&gt;&gt;R: create network namespace
+    R-&gt;&gt;P: CNI_COMMAND=ADD + JSON config
+    P-&gt;&gt;I: allocate IP from node range 10.244.1.0/24
+    I--&gt;&gt;P: 10.244.1.17/24, gw 10.244.1.1
+    P-&gt;&gt;P: veth pair, attach to cni0, set IP, routes, MTU
+    P--&gt;&gt;R: result JSON (interfaces, IPs, routes)
+    R--&gt;&gt;K: sandbox ready, pod IP 10.244.1.17</code></pre>
+<div class="admonition example">
+<p class="admonition-title">Worked example: planning pod IP ranges</p>
+<p>PicShare's cluster: up to 200 nodes, and the kubelet's default limit of <strong>110 pods per node</strong>.</p>
+<ul>
+<li>Per node, 110 pods need at least 110 addresses. A <code>/25</code> (128) is the smallest fit, but the common default is a <strong><code>/24</code> (256)</strong> per node for headroom.</li>
+<li>Cluster pod CIDR: 200 nodes × 256 = 51,200 addresses, so a <code>/16</code> (65,536) holds 65,536 ÷ 256 = <strong>256 nodes</strong> at most.</li>
+<li>Growth to 400 nodes would need a <code>/15</code>. Pick the cluster CIDR for the <strong>largest</strong> size you'll ever reach, because changing it later usually means rebuilding the cluster. And make sure it doesn't overlap the VPC, on-prem or VPN ranges you'll need to reach.</li>
+</ul>
+</div>
+<h3 id="43-popular-cni-plugins">4.3 Popular CNI plugins<a class="headerlink" href="#43-popular-cni-plugins" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Data path</th>
+<th>Cross-node</th>
+<th>Network policy</th>
+<th>Known for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flannel</strong></td>
+<td>Linux bridge</td>
+<td>VXLAN (default) or host-gw</td>
+<td>No (pair with Calico)</td>
+<td>Simplicity</td>
+</tr>
+<tr>
+<td><strong>Calico</strong></td>
+<td>Routed (no bridge) or eBPF</td>
+<td>BGP, or VXLAN / IP-in-IP</td>
+<td>Yes, rich</td>
+<td>Routing without overlay, large clusters</td>
+</tr>
+<tr>
+<td><strong>Cilium</strong></td>
+<td><strong>eBPF</strong> programs in the kernel</td>
+<td>Native routing or VXLAN/Geneve</td>
+<td>Yes, L3–L7</td>
+<td>Performance, observability (Hubble), kube-proxy replacement</td>
+</tr>
+<tr>
+<td><strong>OVN-Kubernetes</strong></td>
+<td>Open vSwitch</td>
+<td><strong>Geneve</strong> overlay</td>
+<td>Yes</td>
+<td>Default in OpenShift; logical routers and switches via OVN</td>
+</tr>
+<tr>
+<td><strong>AWS VPC CNI</strong></td>
+<td>Pod gets a real VPC IP (secondary ENI IP)</td>
+<td>Native VPC routing</td>
+<td>With add-ons</td>
+<td>No overlay, but uses VPC IPs (plan subnets carefully)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-services-where-kube-proxy-comes-in">4.4 Services: where kube-proxy comes in<a class="headerlink" href="#44-services-where-kube-proxy-comes-in" title="Permanent link">&para;</a></h3>
+<p>Pods die and get new IPs, so clients call a <strong>Service</strong> (a stable virtual IP, the ClusterIP) instead. CNI doesn't implement Services. <strong>kube-proxy</strong> (or Cilium's eBPF replacement) does, by programming DNAT rules on <strong>every node</strong>: "packets to <code>10.96.0.50:80</code> → pick one of the backend pod IPs". In the default iptables mode, the rules look like this (abridged, illustrative):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>-A KUBE-SERVICES -d 10.96.0.50/32 -p tcp --dport 80 -j KUBE-SVC-FEED
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>-A KUBE-SVC-FEED -m statistic --mode random --probability 0.33333 -j KUBE-SEP-POD1
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>-A KUBE-SVC-FEED -m statistic --mode random --probability 0.50000 -j KUBE-SEP-POD2
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>-A KUBE-SVC-FEED -j KUBE-SEP-POD3
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>-A KUBE-SEP-POD1 -p tcp -j DNAT --to-destination 10.244.1.17:8080
+</code></pre></div>
+<p>It's the same <code>DNAT</code> we wrote by hand for Docker, generated automatically and spread randomly across backends (1/3, then 1/2 of the remaining 2/3, then the rest, so each backend gets 1/3). Because iptables evaluates rules one after another, clusters with tens of thousands of Services move to the <strong>IPVS</strong>, <strong>nftables</strong> or <strong>eBPF</strong> modes, which use hash lookups instead.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Everything here assumes <strong>you own the network</strong>: you can run BGP, choose MTUs, and send VXLAN between hosts. In a public cloud, the "physical" network is itself a virtual network run by the provider, with its own rules about which IPs exist, how routes work, and what traffic is allowed.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Cloud networking</strong>: VPCs, subnets, route tables, security groups, NAT gateways and private connectivity. These are the provider's version of every device in this chapter. That's the final post of Networking Basics.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-host container network</td>
+<td>Default bridge / user-defined bridge / host</td>
+<td>User-defined bridge for apps (gives DNS by name). Host mode only when you need raw performance.</td>
+</tr>
+<tr>
+<td>Cross-node pod traffic</td>
+<td>Overlay (VXLAN/Geneve) / routed (BGP, cloud routes)</td>
+<td>Overlay works anywhere with zero underlay changes. Routing gives full MTU, no overhead, and easier debugging, but needs underlay cooperation.</td>
+</tr>
+<tr>
+<td>Pod MTU</td>
+<td>Underlay MTU − overhead / jumbo-frame underlay</td>
+<td>Always set it explicitly. Mismatches cause "big requests hang" bugs.</td>
+</tr>
+<tr>
+<td>CNI plugin</td>
+<td>Flannel / Calico / Cilium / OVN-K / cloud-native</td>
+<td>Simplicity → Flannel. Policy + BGP → Calico. eBPF, L7 policy and observability → Cilium. OpenShift → OVN-K. Pods as first-class VPC citizens → cloud CNI.</td>
+</tr>
+<tr>
+<td>Service implementation</td>
+<td>iptables / IPVS / nftables / eBPF</td>
+<td>iptables is fine for small clusters. Very large Service counts need hash-based modes.</td>
+</tr>
+<tr>
+<td>Pod CIDR size</td>
+<td>Small / generous</td>
+<td>Size for maximum future nodes × per-node block, and avoid overlap with every network you'll peer with.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What actually isolates a container's network, and how does traffic get out of it?</summary>
+<p>A <strong>network namespace</strong> gives the container its own interfaces, routes, iptables and sockets. A <strong>veth pair</strong> connects it to the host: one end is <code>eth0</code> in the container, the other is attached to a <strong>bridge</strong> (<code>docker0</code>/<code>cni0</code>) that acts as a switch and default gateway. Outbound traffic is routed by the host and source-NATed (<code>MASQUERADE</code>) to the host IP. Inbound published ports are <code>DNAT</code>ed from a host port to the container IP and port.</p>
+</details>
+<details class="question">
+<summary>Q2. What does <code>docker run -p 8080:5000</code> do at the network level?</summary>
+<p>It adds a DNAT rule (in Docker's <code>DOCKER</code> chain, reached from <code>PREROUTING</code>) that rewrites packets arriving at the host on TCP 8080 to the container's IP on port 5000, with connection tracking rewriting replies back. Depending on settings, Docker may also start <code>docker-proxy</code> (the userland proxy) for traffic from the host itself. Outbound replies follow the conntrack entry, not the MASQUERADE rule.</p>
+</details>
+<details class="question">
+<summary>Q3. State the Kubernetes networking model. Why does it forbid NAT between pods?</summary>
+<p>Every pod has a unique cluster-wide IP. Pods on any node can reach pods on any other node without NAT, and node agents can reach local pods. Avoiding NAT means a pod sees the <strong>real source IP</strong> of its caller, which is needed for network policies, logging and auditing. It also removes port-mapping coordination, and lets a pod behave like a VM or host on a flat network.</p>
+</details>
+<details class="question">
+<summary>Q4. Compare a VXLAN overlay with BGP-routed pod networking.</summary>
+<p><strong>Overlay:</strong> pod frames are wrapped in UDP between nodes, so the underlay only needs node-to-node reachability. It works on any network, but costs 50 bytes per packet (pod MTU 1450 on a 1500 underlay), adds encap/decap CPU, and makes captures harder to read. <strong>Routed:</strong> nodes advertise their pod CIDRs (BGP or cloud route tables), so packets travel natively with full MTU and no overhead, but the underlay must accept and route pod prefixes. That's sometimes impossible in locked-down or cloud networks.</p>
+</details>
+<details class="question">
+<summary>Q5. Small HTTP requests between pods work, but large uploads hang. What do you suspect, and how do you confirm it?</summary>
+<p>An <strong>MTU mismatch</strong>. The pod interface thinks it can send 1,500-byte packets, but the overlay path only carries 1,450 (VXLAN adds 50 bytes), and the oversized packets are dropped, often silently if ICMP "fragmentation needed" messages are filtered. Confirm with <code>ping -M do -s 1472</code> (fails) versus <code>-s 1422</code> (works), and compare <code>ip link</code> MTUs on the pod, the VXLAN device and the underlay. Fix: set the CNI MTU correctly, or raise the underlay MTU (jumbo frames).</p>
+</details>
+<details class="question">
+<summary>Q6. What happens, step by step, when the kubelet starts a pod?</summary>
+<p>The kubelet calls the runtime's <code>RunPodSandbox</code>. The runtime creates a network namespace (and a pause container that holds it), then runs the CNI plugin with <code>CNI_COMMAND=ADD</code>, the netns path, the interface name and the JSON config. The plugin creates the veth pair, attaches it (bridge, OVS, or eBPF-routed), asks IPAM for an IP from the node's range, sets routes and MTU, and returns the result. The runtime starts the app containers inside that namespace, and the kubelet reports the pod IP to the API server, which updates Service endpoints.</p>
+</details>
+<details class="question">
+<summary>Q7. A cluster uses a /16 pod CIDR with a /24 per node. What's the node limit, and what happens if you need more?</summary>
+<p>65,536 ÷ 256 = <strong>256 nodes</strong>. Beyond that, the controller can't allocate node ranges, and new nodes get no pod CIDR (pods stay pending or fail networking). Options: smaller per-node blocks (a <code>/25</code> still fits 110 pods), adding secondary pod CIDRs if the CNI supports it, or building a new cluster with a bigger range. That's why the pod CIDR is chosen up front for the maximum cluster size and checked against every network you'll need to reach.</p>
+</details>
+<details class="question">
+<summary>Q8. How does a ClusterIP Service reach a pod if no interface owns the Service IP?</summary>
+<p>The ClusterIP is virtual. kube-proxy (or an eBPF dataplane) programs rules on every node that match the Service IP and port and DNAT the packet to one backend pod IP, chosen randomly (iptables), round-robin or by hash (IPVS/eBPF). Connection tracking rewrites replies. So the "load balancer" is distributed across every node, in the kernel, right where the client pod runs.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p>Good video walk-throughs for this topic were hard to verify from here, so these are written, hands-on alternatives:</p>
+<ul>
+<li><strong>iximiuz Labs</strong>, "How Container Networking Works: Building a Bridge Network From Scratch". It rebuilds <code>docker0</code> step by step, like section 2. <a href="https://labs.iximiuz.com/tutorials/container-networking-from-scratch">labs.iximiuz.com</a></li>
+<li><strong>Kubernetes documentation</strong>, "Cluster Networking", the official statement of the model in section 4. <a href="https://kubernetes.io/docs/concepts/cluster-administration/networking/">kubernetes.io</a></li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>M. Mahalingam et al., RFC 7348, "Virtual eXtensible Local Area Network (VXLAN)", 2014. <a href="https://www.rfc-editor.org/rfc/rfc7348">rfc-editor.org</a></li>
+<li>Kubernetes documentation, "Cluster Networking" and "Services, Load Balancing, and Networking". <a href="https://kubernetes.io/docs/concepts/services-networking/">kubernetes.io</a></li>
+<li>Container Network Interface specification (CNCF). <a href="https://github.com/containernetworking/cni/blob/main/SPEC.md">github.com/containernetworking/cni</a></li>
+<li>Docker documentation, "Networking overview" and "Packet filtering and firewalls" (iptables rules). <a href="https://docs.docker.com/engine/network/">docs.docker.com</a></li>
+<li>J. Gross, I. Ganga and T. Sridhar (eds.), RFC 8926, "Geneve: Generic Network Virtualization Encapsulation", 2020. <a href="https://www.rfc-editor.org/rfc/rfc8926">rfc-editor.org</a></li>
+<li>Linux manual page <code>ip-netns(8)</code>. <a href="https://man7.org/linux/man-pages/man8/ip-netns.8.html">man7.org</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../network-devices/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Network Devices: Switches, Bridges, Routers &amp; VLANs (with Linux)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../layers/" class="md-footer__link md-footer__link--next" aria-label="Next: Add-on Layers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Add-on Layers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>

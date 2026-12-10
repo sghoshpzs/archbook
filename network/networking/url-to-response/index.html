@@ -671,6 +671,8 @@
       
         
       
+        
+      
     
     
     
@@ -1068,6 +1070,41 @@
     
   
     Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
   
 
     
@@ -1905,7 +1942,7 @@
 </table>
 <p>A Kubernetes cluster that gives each node a <code>/24</code> for pods (up to 254 pods per node) and has 200 nodes needs 200 × 256 = 51,200 addresses, so a <code>/16</code> (65,536) fits, with room for about 56 more nodes.</p>
 </div>
-<p><strong>Private ranges</strong> (RFC 1918 [7]) such as <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code> aren't routed on the public internet. Your home network, your VPC and your pods use them. <strong>NAT</strong> (network address translation) rewrites private source addresses to a public one on the way out. That's how a whole office, or a whole Docker host, shares one public IP. We'll see Docker's NAT rules in the <a href="../../#networking">container networking</a> post.</p>
+<p><strong>Private ranges</strong> (RFC 1918 [7]) such as <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code> aren't routed on the public internet. Your home network, your VPC and your pods use them. <strong>NAT</strong> (network address translation) rewrites private source addresses to a public one on the way out. That's how a whole office, or a whole Docker host, shares one public IP. We'll see Docker's NAT rules in the <a href="../container-networking/">container networking</a> post.</p>
 <h3 id="32-talking-to-a-neighbour-arp">3.2 Talking to a neighbour: ARP<a class="headerlink" href="#32-talking-to-a-neighbour-arp" title="Permanent link">&para;</a></h3>
 <p>IP addresses route between networks, but on the final hop the frame must be sent to a <strong>MAC address</strong>. <strong>ARP</strong> (RFC 826 [8]) asks on the local network: "who has 10.0.0.2? Tell 10.0.0.1." The answer is cached in the neighbour table. In our lab (section 4), after one request the client's table showed:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>neigh
