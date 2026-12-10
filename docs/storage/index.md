@@ -6,7 +6,7 @@ kind: path
 <p class="lead">Where data lives: databases, replication and sharding, caches, files and search.</p>
 
 <div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
-<p class="path-progress__label">0 of 12 posts written</p>
+<p class="path-progress__label">0 of 13 posts written</p>
 
 
 ## 1. Databases {#databases}
@@ -42,9 +42,10 @@ The fastest read is the one that never reaches the database.
 
 ## 4. Files, Objects & Search {#files-search}
 
-Not all data fits in rows: images, videos, logs and free text need their own stores.
+Not all data fits in rows: disks, shared folders, images, videos and free text need their own stores.
 
 <div class="post-list">
-<div class="post-item post-item--planned"><span class="post-item__title">Block, File &amp; Object Storage (S3)</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Block &amp; File Storage: DAS, SAN, NAS, iSCSI, NFS &amp; SMB</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Object Storage: S3 and How It Scales</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">Search: Inverted Indexes &amp; Elasticsearch</span><span class="pill pill--planned">Planned</span></div>
 </div>

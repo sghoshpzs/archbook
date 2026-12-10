@@ -114,9 +114,10 @@ PATHS = [
                  T("cache-invalidation", "Cache Invalidation & Consistency"),
              ]},
             {"key": "files-search", "title": "Files, Objects & Search",
-             "why": "Not all data fits in rows: images, videos, logs and free text need their own stores.",
+             "why": "Not all data fits in rows: disks, shared folders, images, videos and free text need their own stores.",
              "topics": [
-                 T("block-file-object-storage", "Block, File & Object Storage (S3)", None, "Stores blobs, but can't search inside text"),
+                 T("block-file-storage", "Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB", None, "Shared file systems don't scale to billions of files over the internet"),
+                 T("object-storage", "Object Storage: S3 and How It Scales", None, "Stores blobs, but can't search inside text"),
                  T("search-indexes", "Search: Inverted Indexes & Elasticsearch"),
              ]},
         ],
@@ -128,10 +129,12 @@ PATHS = [
             {"key": "networking", "title": "Networking Basics",
              "why": "Every design is machines talking over a network. Know what happens between a click and a response.",
              "topics": [
-                 T("url-to-response", "From URL to Response: IP, TCP, UDP & DNS", None, "Raw bytes; need a shared language for requests"),
-                 T("http-tls", "HTTP/1.1, HTTP/2, HTTP/3 & TLS", None, "Machines in the cloud need private, isolated networks"),
+                 T("url-to-response", "From URL to Response: Layers, IP, TCP, UDP & DNS", "deep", "Plain-text requests that anyone on the path can read or change"),
+                 T("http-tls", "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS", None, "Explains the protocols, not the boxes packets cross"),
+                 T("network-devices", "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)", None, "Physical boxes; containers on one host need virtual networks"),
+                 T("container-networking", "Container Networking: Namespaces, veth, Bridges, VXLAN & CNI", None, "Cloud tenants need isolated networks on shared hardware"),
                  T("cloud-networking", "Cloud Networking: VPCs, Subnets & Private Connectivity"),
-             ]},
+            ]},
             {"key": "traffic", "title": "Traffic Management",
              "why": "Spread load, keep it close to users, and protect services from too much of it.",
              "topics": [
