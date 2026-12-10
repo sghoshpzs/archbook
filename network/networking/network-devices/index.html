@@ -1,0 +1,2156 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/network/networking/network-devices/">
+      
+      
+        <link rel="prev" href="../http-tls/">
+      
+      
+        <link rel="next" href="../../../layers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Network Devices: Switches, Bridges, Routers & VLANs (with Linux) - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devices-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devices at a glance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-switches-and-bridges-learning-where-macs-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Switches and bridges: learning where MACs live
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Switches and bridges: learning where MACs live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-lab-a-linux-bridge-with-three-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Lab: a Linux bridge with three hosts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vlans-many-logical-switches-in-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. VLANs: many logical switches in one
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. VLANs: many logical switches in one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-vlans-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 VLANs on Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-routers-and-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Routers and NAT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Routers and NAT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-turning-a-linux-namespace-into-a-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: turning a Linux namespace into a router
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-nat-many-private-hosts-one-public-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 NAT: many private hosts, one public address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-virtual-network-devices-in-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Virtual network devices in Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devices-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Devices at a glance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-switches-and-bridges-learning-where-macs-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Switches and bridges: learning where MACs live
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Switches and bridges: learning where MACs live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-lab-a-linux-bridge-with-three-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Lab: a Linux bridge with three hosts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-vlans-many-logical-switches-in-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. VLANs: many logical switches in one
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. VLANs: many logical switches in one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-vlans-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 VLANs on Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-routers-and-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Routers and NAT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Routers and NAT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-lab-turning-a-linux-namespace-into-a-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Lab: turning a Linux namespace into a router
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-nat-many-private-hosts-one-public-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 NAT: many private hosts, one public address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-virtual-network-devices-in-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Virtual network devices in Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 3: Network & Communication</a><span class="post-crumb__sep">›</span>
+        <span>1. Networking Basics</span>
+      </div>
+    
+    <h1 class="post-title">Network Devices: Switches, Bridges, Routers & VLANs (with Linux)</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 19 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+                <ul>
+                  
+                    <li><a href="#devices-at-a-glance">Devices at a glance</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#1-switches-and-bridges-learning-where-macs-live">1. Switches and bridges: learning where MACs live</a>
+              
+                <ul>
+                  
+                    <li><a href="#11-lab-a-linux-bridge-with-three-hosts">1.1 Lab: a Linux bridge with three hosts</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#2-vlans-many-logical-switches-in-one">2. VLANs: many logical switches in one</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-vlans-on-linux">2.1 VLANs on Linux</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-routers-and-nat">3. Routers and NAT</a>
+              
+                <ul>
+                  
+                    <li><a href="#31-lab-turning-a-linux-namespace-into-a-router">3.1 Lab: turning a Linux namespace into a router</a></li>
+                  
+                    <li><a href="#32-nat-many-private-hosts-one-public-address">3.2 NAT: many private hosts, one public address</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#4-virtual-network-devices-in-linux">4. Virtual network devices in Linux</a>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>Packets don't teleport. They cross <strong>hubs, switches, bridges and routers</strong>, and in modern infrastructure most of those devices are <strong>software inside the Linux kernel</strong>. This post explains what each device does, at which layer it works, and how to build each one with <code>ip</code> and <code>bridge</code> commands. Those same building blocks power Docker, Kubernetes and cloud networks in the next two posts.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>Hub = L1 repeater</strong> (sends every frame out of every port). <strong>Switch = L2</strong>: it learns which MAC address lives behind which port and forwards only there. <strong>Router = L3</strong>: it forwards between subnets using IP routing tables.</li>
+<li><strong>A bridge is a switch.</strong> Historically a bridge joined two segments, and a switch is a many-port bridge. The <strong>Linux bridge</strong> (<code>ip link add br0 type bridge</code>) is a full software switch with MAC learning.</li>
+<li><strong>A broadcast domain ends at a router.</strong> Everything behind one switch hears every ARP broadcast. Routers (and VLANs) split broadcast domains.</li>
+<li><strong>VLANs split one physical switch into many logical ones</strong> using a 4-byte 802.1Q tag with a 12-bit ID, which gives 4,094 usable VLANs. Access ports are untagged; trunk ports carry tags.</li>
+<li><strong>Linux is a router</strong> once you set <code>net.ipv4.ip_forward=1</code>, and a NAT gateway with one <code>iptables … MASQUERADE</code> rule.</li>
+</ol>
+<p><strong>Memory hook: "Hub shouts, switch learns, router decides, VLAN divides."</strong></p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Network &amp; Communication › Networking Basics (post 3 of 5).</p>
+<p><strong>Prerequisites:</strong> <a href="../url-to-response/">From URL to Response</a> (layers, MAC vs IP addresses, ARP, subnets).</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare's first office has 40 laptops, 10 servers and one internet link. The team needs to:</p>
+<ol>
+<li>connect all machines so they can talk to each other,</li>
+<li>keep the <strong>finance</strong> laptops separate from the <strong>engineering</strong> servers,</li>
+<li>connect the office network to the <strong>internet</strong> with one public IP, and</li>
+<li>later, run 50 <strong>containers</strong> on each server, each with its own IP.</li>
+</ol>
+<p>Each requirement maps to a device: a <strong>switch</strong> connects machines, a <strong>VLAN</strong> separates them, a <strong>router with NAT</strong> reaches the internet, and a <strong>Linux bridge</strong> gives containers a switch inside the server. If you understand these four, Docker networking, Kubernetes CNI plugins and cloud VPCs stop being magic.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Shared cable / hub"] -- "Every frame goes everywhere: collisions, no privacy" --&gt; B["1. Switch &amp; bridge: learn MACs, forward to one port"]
+    B -- "One big broadcast domain; can't separate teams" --&gt; C["2. VLANs: many logical switches in one"]
+    C -- "VLANs and subnets are isolated; how do they talk?" --&gt; D["3. Router &amp; NAT: forward between subnets"]
+    D -- "Physical boxes don't fit containers created every second" --&gt; E["4. Virtual devices in Linux: veth, bridge, macvlan, VXLAN"]
+    E -- "Must be wired per container, on every host, automatically" --&gt; F["&lt;span style='color:#fff'&gt;Next post: Container Networking&lt;/span&gt;"]
+    style F fill:#3c5ac8</code></pre>
+<h3 id="devices-at-a-glance">Devices at a glance<a class="headerlink" href="#devices-at-a-glance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>OSI layer</th>
+<th>Forwards based on</th>
+<th>Broadcast domain</th>
+<th>Linux equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hub</strong></td>
+<td>L1</td>
+<td>Nothing: repeats bits to all ports</td>
+<td>One</td>
+<td>(None. A bridge with <code>ageing_time 0</code> behaves like one.)</td>
+</tr>
+<tr>
+<td><strong>Bridge / switch</strong></td>
+<td>L2</td>
+<td>Destination <strong>MAC</strong>, learned table</td>
+<td>One (per VLAN)</td>
+<td><code>bridge</code> device, Open vSwitch</td>
+</tr>
+<tr>
+<td><strong>VLAN</strong></td>
+<td>L2</td>
+<td>802.1Q tag (VLAN ID)</td>
+<td>One per VLAN</td>
+<td>VLAN sub-interface (<code>type vlan</code>), VLAN-aware bridge</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>L3</td>
+<td>Destination <strong>IP</strong>, routing table</td>
+<td>Splits them</td>
+<td>Any host with <code>ip_forward=1</code> and routes</td>
+</tr>
+<tr>
+<td><strong>L3 switch</strong></td>
+<td>L2 + L3</td>
+<td>MAC within a VLAN, IP between VLANs</td>
+<td>One per VLAN</td>
+<td>Bridge + VLAN interfaces + forwarding</td>
+</tr>
+<tr>
+<td><strong>NAT gateway / firewall</strong></td>
+<td>L3–L4</td>
+<td>IP + port rules, connection state</td>
+<td>(n/a)</td>
+<td><code>iptables</code> / <code>nftables</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-switches-and-bridges-learning-where-macs-live">1. Switches and bridges: learning where MACs live<a class="headerlink" href="#1-switches-and-bridges-learning-where-macs-live" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>On a shared medium (old coax Ethernet, or a hub), every frame reaches every machine. Bandwidth is shared, collisions waste it, and any machine can read everyone's traffic. A switch sends each frame only where it needs to go.</p>
+</div>
+<p>A <strong>switch</strong> keeps a <strong>MAC address table</strong> (also called the CAM table or forwarding database, FDB):</p>
+<ol>
+<li><strong>Learn.</strong> When a frame arrives on port P, remember "source MAC lives on port P".</li>
+<li><strong>Forward.</strong> Look up the destination MAC. If it's known, send the frame only out of that port.</li>
+<li><strong>Flood.</strong> If the destination is unknown, or is the broadcast address <code>ff:ff:ff:ff:ff:ff</code> (for example an ARP request), send the frame out of <strong>all ports except the one it came in on</strong>.</li>
+<li><strong>Age.</strong> Forget entries not seen for a while (300 s by default on Linux), so moved machines are relearned.</li>
+</ol>
+<p>A <strong>bridge</strong> originally meant a device joining two LAN segments. A switch is simply a bridge with many ports and hardware acceleration. The IEEE standard calls both "bridges" (IEEE 802.1Q [1]). In Linux, the <strong>bridge</strong> device is a complete software switch.</p>
+<h3 id="11-lab-a-linux-bridge-with-three-hosts">1.1 Lab: a Linux bridge with three hosts<a class="headerlink" href="#11-lab-a-linux-bridge-with-three-hosts" title="Permanent link">&para;</a></h3>
+<p>We created three network namespaces (h1, h2, h3), each acting as a separate machine, connected each one to a bridge with a <strong>veth pair</strong> (a virtual cable: whatever goes in one end comes out of the other), and gave them addresses in <code>192.168.10.0/24</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>br0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>bridge
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>br0<span class="w"> </span>up
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span><span class="w"> </span>h<span class="w"> </span><span class="k">in</span><span class="w"> </span>h1<span class="w"> </span>h2<span class="w"> </span>h3<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span><span class="nv">$h</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="nv">$h</span>-eth<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span><span class="nv">$h</span>-port<span class="w">   </span><span class="c1"># virtual cable</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="nv">$h</span>-eth<span class="w"> </span>netns<span class="w"> </span><span class="nv">$h</span><span class="w">                       </span><span class="c1"># one end inside the "machine"</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="nv">$h</span>-port<span class="w"> </span>master<span class="w"> </span>br0<span class="w">                    </span><span class="c1"># other end plugged into the switch</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="nv">$h</span>-port<span class="w"> </span>up
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">done</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.168.10.1/24<span class="w"> </span>dev<span class="w"> </span>h1-eth<span class="w">   </span><span class="c1"># likewise .2 for h2, .3 for h3</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>h1-eth<span class="w"> </span>up
+</code></pre></div>
+<p>After h1 pings h2, the bridge has <strong>learned</strong> the MACs (real output, permanent entries removed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>br<span class="w"> </span>br0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">8a:8b:06:c8:4d:50 dev h1-port master br0</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">aa:f2:8b:76:b1:fc dev h2-port master br0</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="go">6a:6e:a5:62:16:d9 dev h3-port master br0</span>
+</code></pre></div>
+<figure>
+  <img alt="Lab topology: three namespaces connected by veth pairs to the br0 Linux bridge, with its learned MAC table" src="../img/bridge-lab.svg" width="720" />
+<br />
+<figcaption>Our lab: three namespaces wired to a Linux bridge. The bridge learns each source MAC and forwards known destinations to one port only.</figcaption>
+</figure>
+<div class="admonition example">
+<p class="admonition-title">Worked example: switch vs hub, measured</p>
+<p>We ran <code>tcpdump</code> inside <strong>h3</strong> while <strong>h1</strong> pinged <strong>h2</strong> three times (3 requests + 3 replies = 6 frames):</p>
+<table>
+<thead>
+<tr>
+<th>Bridge mode</th>
+<th>ICMP frames h3 could see</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal (learning, <code>ageing_time</code> 300 s)</td>
+<td><strong>1</strong></td>
+<td>Only the very first request was flooded, before the bridge learned where h2 lives</td>
+</tr>
+<tr>
+<td><code>ageing_time 0</code> (forgets every MAC immediately)</td>
+<td><strong>6</strong></td>
+<td>Every frame is "unknown", so it's flooded to every port, exactly like a hub</td>
+</tr>
+</tbody>
+</table>
+<p>On a 48-port hub, each machine gets 1/48 of the shared bandwidth and sees everyone's traffic. On a 48-port switch, each port gets its full speed, and traffic stays private (until someone floods the table: the MAC-flooding attack).</p>
+</div>
+<details class="note">
+<summary>Loops and the Spanning Tree Protocol</summary>
+<p>If two switches are connected by two cables (for redundancy), a broadcast frame circles the loop <strong>forever</strong>, because Ethernet frames have no TTL. Each pass multiplies the copies until the network melts down: a <strong>broadcast storm</strong>. The <strong>Spanning Tree Protocol</strong> (STP, originally IEEE 802.1D; Rapid STP is now part of 802.1Q) has switches elect a root and <strong>block</strong> redundant links, re-enabling them only if an active link fails. Linux bridges support it (<code>ip link set br0 type bridge stp_state 1</code>). Modern data centres avoid large L2 domains altogether and route at L3 instead, which is one reason cloud VPCs are L3 networks.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Everything connected to one switch, or to switches linked together, is <strong>one broadcast domain</strong>. Every ARP request reaches every machine, which wastes bandwidth as the network grows to thousands of hosts. Worse, the finance laptops and the engineering servers can reach each other directly, so there's no isolation.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>VLANs</strong> split one physical switch into several logical switches, each its own broadcast domain.</p>
+</div>
+<h2 id="2-vlans-many-logical-switches-in-one">2. VLANs: many logical switches in one<a class="headerlink" href="#2-vlans-many-logical-switches-in-one" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Buying a separate physical switch for every team, environment or tenant doesn't scale. VLANs give isolation (security, compliance, smaller broadcast domains) on shared hardware. They're also the ancestor of every cloud "virtual network".</p>
+</div>
+<p>A <strong>VLAN</strong> (virtual LAN) is a set of switch ports that behave as their own switch. Frames never cross from VLAN 10 to VLAN 20 at L2. To get from one to the other, traffic must go through a router.</p>
+<p>To carry several VLANs over one cable between switches, frames are <strong>tagged</strong> with an <strong>IEEE 802.1Q</strong> header [1]: 4 bytes inserted after the source MAC, containing the marker <code>0x8100</code> and a <strong>12-bit VLAN ID</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Port type</th>
+<th>Carries</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Access port</strong></td>
+<td>One VLAN, <strong>untagged</strong> (the device doesn't know VLANs exist)</td>
+<td>Laptop, printer, simple server</td>
+</tr>
+<tr>
+<td><strong>Trunk port</strong></td>
+<td>Many VLANs, <strong>tagged</strong></td>
+<td>Switch-to-switch links, hypervisors, Kubernetes nodes carrying several networks</td>
+</tr>
+<tr>
+<td><strong>Native VLAN</strong></td>
+<td>The one VLAN sent untagged on a trunk</td>
+<td>Legacy compatibility (a classic source of misconfigurations)</td>
+</tr>
+</tbody>
+</table>
+<figure>
+  <img alt="Two switches joined by a trunk carrying VLAN 10 and VLAN 20, and the 802.1Q tag layout inside an Ethernet frame" src="../img/vlan-trunk.svg" width="720" />
+<br />
+<figcaption>Access ports send untagged frames, and the trunk between switches tags each frame with its VLAN ID. A PC in VLAN 10 can only reach the server in VLAN 10 at layer 2.</figcaption>
+</figure>
+<div class="admonition example">
+<p class="admonition-title">Worked example: VLAN arithmetic</p>
+<ul>
+<li>VLAN ID field = 12 bits gives 2¹² = 4,096 values. IDs 0 and 4,095 are reserved, so <strong>4,094 usable VLANs</strong>.</li>
+<li>Tag overhead = 4 bytes per frame. On a full 1,518-byte frame that's 4 ÷ 1,522 ≈ <strong>0.26%</strong>, which is negligible.</li>
+<li>A cloud provider with 1 million customer networks can't give each one a VLAN: 1,000,000 ÷ 4,094 ≈ 244 times too few. That limit is why <strong>VXLAN</strong> (24-bit ID, about 16.7 million segments) was invented. It's in the next post.</li>
+</ul>
+</div>
+<h3 id="21-vlans-on-linux">2.1 VLANs on Linux<a class="headerlink" href="#21-vlans-on-linux" title="Permanent link">&para;</a></h3>
+<p>Linux supports VLANs in two ways. These are standard iproute2 commands [2][3]. <em>(Our lab VM's kernel was built without the 802.1Q module, so this block wasn't run there. On a normal Ubuntu, Fedora or RHEL kernel it works as shown.)</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># (a) VLAN sub-interfaces on a trunk: one interface per VLAN</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>eth0<span class="w"> </span>name<span class="w"> </span>eth0.10<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">10</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>eth0<span class="w"> </span>name<span class="w"> </span>eth0.20<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">20</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.10.0.5/24<span class="w"> </span>dev<span class="w"> </span>eth0.10
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.20.0.5/24<span class="w"> </span>dev<span class="w"> </span>eth0.20
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0.10<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0.20<span class="w"> </span>up
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># (b) A VLAN-aware bridge: one switch, ports assigned to VLANs</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>br0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>bridge<span class="w"> </span>vlan_filtering<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>h1-port<span class="w"> </span>vid<span class="w"> </span><span class="m">10</span><span class="w"> </span>pvid<span class="w"> </span>untagged<span class="w">   </span><span class="c1"># access port in VLAN 10</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>h3-port<span class="w"> </span>vid<span class="w"> </span><span class="m">20</span><span class="w"> </span>pvid<span class="w"> </span>untagged<span class="w">   </span><span class="c1"># access port in VLAN 20</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>eth0<span class="w">    </span>vid<span class="w"> </span><span class="m">10</span><span class="w">                 </span><span class="c1"># trunk port: tagged 10 ...</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>bridge<span class="w"> </span>vlan<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>eth0<span class="w">    </span>vid<span class="w"> </span><span class="m">20</span><span class="w">                 </span><span class="c1"># ... and tagged 20</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>bridge<span class="w"> </span>vlan<span class="w"> </span>show
+</code></pre></div>
+<p>With (b), h1 can still ping other VLAN 10 ports, but pings from h1 to h3 fail. They're on different VLANs, even though they share one bridge and one subnet. This is how hypervisors such as KVM/libvirt and OpenShift Virtualization attach VMs to different VLANs over one physical NIC.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>VLANs isolate <strong>too well</strong>: finance still needs to reach the shared printer, and every VLAN needs to reach the internet. Something must forward traffic <strong>between</strong> VLANs and subnets, and apply rules about what's allowed.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>A <strong>router</strong> forwards packets between subnets (and therefore between VLANs) using IP addresses. Add <strong>NAT</strong>, and many private addresses can share one public one.</p>
+</div>
+<h2 id="3-routers-and-nat">3. Routers and NAT<a class="headerlink" href="#3-routers-and-nat" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Routing is what turns isolated LANs into an internet. Every design that involves more than one subnet (VPCs, pod networks, office networks, multi-region links) depends on routing tables and gateways being right.</p>
+</div>
+<p>A <strong>router</strong> has interfaces in several subnets. For each packet, it:</p>
+<ol>
+<li>looks up the destination IP in its <strong>routing table</strong> (longest prefix match wins),</li>
+<li><strong>decrements the TTL</strong>, dropping the packet if it reaches 0 (this prevents loops),</li>
+<li>rewrites the L2 header for the next hop (new source and destination MACs), and</li>
+<li>sends it out of the chosen interface.</li>
+</ol>
+<p>Unlike a switch, a router <strong>doesn't forward broadcasts</strong>, so each interface is its own broadcast domain.</p>
+<h3 id="31-lab-turning-a-linux-namespace-into-a-router">3.1 Lab: turning a Linux namespace into a router<a class="headerlink" href="#31-lab-turning-a-linux-namespace-into-a-router" title="Permanent link">&para;</a></h3>
+<p>We built <code>a</code> (10.1.0.0/24) and <code>b</code> (10.2.0.0/24) with a router namespace <code>r</code> in between:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>r<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.1.0.1/24<span class="w"> </span>dev<span class="w"> </span>r-eth0
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>r<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.2.0.1/24<span class="w"> </span>dev<span class="w"> </span>r-eth1
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.1.0.1<span class="w">     </span><span class="c1"># a's gateway is the router</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>b<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.2.0.1
+</code></pre></div>
+<p>Real results, step by step:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Output</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before adding the default route</td>
+<td><code>ping: connect: Network is unreachable</code></td>
+<td>A host only knows its own subnet. Anything else needs a route.</td>
+</tr>
+<tr>
+<td>Route added, <code>net.ipv4.ip_forward = 0</code></td>
+<td><code>100% packet loss</code></td>
+<td>Linux drops packets not addressed to itself unless forwarding is enabled.</td>
+</tr>
+<tr>
+<td><code>sysctl -w net.ipv4.ip_forward=1</code></td>
+<td><code>64 bytes from 10.2.0.20: icmp_seq=1 ttl=63</code></td>
+<td>It works. TTL is 63, not 64, because the router decremented it once.</td>
+</tr>
+<tr>
+<td><code>traceroute -n 10.2.0.20</code></td>
+<td><code>1  10.1.0.1</code> then <code>2  10.2.0.20</code></td>
+<td>One router hop, then the destination.</td>
+</tr>
+</tbody>
+</table>
+<p>The router's table is just its two connected subnets:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">$ </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>r<span class="w"> </span>ip<span class="w"> </span>route
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">10.1.0.0/24 dev r-eth0 proto kernel scope link src 10.1.0.1</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">10.2.0.0/24 dev r-eth1 proto kernel scope link src 10.2.0.1</span>
+</code></pre></div>
+<figure>
+  <img alt="Router lab: namespace a in 10.1.0.0/24, router r with two interfaces, namespace b in 10.2.0.0/24" src="../img/router-lab.svg" width="720" />
+<br />
+<figcaption>Two subnets joined by a Linux router. The TTL drops by one per hop. With MASQUERADE enabled, b sees the router's address instead of a's.</figcaption>
+</figure>
+<h3 id="32-nat-many-private-hosts-one-public-address">3.2 NAT: many private hosts, one public address<a class="headerlink" href="#32-nat-many-private-hosts-one-public-address" title="Permanent link">&para;</a></h3>
+<p>Add one rule, and the router rewrites the <strong>source address</strong> of packets leaving <code>r-eth1</code> to its own address, then rewrites replies back using its <strong>connection tracking</strong> table:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>r<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-A<span class="w"> </span>POSTROUTING<span class="w"> </span>-s<span class="w"> </span><span class="m">10</span>.1.0.0/24<span class="w"> </span>-o<span class="w"> </span>r-eth1<span class="w"> </span>-j<span class="w"> </span>MASQUERADE
+</code></pre></div>
+<p>Capturing inside <code>b</code> while <code>a</code> (10.1.0.10) pings it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>IP 10.2.0.1 &gt; 10.2.0.20: ICMP echo request, id 1389, seq 1, length 64
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>IP 10.2.0.20 &gt; 10.2.0.1: ICMP echo reply, id 1389, seq 1, length 64
+</code></pre></div>
+<p><code>b</code> never sees 10.1.0.10, only the router's 10.2.0.1. This is exactly what your home Wi-Fi router, a cloud <strong>NAT gateway</strong>, and <strong>Docker's default bridge</strong> do (Docker installs this same MASQUERADE rule for <code>172.17.0.0/16</code>, as we'll see in the next post).</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: how many connections can one NAT IP carry?</p>
+<p>NAT maps each internal connection to a unique (public IP, public port) pair for each destination. With about 64,000 usable ports per public IP:</p>
+<ul>
+<li>1 public IP can hold about <strong>64,000 simultaneous connections to the same destination IP and port</strong>.</li>
+<li>PicShare's 500 servers each keep 200 connections open to one external payment API (same IP:443): 500 × 200 = 100,000. That's more than 64,000, so connections start failing (<strong>SNAT port exhaustion</strong>).</li>
+<li>The fix: add public IPs to the NAT gateway (2 IPs give about 128,000), or reuse connections with pooling.</li>
+</ul>
+<p>Cloud NAT gateways document exactly this per-destination limit, so it's a common production incident.</p>
+</div>
+<details class="note">
+<summary>Inter-VLAN routing: router-on-a-stick and L3 switches</summary>
+<p>To route between VLANs, give the router one <strong>sub-interface per VLAN</strong> on a single trunk link (<code>eth0.10</code> with 10.10.0.1, <code>eth0.20</code> with 10.20.0.1). This is "router on a stick". Every inter-VLAN packet crosses that one link twice, so data centres instead use <strong>L3 switches</strong>, which route between VLANs in hardware. Each VLAN gets a virtual interface (SVI) as its gateway. On Linux, the equivalent is a VLAN-aware bridge with an IP address on each VLAN interface of the bridge, plus <code>ip_forward=1</code>.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Physical switches and routers are configured by hand, through change tickets, in minutes or hours. A Kubernetes node creates and deletes <strong>pods every few seconds</strong>, each needing its own interface, IP address, switch port and routes, on hundreds of nodes at once.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Linux provides all of these devices <strong>in software</strong>, created with one command each. The next section lists them, and the next post wires them together automatically for containers.</p>
+</div>
+<h2 id="4-virtual-network-devices-in-linux">4. Virtual network devices in Linux<a class="headerlink" href="#4-virtual-network-devices-in-linux" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Every container, VM and Kubernetes pod network is built from a handful of virtual devices. When a pod "can't reach" something, debugging means finding which of these devices dropped the packet.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Virtual device</th>
+<th>Behaves like</th>
+<th>Created with</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>veth pair</strong></td>
+<td>A patch cable between two interfaces</td>
+<td><code>ip link add a type veth peer name b</code></td>
+<td>Every container: one end in the container, one on the host</td>
+</tr>
+<tr>
+<td><strong>bridge</strong></td>
+<td>A switch</td>
+<td><code>ip link add br0 type bridge</code></td>
+<td>Docker <code>docker0</code>, libvirt <code>virbr0</code>, Kubernetes bridge CNI</td>
+</tr>
+<tr>
+<td><strong>VLAN sub-interface</strong></td>
+<td>A tagged port</td>
+<td><code>ip link add link eth0 name eth0.10 type vlan id 10</code></td>
+<td>Hypervisors, multi-network pods (Multus)</td>
+</tr>
+<tr>
+<td><strong>macvlan / ipvlan</strong></td>
+<td>Many "virtual NICs" sharing one physical NIC</td>
+<td><code>ip link add mv0 link eth0 type macvlan mode bridge</code></td>
+<td>Containers that need an IP on the physical LAN</td>
+</tr>
+<tr>
+<td><strong>bond / team</strong></td>
+<td>Two NICs acting as one (redundancy or speed)</td>
+<td><code>ip link add bond0 type bond mode 802.3ad</code></td>
+<td>Servers with dual uplinks</td>
+</tr>
+<tr>
+<td><strong>tun / tap</strong></td>
+<td>An interface backed by a program (L3 / L2)</td>
+<td><code>ip tuntap add tap0 mode tap</code></td>
+<td>VPNs (WireGuard, OpenVPN), VM NICs (QEMU)</td>
+</tr>
+<tr>
+<td><strong>VXLAN</strong></td>
+<td>An L2 network tunnelled over UDP/IP (L3)</td>
+<td><code>ip link add vx0 type vxlan id 42 dstport 4789 …</code></td>
+<td>Overlay networks: Flannel, Calico (VXLAN mode), OVN</td>
+</tr>
+<tr>
+<td><strong>Open vSwitch</strong></td>
+<td>A programmable, OpenFlow-controlled switch</td>
+<td><code>ovs-vsctl add-br br-int</code></td>
+<td>OpenStack, OVN-Kubernetes (OpenShift's default CNI)</td>
+</tr>
+<tr>
+<td><strong>network namespace</strong></td>
+<td>A whole separate machine's network stack</td>
+<td><code>ip netns add x</code></td>
+<td>Every container and pod</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Linux bridge or Open vSwitch?</summary>
+<p>The <strong>Linux bridge</strong> is simple, fast and built into the kernel, so it's the right default for a host's containers or VMs. <strong>Open vSwitch (OVS)</strong> adds a programmable flow table (match on any header field, rewrite, tunnel), central control (OVN) and richer tunnelling. That's why OpenStack and OVN-Kubernetes use it to implement network policies and logical routers across a whole cluster. Use OVS when you need SDN features, and a bridge when you need a switch.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>We wired every veth, bridge port, IP address and route <strong>by hand</strong>. A container platform must do this automatically for every container on every host, give each one a unique IP across the cluster, and connect containers on <strong>different hosts</strong>, which a single bridge can't do.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Container networking</strong> (Docker's bridge mode, port publishing with NAT, VXLAN overlays and Kubernetes CNI plugins) automates exactly these devices. That's the next post.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>Choose A when</th>
+<th>Choose B when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate teams or environments</td>
+<td>VLANs on shared switches</td>
+<td>Separate subnets routed at L3</td>
+<td>Small sites, L2 needed (VMs moving between hosts)</td>
+<td>Large or cloud networks; L3 scales and fails better</td>
+</tr>
+<tr>
+<td>L2 redundancy</td>
+<td>STP blocking spare links</td>
+<td>L3 routing with ECMP</td>
+<td>Legacy L2 designs</td>
+<td>Data centres: all links active, no broadcast storms</td>
+</tr>
+<tr>
+<td>Inter-VLAN routing</td>
+<td>Router on a stick</td>
+<td>L3 switch / distributed routing</td>
+<td>Low traffic between VLANs</td>
+<td>High east-west traffic</td>
+</tr>
+<tr>
+<td>Internet access for private hosts</td>
+<td>NAT gateway</td>
+<td>Public IP per host</td>
+<td>Most servers (smaller attack surface, fewer public IPs)</td>
+<td>Hosts that must accept inbound connections directly</td>
+</tr>
+<tr>
+<td>Software switch</td>
+<td>Linux bridge</td>
+<td>Open vSwitch</td>
+<td>Simple host networking</td>
+<td>SDN features, flow rules, cluster-wide logical networks</td>
+</tr>
+<tr>
+<td>Container NIC</td>
+<td>veth + bridge</td>
+<td>macvlan / ipvlan</td>
+<td>Default, works everywhere</td>
+<td>Containers need first-class IPs on the physical LAN</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What's the difference between a hub, a switch and a router?</summary>
+<p>A <strong>hub</strong> (L1) repeats every bit to every port: one collision domain, shared bandwidth, no privacy. A <strong>switch</strong> (L2) learns which MAC address is on which port and forwards frames only there, flooding only unknown and broadcast frames. Each port gets full bandwidth, but all ports share one broadcast domain. A <strong>router</strong> (L3) forwards packets between subnets by destination IP using a routing table, decrements the TTL, and doesn't forward broadcasts, so each interface is its own broadcast domain.</p>
+</details>
+<details class="question">
+<summary>Q2. How does a switch learn MAC addresses, and what happens when the table is full?</summary>
+<p>It records the <strong>source</strong> MAC of each incoming frame against the ingress port, refreshing the entry on every frame and ageing it out after a timeout (300 s by default on Linux). For forwarding, it looks up the <strong>destination</strong> MAC. When the table is full, new MACs can't be learned, so frames to them are flooded like on a hub. The <strong>MAC-flooding</strong> attack exploits this to sniff traffic. Port security (limiting MACs per port) prevents it.</p>
+</details>
+<details class="question">
+<summary>Q3. What is a VLAN, and what's the difference between an access port and a trunk port?</summary>
+<p>A VLAN is a logical L2 network on shared switches: its own broadcast domain, isolated from other VLANs at L2. An <strong>access port</strong> belongs to one VLAN and sends untagged frames, so the end device is unaware of VLANs. A <strong>trunk port</strong> carries many VLANs, each frame tagged with a 4-byte 802.1Q header containing a 12-bit VLAN ID (4,094 usable). Traffic between VLANs must go through a router or L3 switch.</p>
+</details>
+<details class="question">
+<summary>Q4. Why can't a cloud provider just use VLANs to isolate customers?</summary>
+<p>Scale and topology. The 12-bit VLAN ID allows only 4,094 networks, while a cloud has millions of customer networks. VLANs also need L2 stretched across the data centre, which brings broadcast storms, STP-blocked links and huge MAC tables. Clouds instead use <strong>overlays</strong> such as VXLAN (24-bit IDs, about 16.7 million segments) or Geneve, tunnelled over a routed L3 fabric, plus SDN control planes that program each host's virtual switch.</p>
+</details>
+<details class="question">
+<summary>Q5. How do you turn a Linux machine into a router with NAT?</summary>
+<p>Give it interfaces in both networks, enable forwarding with <code>sysctl -w net.ipv4.ip_forward=1</code>, make sure hosts on each side route via it (default gateway or static routes), and for internet access add <code>iptables -t nat -A POSTROUTING -s &lt;private-subnet&gt; -o &lt;uplink&gt; -j MASQUERADE</code>. Connection tracking then rewrites replies back to the original private hosts. Also set FORWARD-chain filter rules to allow only what's needed.</p>
+</details>
+<details class="question">
+<summary>Q6. A packet from a container reaches the destination with TTL 61. The sender used 64. What does that tell you?</summary>
+<p>It crossed <strong>three</strong> routing hops (64 − 61 = 3). Each L3 hop decrements the TTL by one, while L2 switches and bridges don't touch it. In a container setup, the host's routing (for example the bridge to eth0) usually counts as one hop, so the rest are routers on the path. <code>traceroute</code> would list them.</p>
+</details>
+<details class="question">
+<summary>Q7. Your 500 servers each hold 200 connections to one external API through a single NAT IP. What breaks, and how do you fix it?</summary>
+<p>500 × 200 = 100,000 concurrent connections to the same destination IP and port, but one NAT IP has only about 64,000 source ports, so new connections fail with SNAT port exhaustion. Fixes: add more NAT public IPs (2 IPs give about 128,000), reduce connections through pooling and keep-alive or HTTP/2 multiplexing, or use private connectivity (for example a private endpoint) that bypasses NAT.</p>
+</details>
+<details class="question">
+<summary>Q8. What virtual devices does a typical container use, and what does each do?</summary>
+<p>A <strong>network namespace</strong> (its own interfaces, routes and iptables), a <strong>veth pair</strong> (one end <code>eth0</code> inside the container, the other on the host), plugged into a <strong>bridge</strong> (<code>docker0</code> or <code>cni0</code>) that switches between containers on the host, plus <strong>iptables NAT</strong> rules for outbound traffic (MASQUERADE) and published ports (DNAT). Multi-host networks add a <strong>VXLAN</strong> device or routing (BGP) to reach containers on other nodes.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=MGAaTqFct_I">
+  <img src="https://img.youtube.com/vi/MGAaTqFct_I/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">Lower layers of the OSI model</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">What layers 1 and 2 actually do, and where hubs, switches and routers sit among them.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=aamG4-tH_m8">
+  <img src="https://img.youtube.com/vi/aamG4-tH_m8/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">ARP: Mapping between IP and Ethernet</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">The broadcast that every switch floods and every router stops: why broadcast domains matter.</span>
+  </span>
+</a></p>
+<p><a class="video-card" href="https://www.youtube.com/watch?v=VWJ8GmYnjTs">
+  <img src="https://img.youtube.com/vi/VWJ8GmYnjTs/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+  <span class="video-card__body">
+    <span class="video-card__title">Hop-by-hop routing</span>
+    <span class="video-card__meta">Ben Eater · YouTube</span>
+    <span class="video-card__text">How each router picks the next hop from its routing table, as our Linux router did in section 3.</span>
+  </span>
+</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>IEEE Std 802.1Q-2022, <em>IEEE Standard for Local and Metropolitan Area Networks: Bridges and Bridged Networks</em> (VLAN tagging, MAC learning, spanning tree).</li>
+<li>Linux kernel documentation, "Ethernet Bridging". <a href="https://docs.kernel.org/networking/bridge.html">docs.kernel.org</a></li>
+<li>iproute2 manual pages: <code>ip-link(8)</code> (veth, vlan, vxlan, macvlan, bridge types) and <code>bridge(8)</code> (fdb, vlan). <a href="https://man7.org/linux/man-pages/man8/ip-link.8.html">man7.org</a></li>
+<li>D. Plummer, RFC 826, "An Ethernet Address Resolution Protocol", 1982. <a href="https://www.rfc-editor.org/rfc/rfc826">rfc-editor.org</a></li>
+<li>P. Srisuresh and K. Egevang, RFC 3022, "Traditional IP Network Address Translator (Traditional NAT)", 2001. <a href="https://www.rfc-editor.org/rfc/rfc3022">rfc-editor.org</a></li>
+<li>M. Mahalingam et al., RFC 7348, "Virtual eXtensible Local Area Network (VXLAN)", 2014. <a href="https://www.rfc-editor.org/rfc/rfc7348">rfc-editor.org</a></li>
+<li>Open vSwitch documentation, "What Is Open vSwitch?". <a href="https://docs.openvswitch.org/en/latest/intro/what-is-ovs/">docs.openvswitch.org</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../http-tls/" class="md-footer__link md-footer__link--prev" aria-label="Previous: HTTP/1.1, HTTP/2, HTTP/3, TLS &amp; mTLS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../layers/" class="md-footer__link md-footer__link--next" aria-label="Next: Add-on Layers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Add-on Layers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>

@@ -669,6 +669,8 @@
       
         
       
+        
+      
     
     
     
@@ -1031,6 +1033,41 @@
     
   
     HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
   
 
     
@@ -1905,7 +1942,7 @@
 <li><strong>Congestion control.</strong> The sender limits how much is unacknowledged in flight, so it doesn't overwhelm the network. It starts small and grows (<strong>slow start</strong>).</li>
 </ul>
 <h3 id="41-the-three-way-handshake-captured-for-real">4.1 The three-way handshake, captured for real<a class="headerlink" href="#41-the-three-way-handshake-captured-for-real" title="Permanent link">&para;</a></h3>
-<p>To show this on a real system, we built two Linux network namespaces joined by a virtual cable (a veth pair, explained fully in the <a href="../../#networking">network devices</a> post), ran a web server in one, and captured a <code>curl</code> request with <code>tcpdump</code>:</p>
+<p>To show this on a real system, we built two Linux network namespaces joined by a virtual cable (a veth pair, explained fully in the <a href="../network-devices/">network devices</a> post), ran a web server in one, and captured a <code>curl</code> request with <code>tcpdump</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>server
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>veth-c<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>veth-s
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-c<span class="w"> </span>netns<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>veth-s<span class="w"> </span>netns<span class="w"> </span>server
