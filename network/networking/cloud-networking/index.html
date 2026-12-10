@@ -1,0 +1,2143 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
+      
+      
+        <meta name="author" content="Sourav Ghosh">
+      
+      
+        <link rel="canonical" href="https://sghoshpzs.github.io/archbook/network/networking/cloud-networking/">
+      
+      
+        <link rel="prev" href="../container-networking/">
+      
+      
+        <link rel="next" href="../../../layers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cloud Networking: VPCs, Subnets & Private Connectivity - Archbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-problem-why-is-this-needed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Archbook" class="md-header__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Archbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cloud Networking: VPCs, Subnets & Private Connectivity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <ul class="pm-menu">
+        
+          <li><a href="../../../fundamentals/">Fundamentals</a></li>
+        
+          <li><a href="../../../compute/">Compute</a></li>
+        
+          <li><a href="../../../storage/">Storage</a></li>
+        
+          <li><a href="../../">Network</a></li>
+        
+          <li><a href="../../../layers/">Layers</a></li>
+        
+          <li><a href="../../../case-studies/">Case Studies</a></li>
+        
+      </ul>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Archbook" class="md-nav__button md-logo" aria-label="Archbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2v6h2v3H5c-1.11 0-2 .89-2 2v3H1v6h6v-6H5v-3h6v3H9v6h6v-6h-2v-3h6v3h-2v6h6v-6h-2v-3c0-1.11-.89-2-2-2h-6V8h2V2z"/></svg>
+
+    </a>
+    Archbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sghoshpzs/archbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sghoshpzs/archbook
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../fundamentals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Thinking in Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Thinking in Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../fundamentals/thinking/what-is-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What is System Design? Requirements, Quality Attributes & Trade-offs
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../compute/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 1: Compute
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 1: Compute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../storage/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 2: Storage
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 2: Storage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pillar 3: Network & Communication
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pillar 3: Network & Communication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Networking Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Networking Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../url-to-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From URL to Response: Layers, IP, TCP, UDP & DNS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices: Switches, Bridges, Routers & VLANs (with Linux)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../container-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking: VPCs, Subnets & Private Connectivity
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Networking: VPCs, Subnets & Private Connectivity
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--deep"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-chapter-so-far-in-cloud-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The chapter so far, in cloud terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vpcs-and-subnets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. VPCs and subnets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-route-tables-internet-gateways-and-nat-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Route tables, internet gateways and NAT gateways
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Route tables, internet gateways and NAT gateways">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-nat-gateways-availability-limits-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 NAT gateways: availability, limits and cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-security-groups-and-network-acls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Security groups and network ACLs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-connecting-networks-peering-transit-vpn-and-privatelink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Connecting networks: peering, transit, VPN and PrivateLink
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../layers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add-on Layers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Add-on Layers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../case-studies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-why-is-this-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem: why is this needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The problem: why is this needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-chapter-so-far-in-cloud-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The chapter so far, in cloud terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vpcs-and-subnets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. VPCs and subnets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-route-tables-internet-gateways-and-nat-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Route tables, internet gateways and NAT gateways
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Route tables, internet gateways and NAT gateways">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-nat-gateways-availability-limits-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 NAT gateways: availability, limits and cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-security-groups-and-network-acls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Security groups and network ACLs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-connecting-networks-peering-transit-vpn-and-privatelink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Connecting networks: peering, transit, VPN and PrivateLink
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trade-offs-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trade-offs at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interview-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further learning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+
+  <header class="post-header">
+    
+      <div class="post-crumb">
+        
+        <a href="../../">Pillar 3: Network & Communication</a><span class="post-crumb__sep">›</span>
+        <span>1. Networking Basics</span>
+      </div>
+    
+    <h1 class="post-title">Cloud Networking: VPCs, Subnets & Private Connectivity</h1>
+    
+      <div class="post-meta">
+        <span>Estimated reading time: 16 min</span>
+        
+          <span class="badge badge--deep">In-depth</span>
+        
+      </div>
+    
+  </header>
+
+  
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          
+            <li>
+              <a href="#the-problem-why-is-this-needed">The problem: why is this needed?</a>
+              
+                <ul>
+                  
+                    <li><a href="#the-chapter-so-far-in-cloud-terms">The chapter so far, in cloud terms</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#1-vpcs-and-subnets">1. VPCs and subnets</a>
+              
+            </li>
+          
+            <li>
+              <a href="#2-route-tables-internet-gateways-and-nat-gateways">2. Route tables, internet gateways and NAT gateways</a>
+              
+                <ul>
+                  
+                    <li><a href="#21-nat-gateways-availability-limits-and-cost">2.1 NAT gateways: availability, limits and cost</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
+              <a href="#3-security-groups-and-network-acls">3. Security groups and network ACLs</a>
+              
+            </li>
+          
+            <li>
+              <a href="#4-connecting-networks-peering-transit-vpn-and-privatelink">4. Connecting networks: peering, transit, VPN and PrivateLink</a>
+              
+            </li>
+          
+            <li>
+              <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
+              
+            </li>
+          
+            <li>
+              <a href="#interview-questions">Interview questions</a>
+              
+            </li>
+          
+            <li>
+              <a href="#further-learning">Further learning</a>
+              
+            </li>
+          
+            <li>
+              <a href="#references">References</a>
+              
+            </li>
+          
+        </ul>
+      </nav>
+    </details>
+  
+
+  <div class="post-content">
+    <p>In the cloud you don't own switches or routers. You get a <strong>Virtual Private Cloud (VPC)</strong>: a software-defined network carved out of the provider's shared hardware, with <strong>subnets</strong>, <strong>route tables</strong>, <strong>gateways</strong> and <strong>firewalls</strong> that you configure through an API. Every device from this chapter is still there (bridges, routers, NAT, overlays), just run by the provider. This post maps them to AWS terms (with Azure and GCP equivalents) and shows how to plan a VPC that won't need rebuilding later.</p>
+<div class="admonition tip">
+<p class="admonition-title">TL;DR: remember these five things</p>
+<ol>
+<li><strong>A VPC is your private, isolated IP network in one region,</strong> built on the provider's overlay. <strong>Subnets</strong> live in one Availability Zone (on AWS) and lose 5 addresses each to the provider.</li>
+<li><strong>"Public" vs "private" is just a route:</strong> a public subnet's route table sends <code>0.0.0.0/0</code> to an <strong>internet gateway</strong>, while a private subnet sends it to a <strong>NAT gateway</strong>. Put one NAT gateway per AZ.</li>
+<li><strong>Security groups are stateful allow-lists on each interface. Network ACLs are stateless, ordered allow/deny lists on each subnet.</strong> Use security groups first.</li>
+<li><strong>Peering is 1-to-1 and non-transitive</strong> (n VPCs need n(n−1)/2 links). A <strong>transit gateway</strong> is a hub (n attachments). <strong>PrivateLink/endpoints</strong> reach services without the internet.</li>
+<li><strong>Plan CIDRs for the biggest future you can imagine,</strong> with no overlaps with on-prem, other VPCs or pod ranges. Re-addressing a live VPC is one of the most painful migrations there is.</li>
+</ol>
+<p><strong>Memory hook: "Fence, roads, gates, guards, bridges."</strong> VPC, route tables, IGW/NAT, SG/NACL, peering/transit.</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">Where this fits</p>
+<p><strong>Path › Chapter:</strong> Network &amp; Communication › Networking Basics (post 5 of 5).</p>
+<p><strong>Prerequisites:</strong> <a href="../network-devices/">Network Devices</a> (routers, NAT) and <a href="../container-networking/">Container Networking</a> (overlays, pod CIDRs).</p>
+</div>
+<h2 id="the-problem-why-is-this-needed">The problem: why is this needed?<a class="headerlink" href="#the-problem-why-is-this-needed" title="Permanent link">&para;</a></h2>
+<p>PicShare moves from its own servers to AWS's <strong>Mumbai region</strong> (<code>ap-south-1</code>), running Kubernetes (EKS) across <strong>three Availability Zones</strong>. The requirements:</p>
+<ul>
+<li>web traffic from the internet reaches the load balancers, <strong>and nothing else</strong>,</li>
+<li>app servers and pods download packages and call partner APIs, <strong>but can't be reached from the internet</strong>,</li>
+<li>the photo bucket (S3) is accessed <strong>without</strong> paying for internet traffic,</li>
+<li>a second VPC for analytics, and the office network over VPN, must connect <strong>without overlapping addresses</strong>, and</li>
+<li>one AZ failing mustn't cut off the other two.</li>
+</ul>
+<p>In the data centre, we'd buy switches, routers and firewalls. In the cloud, all of this is <strong>configuration</strong>, and mistakes in it (an open security group, overlapping CIDRs, a single NAT gateway) are among the most common causes of breaches, outages and surprise bills.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Own racks: switches, routers, firewalls"] -- "Slow to change; tenants can't share hardware safely" --&gt; B["1. VPC &amp; subnets: isolated virtual networks"]
+    B -- "Isolated: no way in or out" --&gt; C["2. Route tables, internet &amp; NAT gateways"]
+    C -- "Routes allow traffic; nothing filters it" --&gt; D["3. Security groups &amp; network ACLs"]
+    D -- "One VPC is never enough: other VPCs, on-prem, SaaS" --&gt; E["4. Peering, transit gateways, VPN &amp; PrivateLink"]
+    E -- "Traffic arrives; now spread it across servers" --&gt; F["&lt;span style='color:#fff'&gt;Next chapter: Traffic Management&lt;/span&gt;"]
+    style F fill:#3c5ac8</code></pre>
+<h3 id="the-chapter-so-far-in-cloud-terms">The chapter so far, in cloud terms<a class="headerlink" href="#the-chapter-so-far-in-cloud-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>What we built on Linux</th>
+<th>Cloud equivalent (AWS)</th>
+<th>Azure</th>
+<th>GCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network namespace / isolated network</td>
+<td><strong>VPC</strong></td>
+<td>Virtual Network (VNet)</td>
+<td>VPC network</td>
+</tr>
+<tr>
+<td>Bridge + subnet (<code>10.1.0.0/24</code>)</td>
+<td><strong>Subnet</strong></td>
+<td>Subnet</td>
+<td>Subnet</td>
+</tr>
+<tr>
+<td><code>ip route</code> table</td>
+<td><strong>Route table</strong></td>
+<td>Route table (UDR)</td>
+<td>Routes</td>
+</tr>
+<tr>
+<td>Router with <code>ip_forward=1</code></td>
+<td>Implicit <strong>VPC router</strong> (the <code>.1</code> address)</td>
+<td>System routes</td>
+<td>Implicit routing</td>
+</tr>
+<tr>
+<td><code>MASQUERADE</code> NAT box</td>
+<td><strong>NAT gateway</strong></td>
+<td>NAT Gateway</td>
+<td>Cloud NAT</td>
+</tr>
+<tr>
+<td>Uplink with public IPs</td>
+<td><strong>Internet gateway</strong></td>
+<td>(implicit)</td>
+<td>(implicit)</td>
+</tr>
+<tr>
+<td>Stateful iptables (conntrack)</td>
+<td><strong>Security group</strong></td>
+<td>Network Security Group</td>
+<td>Firewall rules / policies</td>
+</tr>
+<tr>
+<td>Stateless ACL</td>
+<td><strong>Network ACL</strong></td>
+<td>(NSG on subnet)</td>
+<td>(n/a)</td>
+</tr>
+<tr>
+<td>VXLAN/Geneve overlay</td>
+<td>The provider's own SDN encapsulation (invisible to you)</td>
+<td>Same</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-vpcs-and-subnets">1. VPCs and subnets<a class="headerlink" href="#1-vpcs-and-subnets" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Thousands of customers share the same physical hosts and network. Each needs a private address space it fully controls, isolated from everyone else, which is exactly what VLANs couldn't scale to and overlays can.</p>
+</div>
+<p>A <strong>VPC</strong> is a private IP range (for example <code>10.0.0.0/16</code>) in one region, isolated from all other VPCs by the provider's software-defined network. Inside it, you create <strong>subnets</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>VPC scope</th>
+<th>Subnet scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS</td>
+<td>Region</td>
+<td><strong>One Availability Zone</strong></td>
+</tr>
+<tr>
+<td>Azure</td>
+<td>Region</td>
+<td>Region (spans zones)</td>
+</tr>
+<tr>
+<td>GCP</td>
+<td><strong>Global</strong></td>
+<td>Region</td>
+</tr>
+</tbody>
+</table>
+<p>On AWS, IPv4 subnets range from <code>/28</code> (16 addresses) to <code>/16</code>, and <strong>5 addresses in every subnet are reserved</strong> [1]: the network address, <code>.1</code> for the VPC router, <code>.2</code> for DNS, <code>.3</code> for future use, and the last address.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: planning PicShare's VPC</p>
+<p>EKS with the AWS VPC CNI gives <strong>every pod a real VPC IP</strong> (no overlay), so pods consume subnet addresses.</p>
+<ul>
+<li>Peak plan: 30 nodes per AZ × 110 pods = <strong>3,300 pod IPs per AZ</strong>, plus node IPs.</li>
+<li>A <code>/24</code> gives 256 − 5 = 251 usable, far too small. A <code>/20</code> gives 4,096 − 5 = <strong>4,091 usable</strong>, so it fits with about 24% headroom.</li>
+<li>Layout of <code>10.0.0.0/16</code> (65,536 addresses):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Subnet</th>
+<th>AZ a</th>
+<th>AZ b</th>
+<th>AZ c</th>
+<th>Size each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public (load balancers, NAT)</td>
+<td>10.0.0.0/24</td>
+<td>10.0.1.0/24</td>
+<td>10.0.2.0/24</td>
+<td>251 usable</td>
+</tr>
+<tr>
+<td>Private (nodes + pods)</td>
+<td>10.0.16.0/20</td>
+<td>10.0.32.0/20</td>
+<td>10.0.48.0/20</td>
+<td>4,091 usable</td>
+</tr>
+<tr>
+<td>Data (databases)</td>
+<td>10.0.64.0/24</td>
+<td>10.0.65.0/24</td>
+<td>10.0.66.0/24</td>
+<td>251 usable</td>
+</tr>
+</tbody>
+</table>
+<p>Used: 3 × 4,096 + 6 × 256 = 13,824 of 65,536 (≈ 21%). The rest is free for growth, new tiers or a second cluster. The VPC range must not overlap the office network (<code>192.168.0.0/16</code>), the analytics VPC (<code>10.1.0.0/16</code>) or any partner network you'll connect to.</p>
+</div>
+<figure>
+  <img alt="VPC 10.0.0.0/16 with three Availability Zones, each with a public /24 subnet containing a NAT gateway and a private /20 subnet routing through it" src="../img/vpc-layout.svg" width="760" />
+<br />
+<figcaption>A standard three-AZ layout. Each AZ has a public subnet (load balancer nodes, NAT gateway) and a private subnet whose default route points at the NAT gateway in the same AZ.</figcaption>
+</figure>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>A brand-new VPC is a sealed box. Its instances can talk to each other (the implicit VPC router connects all subnets), but nothing can reach the internet and the internet can't reach anything.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Route tables</strong> decide where each subnet's traffic goes, and <strong>gateways</strong> are the doors out.</p>
+</div>
+<h2 id="2-route-tables-internet-gateways-and-nat-gateways">2. Route tables, internet gateways and NAT gateways<a class="headerlink" href="#2-route-tables-internet-gateways-and-nat-gateways" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Routes are what makes a subnet public or private. Getting them right decides your attack surface, your availability during an AZ failure, and a surprisingly large part of your bill.</p>
+</div>
+<p>Every subnet is associated with a <strong>route table</strong>. The most specific matching route wins (longest prefix match, as in our Linux router):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Public subnet route table            Private subnet route table (AZ a)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Destination     Target               Destination      Target
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>10.0.0.0/16     local                10.0.0.0/16      local
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>0.0.0.0/0       igw-0abc (IGW)       0.0.0.0/0        nat-0aaa (NAT GW in AZ a)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                                     pl-s3 (S3 list)  vpce-0s3 (gateway endpoint)
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+<th>Linux analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>local</code> route</strong></td>
+<td>All subnets in the VPC reach each other</td>
+<td>Connected routes on a router</td>
+</tr>
+<tr>
+<td><strong>Internet gateway (IGW)</strong></td>
+<td>Two-way door to the internet for resources with <strong>public IPs</strong> (1:1 NAT between public and private IP)</td>
+<td>Uplink router doing 1:1 NAT</td>
+</tr>
+<tr>
+<td><strong>NAT gateway</strong></td>
+<td><strong>Outbound-only</strong> internet for private subnets: many private IPs share its public IP</td>
+<td>The <code>MASQUERADE</code> router from <a href="../network-devices/">Network Devices</a></td>
+</tr>
+<tr>
+<td><strong>Gateway endpoint</strong> (S3, DynamoDB)</td>
+<td>Route to the AWS service over the provider's network, no NAT</td>
+<td>A static route to a private link</td>
+</tr>
+</tbody>
+</table>
+<p>A subnet is <strong>public</strong> if its route table sends <code>0.0.0.0/0</code> to an IGW, and <strong>private</strong> otherwise. There's no checkbox, only the route.</p>
+<h3 id="21-nat-gateways-availability-limits-and-cost">2.1 NAT gateways: availability, limits and cost<a class="headerlink" href="#21-nat-gateways-availability-limits-and-cost" title="Permanent link">&para;</a></h3>
+<p>AWS documents three facts that shape the design [2]:</p>
+<ol>
+<li>A NAT gateway is <strong>zonal</strong>. If private subnets in AZ b and AZ c route through the NAT gateway in AZ a and AZ a fails, <strong>all three lose outbound internet</strong>. So: <strong>one NAT gateway per AZ</strong>, with each AZ's private route table pointing at its own.</li>
+<li>Each NAT IP supports <strong>55,000 simultaneous connections to each unique destination</strong> (IP, port, protocol). Up to 8 IPs can be attached, giving 8 × 55,000 = 440,000.</li>
+<li>Bandwidth scales from 5 to 100 Gbps.</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">Worked example: the NAT gateway bill</p>
+<p>Prices from the AWS VPC pricing page (US East (Ohio): <strong><span class="arithmatex">\(0.045 per NAT gateway-hour** and **\)</span>0.045 per GB processed</strong> [3]; Mumbai prices differ slightly). PicShare's pods move <strong>10 TB a month</strong> of photos to and from S3, plus 0.5 TB of other internet traffic.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Hourly cost (3 gateways × 730 h × $0.045)</th>
+<th>Data processing</th>
+<th>Monthly total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3 traffic through NAT</td>
+<td>$98.55</td>
+<td>(10,240 + 512) GB × $0.045 = $483.84</td>
+<td><strong>≈ $582</strong></td>
+</tr>
+<tr>
+<td>S3 via <strong>gateway endpoint</strong> (no charge for gateway endpoints)</td>
+<td>$98.55</td>
+<td>512 GB × $0.045 = $23.04</td>
+<td><strong>≈ $122</strong></td>
+</tr>
+</tbody>
+</table>
+<p>One route-table entry saves about <strong>$460 a month</strong>, and S3 traffic no longer depends on the NAT gateway at all. "Unexpected NAT gateway charges" is one of the most common cloud cost surprises, and it's a networking design issue.</p>
+</div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Routes decide <strong>where</strong> traffic can go, not <strong>whether it should</strong>. With only routes, every instance in the VPC can reach every port on every other instance. A compromised web pod could connect straight to the database.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Security groups</strong> and <strong>network ACLs</strong> filter traffic at the instance and subnet level.</p>
+</div>
+<h2 id="3-security-groups-and-network-acls">3. Security groups and network ACLs<a class="headerlink" href="#3-security-groups-and-network-acls" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Firewalls inside the VPC turn a flat network into tiers (web, app, data) where each tier accepts only what it needs. That's the first layer of defence in depth, and an auditor's first question.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Security group (SG)</th>
+<th>Network ACL (NACL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attached to</td>
+<td>Each network interface (instance, pod ENI, load balancer)</td>
+<td>Each subnet</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td><strong>Allow only</strong> (everything else denied)</td>
+<td><strong>Allow and deny</strong></td>
+</tr>
+<tr>
+<td>State</td>
+<td><strong>Stateful</strong>: return traffic allowed automatically</td>
+<td><strong>Stateless</strong>: return traffic needs its own rule</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>All rules considered together</td>
+<td>In number order; <strong>first match wins</strong></td>
+</tr>
+<tr>
+<td>Can reference</td>
+<td>Other security groups ("allow from <code>sg-web</code>")</td>
+<td>CIDR blocks only</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Primary control, per tier</td>
+<td>Coarse guard rails (block a bad range), defence in depth</td>
+</tr>
+</tbody>
+</table>
+<p>This comparison is from the AWS VPC documentation [4], which recommends security groups as the primary control.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: three tiers with security groups</p>
+<table>
+<thead>
+<tr>
+<th>Security group</th>
+<th>Inbound rule</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg-alb</code></td>
+<td>TCP 443</td>
+<td><code>0.0.0.0/0</code> (the internet)</td>
+</tr>
+<tr>
+<td><code>sg-app</code></td>
+<td>TCP 8080</td>
+<td><strong><code>sg-alb</code></strong> (not an IP range)</td>
+</tr>
+<tr>
+<td><code>sg-db</code></td>
+<td>TCP 5432</td>
+<td><strong><code>sg-app</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Because the rules reference <strong>groups</strong>, not IPs, they stay correct as pods and nodes come and go with new addresses. The database accepts connections only from things in <code>sg-app</code>. Even an attacker inside the VPC in some other group can't reach port 5432.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">The stateless trap: NACLs and ephemeral ports</p>
+<p>A NACL that allows inbound TCP 443 to the public subnet must <strong>also</strong> allow <strong>outbound</strong> traffic to the client's <strong>ephemeral port</strong> range (for example 1024–65535), or the responses are dropped. It's the same 4-tuple logic as in <a href="../url-to-response/">From URL to Response</a>: the reply goes to the client's random high port. Security groups track connections, so they don't have this problem.</p>
+</div>
+<p>On Kubernetes, security groups work at the node or ENI level. <strong>NetworkPolicy</strong> (implemented by the CNI: Calico, Cilium, OVN-K) adds pod-to-pod rules using labels, the same idea as SG-to-SG references, one level down.</p>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>So far, there's one VPC. Real organisations have dozens: per team, per environment, per account. They also have on-prem data centres and SaaS providers to connect to, all without sending private traffic over the public internet.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p><strong>Peering, transit gateways, VPNs and private endpoints</strong> connect networks privately.</p>
+</div>
+<h2 id="4-connecting-networks-peering-transit-vpn-and-privatelink">4. Connecting networks: peering, transit, VPN and PrivateLink<a class="headerlink" href="#4-connecting-networks-peering-transit-vpn-and-privatelink" title="Permanent link">&para;</a></h2>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Multi-VPC and hybrid connectivity is where cloud network designs usually go wrong: overlapping CIDRs, mesh sprawl and accidental transitive paths. Knowing the four options and their limits prevents a painful re-architecture.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Connects</th>
+<th>Key properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VPC peering</strong></td>
+<td>Two VPCs, 1-to-1</td>
+<td>Private, low latency, no bandwidth bottleneck. <strong>Non-transitive</strong> (A↔B and B↔C doesn't give A↔C). <strong>CIDRs must not overlap.</strong></td>
+</tr>
+<tr>
+<td><strong>Transit gateway</strong></td>
+<td>Many VPCs, VPNs and Direct Connect, as a <strong>hub</strong></td>
+<td>Central route tables, can segment (prod can't reach dev). Per-attachment and per-GB charges.</td>
+</tr>
+<tr>
+<td><strong>Site-to-site VPN</strong></td>
+<td>VPC ↔ on-prem over the internet (IPsec)</td>
+<td>Quick to set up, encrypted, limited bandwidth per tunnel, internet latency</td>
+</tr>
+<tr>
+<td><strong>Direct Connect / ExpressRoute / Interconnect</strong></td>
+<td>VPC ↔ on-prem over a dedicated private line</td>
+<td>Predictable latency and bandwidth. Weeks to provision. Usually paired with a VPN as backup.</td>
+</tr>
+<tr>
+<td><strong>PrivateLink / interface endpoint</strong></td>
+<td>Your VPC → <strong>one service</strong> (AWS API, SaaS vendor, another team's service)</td>
+<td>Appears as a private IP (ENI) in your subnet. Only that service is exposed, not whole networks, and <strong>overlapping CIDRs don't matter</strong>.</td>
+</tr>
+</tbody>
+</table>
+<figure>
+  <img alt="Left: six VPCs fully meshed with 15 peering links. Right: six VPCs attached to a central transit gateway" src="../img/peering-vs-transit.svg" width="720" />
+<br />
+<figcaption>Peering every pair of VPCs grows quadratically. A transit gateway grows linearly and gives one place to control routing between them.</figcaption>
+</figure>
+<div class="admonition example">
+<p class="admonition-title">Worked example: mesh vs hub</p>
+<p>Full-mesh peering needs n(n−1)/2 connections, each with route-table entries on both sides:</p>
+<table>
+<thead>
+<tr>
+<th>VPCs</th>
+<th>Peering links</th>
+<th>Transit attachments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15</td>
+<td>6</td>
+</tr>
+<tr>
+<td>20</td>
+<td>190</td>
+<td>20</td>
+</tr>
+<tr>
+<td>50</td>
+<td>1,225</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>Rule of thumb: peering for a handful of VPCs, or for very high-volume pairs (it has no per-GB hub charge), and a transit gateway once you pass roughly 5–10 VPCs or need on-prem in the mix.</p>
+</div>
+<details class="note">
+<summary>Why PrivateLink is often the better answer</summary>
+<p>Peering and transit connect <strong>networks</strong>: every reachable IP becomes a potential target, and both sides must coordinate CIDRs. PrivateLink connects a consumer to <strong>one service</strong> behind a Network Load Balancer: the consumer sees a private IP in its own subnet, the provider sees connections arriving from its NLB, and neither can reach anything else. That's why SaaS vendors (and internal platform teams) expose services this way, and why AWS's own APIs (STS, ECR, CloudWatch) are reachable through <strong>interface endpoints</strong>, letting fully private subnets work with no NAT gateway at all.</p>
+</details>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>Now packets can get into the VPC safely, from the internet, other VPCs and the office. But one server can't handle all of PicShare's traffic, and users far from Mumbai still wait on distance.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>The next chapter, <strong>Traffic Management</strong>, covers load balancers (L4 and L7), CDNs, API gateways and rate limiting: how to spread, cache and protect the traffic that this chapter taught you to route.</p>
+</div>
+<h2 id="trade-offs-at-a-glance">Trade-offs at a glance<a class="headerlink" href="#trade-offs-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPC size</td>
+<td>Small (/20) / large (/16 or more)</td>
+<td>Go large and plan with no overlaps. Running out of IPs (especially with VPC-native pod IPs) forces painful re-addressing.</td>
+</tr>
+<tr>
+<td>NAT gateways</td>
+<td>One shared / one per AZ</td>
+<td>One per AZ for production (zonal failure isolation). One shared only for dev, to save cost.</td>
+</tr>
+<tr>
+<td>AWS service access</td>
+<td>Through NAT / gateway or interface endpoints</td>
+<td>Gateway endpoints for S3 and DynamoDB (free, no NAT charges). Interface endpoints for fully private subnets.</td>
+</tr>
+<tr>
+<td>Filtering</td>
+<td>Security groups / NACLs / NetworkPolicy</td>
+<td>SGs as the primary control with SG-to-SG references. NACLs as coarse guard rails. NetworkPolicy for pod-level rules.</td>
+</tr>
+<tr>
+<td>Multi-VPC</td>
+<td>Peering / transit gateway / PrivateLink</td>
+<td>Few VPCs → peering. Many or hybrid → transit. Expose a single service → PrivateLink.</td>
+</tr>
+<tr>
+<td>Hybrid link</td>
+<td>VPN / dedicated line</td>
+<td>VPN to start and as backup. Dedicated line for steady high bandwidth or strict latency.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. What makes a subnet 'public' in AWS?</summary>
+<p>Only its route table: a public subnet has a route for <code>0.0.0.0/0</code> to an <strong>internet gateway</strong>. Instances in it also need a public IP (or Elastic IP) to be reachable, because the IGW performs 1:1 NAT between public and private addresses. A private subnet routes <code>0.0.0.0/0</code> to a NAT gateway (outbound only) or nowhere at all.</p>
+</details>
+<details class="question">
+<summary>Q2. Why should you deploy one NAT gateway per Availability Zone?</summary>
+<p>NAT gateways are zonal. If all private subnets route through one NAT gateway in AZ a and that AZ fails, every AZ loses outbound internet access, which turns a single-AZ failure into a regional outage for anything needing external calls. One per AZ, with each AZ's route table pointing at its local gateway, keeps failures contained. It also avoids cross-AZ data transfer charges.</p>
+</details>
+<details class="question">
+<summary>Q3. Security group vs network ACL: when would you use each?</summary>
+<p>Security groups are stateful, allow-only, attached to interfaces, and can reference other security groups. Use them as the <strong>primary</strong> control, defining tiers (web → app → db). NACLs are stateless, ordered allow/deny rules on subnets. Use them for coarse guard rails, such as blocking a known-bad CIDR or adding defence in depth. With NACLs, remember to allow return traffic on ephemeral ports.</p>
+</details>
+<details class="question">
+<summary>Q4. Your pods download 10 TB a month from S3 through a NAT gateway. How do you cut the cost?</summary>
+<p>Add an <strong>S3 gateway VPC endpoint</strong> and associate it with the private route tables. S3 traffic then bypasses the NAT gateway, and gateway endpoints have no hourly or data-processing charges. At $0.045 per GB processed, 10 TB is about $460 a month saved. Also check for other heavy NAT users: container image pulls (use an ECR interface endpoint or a pull-through cache) and cross-AZ paths.</p>
+</details>
+<details class="question">
+<summary>Q5. You have 12 VPCs that all need to talk to each other and to on-prem. Peering or transit gateway?</summary>
+<p>A full mesh would need 12 × 11 ÷ 2 = 66 peering connections, plus route entries on both ends, and peering isn't transitive, so on-prem connectivity would need separate VPNs per VPC. A <strong>transit gateway</strong> needs 12 VPC attachments plus one VPN or Direct Connect attachment, with central route tables that can also segment environments (prod isolated from dev). Choose the transit gateway, and keep peering only for very high-volume pairs if the per-GB transit cost matters.</p>
+</details>
+<details class="question">
+<summary>Q6. Two companies merge, and both use 10.0.0.0/16. How do you connect their applications?</summary>
+<p>Peering and transit routing fail with overlapping CIDRs. Options: (1) <strong>PrivateLink</strong>: expose specific services through endpoint services, so overlap doesn't matter because the consumer sees a local IP; (2) NAT between the networks (a private NAT gateway translating one side into a non-overlapping range); (3) longer term, re-address one side. For most application integrations, PrivateLink is the cleanest answer.</p>
+</details>
+<details class="question">
+<summary>Q7. With the AWS VPC CNI, why can an EKS cluster run out of IPs even if the VPC is a /16?</summary>
+<p>Each pod takes a real VPC IP from its node's subnet, and nodes pre-allocate (warm) IPs. If private subnets are <code>/24</code> (251 usable), a few nodes with dozens of pods each exhaust them, regardless of free space elsewhere in the VPC. Fixes: larger subnets (<code>/20</code> or more), adding secondary CIDRs (for example from <code>100.64.0.0/10</code>) for pods with custom networking, prefix delegation, tuning warm-IP settings, or using an overlay CNI.</p>
+</details>
+<details class="question">
+<summary>Q8. How would you let fully private subnets (no NAT gateway) still use AWS APIs and pull container images?</summary>
+<p>Create <strong>interface VPC endpoints</strong> (PrivateLink) for the required services (ECR API and ECR Docker, STS, CloudWatch Logs, and so on) and a <strong>gateway endpoint</strong> for S3 (image layers live there). Enable private DNS so the normal service hostnames resolve to the endpoint IPs. Workloads then reach AWS APIs over private IPs with no internet path, a common requirement in regulated environments.</p>
+</details>
+<h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
+<p>Hands-on references rather than videos this time:</p>
+<ul>
+<li><strong>AWS documentation</strong>, "How Amazon VPC works", the official guide to the components in sections 1–3. <a href="https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html">docs.aws.amazon.com</a></li>
+<li><strong>AWS whitepaper</strong>, "Building a Scalable and Secure Multi-VPC AWS Network Infrastructure", for peering, transit gateways and PrivateLink at scale (section 4). <a href="https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html">docs.aws.amazon.com</a></li>
+</ul>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol>
+<li>AWS documentation, "Subnet CIDR blocks" (reserved addresses, subnet sizes). <a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html">docs.aws.amazon.com</a></li>
+<li>AWS documentation, "NAT gateway basics" (zonal, 55,000 connections per destination per IP, up to 8 IPs, 5–100 Gbps). <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html">docs.aws.amazon.com</a></li>
+<li>AWS, "Amazon VPC pricing" (NAT gateway hourly and per-GB rates; gateway endpoints have no hourly or data-processing charges). <a href="https://aws.amazon.com/vpc/pricing/">aws.amazon.com</a></li>
+<li>AWS documentation, "Infrastructure security in Amazon VPC" (security groups vs network ACLs). <a href="https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html">docs.aws.amazon.com</a></li>
+<li>Google Cloud documentation, "VPC network overview" (global VPCs, regional subnets). <a href="https://cloud.google.com/vpc/docs/vpc">cloud.google.com</a></li>
+<li>Microsoft Learn, "What is Azure Virtual Network?". <a href="https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview">learn.microsoft.com</a></li>
+<li>Y. Rekhter et al., RFC 1918, "Address Allocation for Private Internets", 1996. <a href="https://www.rfc-editor.org/rfc/rfc1918">rfc-editor.org</a></li>
+</ol>
+  </div>
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../container-networking/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Container Networking: Namespaces, veth, Bridges, VXLAN &amp; CNI">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Container Networking: Namespaces, veth, Bridges, VXLAN & CNI
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../layers/" class="md-footer__link md-footer__link--next" aria-label="Next: Add-on Layers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Add-on Layers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/sghoshpzs" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/toc.js"></script>
+      
+        <script src="../../../javascripts/video-row.js"></script>
+      
+    
+  </body>
+</html>
