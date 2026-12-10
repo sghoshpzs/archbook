@@ -295,7 +295,7 @@ The second row is the important one: **anyone can type any name into a certifica
     mTLS proves **who** is calling, not **what they may do**. `upload-service` being authenticated doesn't mean it may delete users. That's authorization (covered in [Security & Identity](../../layers/index.md#security)). Running a private CA, rotating certificates and debugging handshake failures is real operational work. And all these protocols still need packets to cross physical and virtual network devices.
 
 !!! success "What came next"
-    The next post goes one layer down: the **switches, bridges, routers and VLANs** that carry these packets, and how Linux builds each of them in software.
+    The [next post](network-devices.md) goes one layer down: the **switches, bridges, routers and VLANs** that carry these packets, and how Linux builds each of them in software.
 
 ## Trade-offs at a glance
 

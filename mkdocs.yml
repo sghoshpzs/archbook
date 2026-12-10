@@ -52,6 +52,7 @@ nav:
       - "1. Networking Basics":
           - "From URL to Response: Layers, IP, TCP, UDP & DNS": network/networking/url-to-response.md
           - "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS": network/networking/http-tls.md
+          - "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)": network/networking/network-devices.md
   - "Add-on Layers":
       - layers/index.md
   - "Case Studies":

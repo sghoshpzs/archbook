@@ -216,7 +216,7 @@ $ ip netns exec client ip neigh
 
 ### 4.1 The three-way handshake, captured for real
 
-To show this on a real system, we built two Linux network namespaces joined by a virtual cable (a veth pair, explained fully in the [network devices](../index.md#networking) post), ran a web server in one, and captured a `curl` request with `tcpdump`:
+To show this on a real system, we built two Linux network namespaces joined by a virtual cable (a veth pair, explained fully in the [network devices](network-devices.md) post), ran a web server in one, and captured a `curl` request with `tcpdump`:
 
 ```bash
 ip netns add client; ip netns add server
