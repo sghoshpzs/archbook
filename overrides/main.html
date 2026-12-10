@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{#- PaperMod-style post layout: centred column, title + meta, Table of Contents box on top.
+    The left sticky TOC and the right "dash rail" are built by docs/javascripts/toc.js. -#}
+
+{% block content %}
+  {% set kind = page.meta.kind if page.meta and page.meta.kind else "post" %}
+  {% set status = page.meta.status if page.meta else None %}
+
+  <header class="post-header">
+    {% if kind == "post" and page.parent %}
+      <div class="post-crumb">
+        {% set pth = page.parent.parent %}
+        {% if pth and pth.children %}<a href="{{ pth.children[0].url | url }}">{{ pth.title }}</a><span class="post-crumb__sep">›</span>{% endif %}
+        <span>{{ page.parent.title }}</span>
+      </div>
+    {% endif %}
+    <h1 class="post-title">{{ page.meta.title if page.meta and page.meta.title else page.title }}</h1>
+    {% if kind == "post" %}
+      <div class="post-meta">
+        <span>Estimated reading time: {{ page.meta.reading_time }} min</span>
+        {% if status == "deep" %}
+          <span class="badge badge--deep">In-depth</span>
+        {% elif status == "basic" %}
+          <span class="badge badge--basic">Early version · being rewritten</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if kind == "post" and page.toc | length %}
+    <details class="post-toc" open>
+      <summary>Table of Contents</summary>
+      <nav class="post-toc__inner">
+        <ul>
+          {% for h in page.toc %}
+            <li>
+              <a href="{{ h.url }}">{{ h.title }}</a>
+              {% if h.children %}
+                <ul>
+                  {% for c in h.children %}
+                    <li><a href="{{ c.url }}">{{ c.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </details>
+  {% endif %}
+
+  <div class="post-content">
+    {{ page.content }}
+  </div>
+{% endblock %}
