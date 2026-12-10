@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="600.3pt" height="191.808pt" viewBox="0 0 600.3 191.808" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T15:50:09.956191</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 191.808 
+L 600.3 191.808 
+L 600.3 0 
+L 0 0 
+L 0 191.808 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.918 120.9024 
+L 140.004 120.9024 
+Q 144.6912 120.9024 144.6912 116.064 
+L 144.6912 43.488 
+Q 144.6912 38.6496 140.004 38.6496 
+L 18.918 38.6496 
+Q 14.2308 38.6496 14.2308 43.488 
+L 14.2308 116.064 
+Q 14.2308 120.9024 18.918 120.9024 
+z
+" clip-path="url(#p97520fd34d)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 165.393 120.9024 
+L 286.479 120.9024 
+Q 291.1662 120.9024 291.1662 116.064 
+L 291.1662 43.488 
+Q 291.1662 38.6496 286.479 38.6496 
+L 165.393 38.6496 
+Q 160.7058 38.6496 160.7058 43.488 
+L 160.7058 116.064 
+Q 160.7058 120.9024 165.393 120.9024 
+z
+" clip-path="url(#p97520fd34d)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 311.868 120.9024 
+L 432.954 120.9024 
+Q 437.6412 120.9024 437.6412 116.064 
+L 437.6412 43.488 
+Q 437.6412 38.6496 432.954 38.6496 
+L 311.868 38.6496 
+Q 307.1808 38.6496 307.1808 43.488 
+L 307.1808 116.064 
+Q 307.1808 120.9024 311.868 120.9024 
+z
+" clip-path="url(#p97520fd34d)" style="fill: #fbe8d4; stroke: #d9822b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 458.343 120.9024 
+L 579.429 120.9024 
+Q 584.1162 120.9024 584.1162 116.064 
+L 584.1162 43.488 
+Q 584.1162 38.6496 579.429 38.6496 
+L 458.343 38.6496 
+Q 453.6558 38.6496 453.6558 43.488 
+L 453.6558 116.064 
+Q 453.6558 120.9024 458.343 120.9024 
+z
+" clip-path="url(#p97520fd34d)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(48.736195 76.202514)">1. Identity</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(39.165609 88.805385)">Who are you?</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="79.461" y="138.24" transform="rotate(-0 79.461 138.24)">claims: priya@corp</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 145.914018 79.776 
+Q 152.698683 79.776 157.9181 79.776 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 153.5181 77.576 
+L 157.9181 79.776 
+L 153.5181 81.976 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(174.498305 76.202514)">2. Authentication</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(202.772016 88.805385)">Prove it</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="225.936" y="138.24" transform="rotate(-0 225.936 138.24)">password + OTP at the IdP</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 292.389018 79.776 
+Q 299.173683 79.776 304.3931 79.776 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 299.9931 77.576 
+L 304.3931 79.776 
+L 299.9931 81.976 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(324.641742 76.202514)">3. Authorization</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(317.896312 88.805385)">What may you do?</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="372.411" y="138.24" transform="rotate(-0 372.411 138.24)">RBAC: view prod, edit dev</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 438.864018 79.776 
+Q 445.648683 79.776 450.8681 79.776 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 446.4681 77.576 
+L 450.8681 79.776 
+L 446.4681 81.976 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(495.544008 76.202514)">4. Audit</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(467.33018 88.805385)">What did you do?</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="518.886" y="138.24" transform="rotate(-0 518.886 138.24)">API audit log entry</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #c0392b" x="300.15" y="172.512" transform="rotate(-0 300.15 172.512)">Authentication ≠ authorization: being recognised doesn't mean being allowed.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p97520fd34d">
+   <rect x="7.2" y="7.2" width="585.9" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>

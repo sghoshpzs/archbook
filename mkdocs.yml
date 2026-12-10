@@ -57,6 +57,8 @@ nav:
           - "Cloud Networking: VPCs, Subnets & Private Connectivity": network/networking/cloud-networking.md
   - "Add-on Layers":
       - layers/index.md
+      - "2. Security & Identity":
+          - "Identity & Authentication: LDAP, SAML, OIDC & Kerberos": layers/security/identity-authentication.md
   - "Case Studies":
       - case-studies/index.md
 # <<< nav
