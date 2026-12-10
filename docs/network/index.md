@@ -1,0 +1,50 @@
+---
+title: "Pillar 3: Network & Communication"
+kind: path
+---
+
+<p class="lead">How requests and messages travel: protocols, traffic management, APIs and queues.</p>
+
+<div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
+<p class="path-progress__label">0 of 12 posts written</p>
+
+
+## 1. Networking Basics {#networking}
+
+Every design is machines talking over a network. Know what happens between a click and a response.
+
+<div class="post-list">
+<div class="post-item post-item--planned"><span class="post-item__title">From URL to Response: IP, TCP, UDP &amp; DNS</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">HTTP/1.1, HTTP/2, HTTP/3 &amp; TLS</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Cloud Networking: VPCs, Subnets &amp; Private Connectivity</span><span class="pill pill--planned">Planned</span></div>
+</div>
+
+## 2. Traffic Management {#traffic}
+
+Spread load, keep it close to users, and protect services from too much of it.
+
+<div class="post-list">
+<div class="post-item post-item--planned"><span class="post-item__title">Proxies, Reverse Proxies &amp; Load Balancers (L4 vs L7)</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Content Delivery Networks (CDN)</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">API Gateways &amp; Service Mesh</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Rate Limiting: Token Bucket, Leaky Bucket &amp; Sliding Window</span><span class="pill pill--planned">Planned</span></div>
+</div>
+
+## 3. API Design {#apis}
+
+Services are only as usable as the contracts between them.
+
+<div class="post-list">
+<div class="post-item post-item--planned"><span class="post-item__title">API Styles: REST, gRPC, GraphQL &amp; WebSockets</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">API Design in Practice: Idempotency, Pagination, Versioning &amp; Errors</span><span class="pill pill--planned">Planned</span></div>
+</div>
+
+## 4. Messaging & Asynchronous Communication {#messaging}
+
+Not every task must finish before the user gets a reply. Queues decouple and absorb spikes.
+
+<div class="post-list">
+<div class="post-item post-item--planned"><span class="post-item__title">Message Queues &amp; RabbitMQ</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Event Streams &amp; Kafka</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Delivery Guarantees, Retries &amp; Dead-Letter Queues</span><span class="pill pill--planned">Planned</span></div>
+</div>

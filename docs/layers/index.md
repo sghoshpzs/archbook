@@ -1,23 +1,23 @@
 ---
-title: "Architecture & Patterns"
+title: "Add-on Layers"
 kind: path
 ---
 
-<p class="lead">How systems are structured, secured, run, shipped, paid for and governed, up to TOGAF.</p>
+<p class="lead">Concerns that wrap around all three pillars: reliability, security, observability, delivery, cost and governance.</p>
 
 <div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
-<p class="path-progress__label">0 of 24 posts written</p>
+<p class="path-progress__label">0 of 21 posts written</p>
 
 
-## 1. Application Architecture {#application-architecture}
+## 1. Reliability & Resilience {#reliability}
 
-How code is split into deployable parts decides how teams and systems scale.
+Everything fails eventually. Design so users barely notice.
 
 <div class="post-list">
-<div class="post-item post-item--planned"><span class="post-item__title">Monoliths &amp; Modular Monoliths</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Service-Oriented Architecture (SOA) &amp; the ESB</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Microservices: Boundaries, Communication &amp; Data Ownership</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Event-Driven Architecture, Event Sourcing &amp; CQRS</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Redundancy, Failover &amp; Fault Tolerance</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Timeouts, Retries, Circuit Breakers &amp; Bulkheads</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Disaster Recovery: RPO, RTO &amp; Multi-Region</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Graceful Degradation &amp; Load Shedding</span><span class="pill pill--planned">Planned</span></div>
 </div>
 
 ## 2. Security & Identity {#security}
@@ -31,18 +31,7 @@ Every request must answer: who are you, can you prove it, and what may you do?
 <div class="post-item post-item--planned"><span class="post-item__title">Zero Trust Architecture</span><span class="pill pill--planned">Planned</span></div>
 </div>
 
-## 3. Cloud & Infrastructure {#cloud-infrastructure}
-
-Designs run on rented compute, storage and networks. Know the pieces and how they're packaged.
-
-<div class="post-list">
-<div class="post-item post-item--planned"><span class="post-item__title">Cloud Building Blocks: Compute, Storage &amp; Networking (VPC)</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Containers &amp; Docker</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Kubernetes Architecture</span><span class="pill pill--planned">Planned</span></div>
-<div class="post-item post-item--planned"><span class="post-item__title">Multi-Cloud, Hybrid Cloud &amp; Infrastructure as Code</span><span class="pill pill--planned">Planned</span></div>
-</div>
-
-## 4. Observability & Operations {#observability}
+## 3. Observability & Operations {#observability}
 
 You can't fix what you can't see.
 
@@ -52,17 +41,18 @@ You can't fix what you can't see.
 <div class="post-item post-item--planned"><span class="post-item__title">Alerting, On-Call &amp; Incident Management</span><span class="pill pill--planned">Planned</span></div>
 </div>
 
-## 5. Deployment & Delivery {#delivery}
+## 4. Deployment & Delivery {#delivery}
 
 Shipping safely and often is an architecture choice, not an afterthought.
 
 <div class="post-list">
 <div class="post-item post-item--planned"><span class="post-item__title">CI/CD Pipelines</span><span class="pill pill--planned">Planned</span></div>
+<div class="post-item post-item--planned"><span class="post-item__title">Infrastructure as Code, Multi-Cloud &amp; Hybrid Cloud</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">GitOps: Argo CD &amp; Flux</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">Rolling, Blue-Green &amp; Canary Deployments, Feature Flags &amp; Rollback</span><span class="pill pill--planned">Planned</span></div>
 </div>
 
-## 6. Cost & Resource Optimization {#cost}
+## 5. Cost & Resource Optimization {#cost}
 
 In the cloud every design decision shows up on a bill.
 
@@ -71,7 +61,7 @@ In the cloud every design decision shows up on a bill.
 <div class="post-item post-item--planned"><span class="post-item__title">Utilization, Rightsizing &amp; Capacity Efficiency</span><span class="pill pill--planned">Planned</span></div>
 </div>
 
-## 7. Architecture Governance {#governance}
+## 6. Architecture Governance {#governance}
 
 Many teams, many choices. Record why, agree on standards, and align with the business.
 

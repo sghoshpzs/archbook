@@ -39,16 +39,18 @@ theme:
 # >>> nav
 nav:
   - Home: index.md
-  - "Foundations":
-      - foundations/index.md
+  - "Fundamentals":
+      - fundamentals/index.md
       - "1. Thinking in Systems":
-          - "What is System Design? Requirements, Quality Attributes & Trade-offs": foundations/thinking/what-is-system-design.md
-  - "Building Blocks":
-      - building-blocks/index.md
-  - "Distributed Systems":
-      - distributed-systems/index.md
-  - "Architecture & Patterns":
-      - architecture/index.md
+          - "What is System Design? Requirements, Quality Attributes & Trade-offs": fundamentals/thinking/what-is-system-design.md
+  - "Pillar 1: Compute":
+      - compute/index.md
+  - "Pillar 2: Storage":
+      - storage/index.md
+  - "Pillar 3: Network & Communication":
+      - network/index.md
+  - "Add-on Layers":
+      - layers/index.md
   - "Case Studies":
       - case-studies/index.md
 # <<< nav
@@ -61,14 +63,16 @@ hooks:
 
 extra:
   menu:
-    - name: Foundations
-      link: foundations/
-    - name: Building Blocks
-      link: building-blocks/
-    - name: Distributed
-      link: distributed-systems/
-    - name: Architecture
-      link: architecture/
+    - name: Fundamentals
+      link: fundamentals/
+    - name: Compute
+      link: compute/
+    - name: Storage
+      link: storage/
+    - name: Network
+      link: network/
+    - name: Layers
+      link: layers/
     - name: Case Studies
       link: case-studies/
   social:

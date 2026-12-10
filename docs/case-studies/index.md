@@ -3,7 +3,7 @@ title: "Case Studies"
 kind: path
 ---
 
-<p class="lead">Classic interview problems, designed end to end with the building blocks from the other paths.</p>
+<p class="lead">Classic interview problems, designed end to end with the pillars and layers from the other paths.</p>
 
 <div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
 <p class="path-progress__label">0 of 8 posts written</p>

@@ -11,7 +11,7 @@ Archbook ("Archbook: System Design and Architecture Notes") is a learning blog o
 ## 2. Site structure (do not change without asking)
 
 - MkDocs Material with the theme copied from `sghoshpzs/the-gradient-notebook` (PaperMod look: centred column, TOC box on top, sticky left TOC, dash progress rail). Theme files: `overrides/`, `docs/stylesheets/extra.css`, `docs/javascripts/toc.js`, `docs/javascripts/video-row.js`, `hooks/reading_time.py`.
-- **Five learning paths**, from basics to whole systems: Foundations (`docs/foundations/`), Building Blocks (`docs/building-blocks/`), Distributed Systems (`docs/distributed-systems/`), Architecture & Patterns (`docs/architecture/`), Case Studies (`docs/case-studies/`).
+- **Six learning paths, shaped like a system:** Fundamentals (`docs/fundamentals/`), then the three pillars: Compute (`docs/compute/`), Storage (`docs/storage/`), Network & Communication (`docs/network/`); then Add-on Layers that wrap all three (`docs/layers/`: reliability, security, observability, delivery, cost, governance); then Case Studies (`docs/case-studies/`).
 - Inside a chapter, topics are ordered by **how the ideas evolved**: each topic fixes the previous one's drawback. Chapters are nav headings only; there are no chapter index pages.
 - **Each topic is written once.** Other posts link to it.
 - `tools/build_site.py` is the single source of truth for paths, chapters, topics and status. Never hand-edit the generated files (`docs/index.md`, `docs/<path>/index.md`, the `nav:` block in `mkdocs.yml`, post `title`/`status` front matter).

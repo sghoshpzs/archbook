@@ -1,6 +1,6 @@
 # Archbook: System Design and Architecture Notes
 
-In-depth system design and architecture notes for senior and staff engineering interviews, organised into **five learning paths**: Foundations, Building Blocks, Distributed Systems, Architecture & Patterns, and Case Studies. Inside each chapter, topics are ordered by **how the ideas evolved**, and every post answers four questions: why it's needed, how it works, where it fails, and what came next.
+In-depth system design and architecture notes for senior and staff engineering interviews, organised like a system itself: **Fundamentals**, then the three pillars (**Compute**, **Storage**, **Network & Communication**), then the **Add-on Layers** that wrap them (reliability, security, observability, delivery, cost, governance), and finally **Case Studies**. Inside each chapter, topics are ordered by **how the ideas evolved**, and every post answers four questions: why it's needed, how it works, where it fails, and what came next.
 
 Built with MkDocs Material, using the theme from [The Gradient Notebook](https://github.com/sghoshpzs/the-gradient-notebook).
 
@@ -22,11 +22,11 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site 
 
 ```
 docs/
-├── index.md                          # Home: the five path cards   (generated)
+├── index.md                          # Home: the six path cards    (generated)
 ├── <path>/index.md                   # Path page: chapters + posts  (generated)
 ├── <path>/<chapter>/<post>.md        # Posts
 └── <path>/<chapter>/img/             # Figures
-paths: foundations/  building-blocks/  distributed-systems/  architecture/  case-studies/
+paths: fundamentals/  compute/  storage/  network/  layers/  case-studies/
 overrides/                            # Layout (post header, TOC box, header menu)
 docs/javascripts/toc.js               # Left sticky TOC + right dash rail
 docs/stylesheets/extra.css            # PaperMod-style look, status pills, path cards

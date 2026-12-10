@@ -15,7 +15,7 @@ status: deep
     **Memory hook: "What, How well, What not, What gives."** Functional, non-functional, constraints, trade-offs, asked in that order.
 
 !!! abstract "Where this fits"
-    **Path › Chapter:** Foundations › Thinking in Systems (post 1 of 3).
+    **Path › Chapter:** Fundamentals › Thinking in Systems (post 1 of 4).
 
     **Prerequisites:** none. You should know roughly what a web server and a database are.
 
@@ -52,9 +52,9 @@ flowchart TD
     | Term | Scope | Typical question | Where in Archbook |
     |---|---|---|---|
     | **Low-level design (LLD)** | Classes and modules inside one service | "Which classes and interfaces does the booking module need?" | Not covered (object-oriented design) |
-    | **System design / high-level design (HLD)** | One product made of several services and data stores | "How do we serve a feed to 10M users?" | Paths 1–3 and 5 |
-    | **Software architecture** | The structure of a system and the decisions that are expensive to change | "Monolith or microservices? Which quality attributes matter most?" | Path 4 |
-    | **Enterprise architecture** | Many systems across a whole organisation, tied to business strategy | "How do our 200 applications support the business, and which do we retire?" | Path 4, ending with TOGAF |
+    | **System design / high-level design (HLD)** | One product made of several services and data stores | "How do we serve a feed to 10M users?" | Fundamentals, the three pillars, Case Studies |
+    | **Software architecture** | The structure of a system and the decisions that are expensive to change | "Monolith or microservices? Which quality attributes matter most?" | Compute pillar and Add-on Layers |
+    | **Enterprise architecture** | Many systems across a whole organisation, tied to business strategy | "How do our 200 applications support the business, and which do we retire?" | Add-on Layers, ending with TOGAF |
 
     In interviews, "system design" almost always means the HLD level: boxes, arrows, data stores and numbers.
 
@@ -92,7 +92,7 @@ For PicShare:
     | F3 | `GET /feed?cursor=…&limit=20` → 20 photos plus the next cursor |
     | F4 | `POST /photos/{id}/likes`, `POST /photos/{id}/comments` |
 
-    Four requirements gave six endpoints. The feed endpoint already raises a design question, *pagination*, which the [API Design](../index.md#apis) chapter covers.
+    Four requirements gave six endpoints. The feed endpoint already raises a design question, *pagination*, which the [API Design](../../network/index.md#apis) chapter covers.
 
 <figure markdown="span">
   ![Three columns of requirements for PicShare: functional, non-functional and constraints](img/requirements-map.svg){ width="700" }
@@ -135,7 +135,7 @@ In system design interviews, the four in bold come up again and again, usually u
 - **Latency** (how long one request takes) and **throughput** (how many requests per second). Both are part of performance efficiency.
 - **Availability** (fraction of time or requests that succeed) and **durability** (data, once stored, is never lost). Both are part of reliability.
 - **Scalability**: the system can handle more load by adding resources, without a redesign.
-- **Consistency**: after a write, do all readers see it? This is not a separate ISO characteristic. It is a correctness property, and it gets its own chapter in [Distributed Systems](../../distributed-systems/index.md#fundamentals).
+- **Consistency**: after a write, do all readers see it? This is not a separate ISO characteristic. It is a correctness property, and it gets its own chapter in [Distributed Systems Basics](../index.md#distributed-basics).
 
 ??? note "Other lists you'll meet: DDIA and AWS Well-Architected"
     *Designing Data-Intensive Applications* [1] groups nonfunctional requirements under **performance, reliability, scalability and maintainability**. The **AWS Well-Architected Framework** [4] uses six "pillars": operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability.
@@ -213,7 +213,7 @@ The SRE book also shows a second way to measure it [5]. Instead of uptime, count
 
     Allowed failures = 2,500,000 × (1 − 0.9999) = 2,500,000 × 0.0001 = **250 failed requests per day**.
 
-    This allowance is called an **error budget**. While the budget isn't used up, the team can ship risky changes. Once it is, they slow down and fix reliability. Error budgets get a full post in [Observability & Operations](../../architecture/index.md#observability).
+    This allowance is called an **error budget**. While the budget isn't used up, the team can ship risky changes. Once it is, they slow down and fix reliability. Error budgets get a full post in [Observability & Operations](../../layers/index.md#observability).
 
 ### 2.5 Constraints
 
@@ -244,14 +244,14 @@ A **trade-off** is a decision where improving one quality makes another worse. T
 
 | Trade-off | You gain | You pay | PicShare example | Covered in |
 |---|---|---|---|---|
-| **Consistency vs availability** | Every reader sees the latest write | Some requests fail during a network split | Like counts may lag; payments must not | [Distributed Systems](../../distributed-systems/index.md#fundamentals) |
-| **Latency vs consistency** | Fast reads from a nearby copy | Copy may be a few seconds stale | Feed reads from a cache or a replica | [Caching](../../building-blocks/index.md#caching) |
+| **Consistency vs availability** | Every reader sees the latest write | Some requests fail during a network split | Like counts may lag; payments must not | [Distributed Systems Basics](../index.md#distributed-basics) |
+| **Latency vs consistency** | Fast reads from a nearby copy | Copy may be a few seconds stale | Feed reads from a cache or a replica | [Caching](../../storage/index.md#caching) |
 | **Read speed vs write speed** | Precomputed feeds load instantly | Every upload fans out writes to followers | "Fan-out on write" vs "fan-out on read" | [Case Studies](../../case-studies/index.md#large-scale) |
-| **Availability vs cost** | Survive a whole region failing | Pay for 2× infrastructure | Multi-region for the feed, single region for admin tools | [Reliability](../../distributed-systems/index.md#reliability) |
-| **Simplicity vs flexibility** | One codebase, one deploy, easy to debug | Teams block each other as the system grows | Monolith now, split later | [Application Architecture](../../architecture/index.md#application-architecture) |
-| **Synchronous vs asynchronous** | Immediate, simple result | Coupling: one slow service slows everything | Make thumbnails in the background via a queue | [Messaging](../../building-blocks/index.md#messaging) |
-| **Security vs convenience** | Stronger protection | More friction for users and engineers | MFA for admins, not for every like | [Security & Identity](../../architecture/index.md#security) |
-| **Time to market vs scalability** | Ship in weeks | Rework later | Managed services first, custom later | [Cost](../../architecture/index.md#cost) |
+| **Availability vs cost** | Survive a whole region failing | Pay for 2× infrastructure | Multi-region for the feed, single region for admin tools | [Reliability](../../layers/index.md#reliability) |
+| **Simplicity vs flexibility** | One codebase, one deploy, easy to debug | Teams block each other as the system grows | Monolith now, split later | [Application Architecture](../../compute/index.md#application-architecture) |
+| **Synchronous vs asynchronous** | Immediate, simple result | Coupling: one slow service slows everything | Make thumbnails in the background via a queue | [Messaging](../../network/index.md#messaging) |
+| **Security vs convenience** | Stronger protection | More friction for users and engineers | MFA for admins, not for every like | [Security & Identity](../../layers/index.md#security) |
+| **Time to market vs scalability** | Ship in weeks | Rework later | Managed services first, custom later | [Cost](../../layers/index.md#cost) |
 
 Two famous results formalise the first two rows. The **CAP theorem** (conjectured by Brewer in 2000 and proved by Gilbert and Lynch in 2002 [8]) says that when the network splits (a **partition**), a replicated system must choose between consistency and availability. **PACELC** (Abadi, 2012 [9]) adds that *even with no partition*, there's a trade-off between latency and consistency. Both get a full post later. For now, remember: **when copies of data exist, freshness costs something.**
 
@@ -316,27 +316,27 @@ An **architecture pattern** (or *style*) is a proven overall structure for a who
 | **Microservices** | Many small services, each owning its data, deployed independently | Many teams, parts that scale differently | Network calls, distributed data, operational load |
 | **Event-driven** | Services react to events on a broker instead of calling each other | Decoupling, spikes, audit trails | Harder to trace and debug; eventual consistency |
 
-These get full posts in [Application Architecture](../../architecture/index.md#application-architecture). A key insight for now: **they're trade-offs too**. Microservices trade simplicity for team independence. They aren't "more advanced" than monoliths, just suited to a different set of constraints.
+These get full posts in [Application Architecture](../../compute/index.md#application-architecture). A key insight for now: **they're trade-offs too**. Microservices trade simplicity for team independence. They aren't "more advanced" than monoliths, just suited to a different set of constraints.
 
 ### 4.2 Building blocks: the standard parts
 
-Most large web systems are assembled from the same dozen components. Here's PicShare at 10M users, built from them:
+Most large web systems are assembled from the same dozen components, and each one belongs to one of three **pillars**: **compute** (where code runs), **storage** (where data lives) and **network** (how requests and messages travel). Reliability, security, observability and delivery are **layers** that wrap around all three. Here's PicShare at 10M users, built from these parts:
 
 <figure markdown="span">
   ![Reference architecture for PicShare: users, DNS, CDN, load balancer, stateless app servers, cache, database with replicas, message queue, workers and object storage](img/reference-architecture.svg){ width="760" }
-  <figcaption>A reference web architecture. Every box solves one problem from the table at the start of this post, and each box has its own chapter in Building Blocks.</figcaption>
+  <figcaption>A reference web architecture. Every box solves one problem from the table at the start of this post, and each box has its own chapter in one of the three pillars.</figcaption>
 </figure>
 
-| Building block | Problem it solves for PicShare | Chapter |
+| Building block | Problem it solves for PicShare | Pillar › Chapter |
 |---|---|---|
-| **DNS** | Turns `picshare.com` into server addresses, and can route users to the nearest region | [Networking](../index.md#networking) |
-| **CDN** | Serves images from a location near each user, fixing the 400 ms wait in Europe | [Caching](../../building-blocks/index.md#caching) |
-| **Load balancer** | Spreads requests over many app servers; removes a failed one | [Networking](../index.md#networking) |
-| **Stateless app servers** | Any server can handle any request, so you scale by adding servers | [Scalability](../../distributed-systems/index.md#scalability) |
-| **Cache** | Serves hot feeds from memory instead of the database | [Caching](../../building-blocks/index.md#caching) |
-| **Database + replicas** | Stores users, follows and likes durably; replicas take read load and survive failures | [Databases](../../building-blocks/index.md#databases) |
-| **Object storage** | Stores billions of photo files cheaply and durably (instead of a server's disk) | [Storage & Search](../../building-blocks/index.md#storage-search) |
-| **Message queue + workers** | Makes thumbnails and fans out feed updates in the background | [Messaging](../../building-blocks/index.md#messaging) |
+| **DNS** | Turns `picshare.com` into server addresses, and can route users to the nearest region | Network › [Networking Basics](../../network/index.md#networking) |
+| **CDN** | Serves images from a location near each user, fixing the 400 ms wait in Europe | Network › [Traffic Management](../../network/index.md#traffic) |
+| **Load balancer** | Spreads requests over many app servers; removes a failed one | Network › [Traffic Management](../../network/index.md#traffic) |
+| **Stateless app servers** | Any server can handle any request, so you scale by adding servers | Compute › [Scaling Compute](../../compute/index.md#scaling-compute) |
+| **Cache** | Serves hot feeds from memory instead of the database | Storage › [Caching](../../storage/index.md#caching) |
+| **Database + replicas** | Stores users, follows and likes durably; replicas take read load and survive failures | Storage › [Databases](../../storage/index.md#databases), [Distributing Data](../../storage/index.md#distributed-data) |
+| **Object storage** | Stores billions of photo files cheaply and durably (instead of a server's disk) | Storage › [Files, Objects & Search](../../storage/index.md#files-search) |
+| **Message queue + workers** | Makes thumbnails and fans out feed updates in the background | Network › [Messaging](../../network/index.md#messaging) |
 
 Compare this with the failure table at the top of the post. Every failure now has a box that answers it: the CDN fixes slow images abroad, replicas and object storage stop data loss, stateless servers behind a load balancer survive restarts, and the cache takes the 8 pm load off the database.
 
@@ -357,7 +357,7 @@ Compare this with the failure table at the top of the post. Every failure now ha
     Building blocks tell you *what* you could use, but not *how many* or *whether at all*. Without numbers, a design either over-builds (a Kafka cluster for 23 events a second) or under-builds (one database for 17,000 reads a second).
 
 !!! success "What came next"
-    **Back-of-the-envelope estimation** turns requirements into numbers such as requests per second, storage and bandwidth, so you can size each block and justify each trade-off. It's the next post in this chapter, followed by a **45-minute framework** for running the whole conversation in an interview.
+    **Back-of-the-envelope estimation** turns requirements into numbers such as requests per second, storage and bandwidth, so you can size each block and justify each trade-off. It's the next post in this chapter, followed by latency and bottlenecks, and then a **45-minute framework** for running the whole conversation in an interview.
 
 ## Trade-offs at a glance
 
