@@ -5,8 +5,8 @@ kind: path
 
 <p class="lead">How requests and messages travel: protocols, traffic management, APIs and queues.</p>
 
-<div class="path-progress"><div class="path-progress__bar" style="width:21%"></div></div>
-<p class="path-progress__label">3 of 14 posts written</p>
+<div class="path-progress"><div class="path-progress__bar" style="width:29%"></div></div>
+<p class="path-progress__label">4 of 14 posts written</p>
 
 
 ## 1. Networking Basics {#networking}
@@ -17,7 +17,7 @@ Every design is machines talking over a network. Know what happens between a cli
 <a class="post-item" href="networking/url-to-response/"><span class="post-item__title">From URL to Response: Layers, IP, TCP, UDP &amp; DNS</span><span class="pill pill--deep">In-depth</span></a>
 <a class="post-item" href="networking/http-tls/"><span class="post-item__title">HTTP/1.1, HTTP/2, HTTP/3, TLS &amp; mTLS</span><span class="pill pill--deep">In-depth</span></a>
 <a class="post-item" href="networking/network-devices/"><span class="post-item__title">Network Devices: Switches, Bridges, Routers &amp; VLANs (with Linux)</span><span class="pill pill--deep">In-depth</span></a>
-<div class="post-item post-item--planned"><span class="post-item__title">Container Networking: Namespaces, veth, Bridges, VXLAN &amp; CNI</span><span class="pill pill--planned">Planned</span></div>
+<a class="post-item" href="networking/container-networking/"><span class="post-item__title">Container Networking: Namespaces, veth, Bridges, VXLAN &amp; CNI</span><span class="pill pill--deep">In-depth</span></a>
 <div class="post-item post-item--planned"><span class="post-item__title">Cloud Networking: VPCs, Subnets &amp; Private Connectivity</span><span class="pill pill--planned">Planned</span></div>
 </div>
 

@@ -177,7 +177,7 @@ Addresses are grouped into **subnets** written in **CIDR notation**: `10.0.0.0/2
 
     A Kubernetes cluster that gives each node a `/24` for pods (up to 254 pods per node) and has 200 nodes needs 200 × 256 = 51,200 addresses, so a `/16` (65,536) fits, with room for about 56 more nodes.
 
-**Private ranges** (RFC 1918 [7]) such as `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16` aren't routed on the public internet. Your home network, your VPC and your pods use them. **NAT** (network address translation) rewrites private source addresses to a public one on the way out. That's how a whole office, or a whole Docker host, shares one public IP. We'll see Docker's NAT rules in the [container networking](../index.md#networking) post.
+**Private ranges** (RFC 1918 [7]) such as `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16` aren't routed on the public internet. Your home network, your VPC and your pods use them. **NAT** (network address translation) rewrites private source addresses to a public one on the way out. That's how a whole office, or a whole Docker host, shares one public IP. We'll see Docker's NAT rules in the [container networking](container-networking.md) post.
 
 ### 3.2 Talking to a neighbour: ARP
 
