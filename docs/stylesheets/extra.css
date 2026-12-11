@@ -267,3 +267,22 @@ code, kbd, pre { font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
   .video-row__arrow--prev { left: 4px; }
   .video-row__arrow--next { right: 4px; }
 }
+
+/* Enlarge / zoom control for mermaid diagrams and figure images (javascripts/zoom.js) */
+.md-typeset .zoomable { position: relative; }
+.md-typeset figure .zoomable { display: inline-block; max-width: 100%; }
+.md-typeset .zoomable__bar { position: absolute; top: .3rem; right: .3rem; z-index: 2; display: flex; gap: .25rem;
+  opacity: .55; transition: opacity .15s; }
+.md-typeset .zoomable:hover .zoomable__bar, .md-typeset .zoomable__bar:focus-within { opacity: 1; }
+.md-typeset .zoomable__btn { min-width: 1.9rem; height: 1.9rem; padding: 0 .45rem; border-radius: 6px; cursor: pointer;
+  font-size: .95rem; line-height: 1; color: var(--pm-primary); background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset .zoomable__btn:hover { border-color: var(--pm-primary); }
+.md-typeset .zoomable__zoom { display: none; }
+.md-typeset .zoomable.is-zoomed { position: fixed; inset: 0; z-index: 1000; margin: 0; max-width: none;
+  overflow: auto; background: var(--md-default-bg-color); padding: 3.2rem 1.5rem 1.5rem; }
+.md-typeset .zoomable.is-zoomed .zoomable__bar { position: fixed; top: .8rem; right: 1.2rem; opacity: 1; }
+.md-typeset .zoomable.is-zoomed .zoomable__zoom { display: inline-block; }
+.md-typeset .zoomable.is-zoomed .zoomable__body { margin: 0 auto; text-align: center; }
+.md-typeset .zoomable.is-zoomed img { width: auto; max-width: none; height: auto; }
+html.zoomable-open { overflow: hidden; }
