@@ -3,16 +3,16 @@ title: "OpenShift Virtualization: VMs on Kubernetes with KubeVirt"
 status: deep
 ---
 
-**OpenShift Virtualization** runs ordinary virtual machines (VMs) as Kubernetes objects, next to containers, on the same OpenShift cluster. This post starts from what a hypervisor does, compares how AWS, VMware, OpenStack and Red Hat Virtualization built their platforms, and then covers the four things you do every day with OpenShift VMs: create them, network them, give them disks and move them.
+**OpenShift Virtualization** runs ordinary virtual machines (VMs) as Kubernetes objects, next to containers, on the same OpenShift cluster. This post starts from what a hypervisor does, compares how AWS, VMware, OpenStack and Red Hat Virtualization built their platforms, and then covers what you do every day with OpenShift VMs: create them, network them, give them disks, move them, and keep them running (scheduling, high availability, backup).
 
 !!! tip "TL;DR: remember these five things"
     1. **A VM is a QEMU/KVM process inside a pod.** The `virt-launcher` pod holds libvirt and QEMU; `virt-controller` turns a `VirtualMachine` (VM) into a `VirtualMachineInstance` (VMI) and a pod; `virt-handler` on each node starts it.
     2. **One operator, one CR.** The HyperConverged Operator (HCO) reads one `HyperConverged` CR and deploys KubeVirt, CDI (disks), CNAO (network add-ons) and SSP (templates). NMState, MTV and ODF are separate operators.
     3. **Networking = pod network + extra NICs.** `eth0` is the pod network (masquerade NAT, IP changes). Extra NICs come from Multus NetworkAttachmentDefinitions (NADs): Linux bridge, OVN **localnet** (physical VLAN) or OVN **layer2** (cluster-only overlay). NMState builds the node side. Primary **UDNs** give a VM a stable IP.
     4. **Disks are PVCs.** A **DataVolume** creates a PVC and fills it (URL, registry, clone, upload, blank). The **StorageProfile** picks access and volume mode. Use **Block + RWX** for speed and live migration.
-    5. **Two kinds of migration.** *Live migration* moves a running VM between nodes (`VirtualMachineInstanceMigration`, `MigrationPolicy`, pre-copy of RAM, needs RWX). *Platform migration* moves VMs from vSphere/RHV/OpenStack with **MTV** (`Provider`, `NetworkMap`, `StorageMap`, `Plan`, `Migration`; cold or warm).
+    5. **Move it, keep it alive, back it up.** *Live migration* moves a running VM between nodes (`VirtualMachineInstanceMigration`, `MigrationPolicy`, needs RWX). **MTV** imports from vSphere/RHV/OpenStack/OVA (`Provider`, `NetworkMap`, `StorageMap`, `Plan`, `Migration`; cold or warm). Day 2: `runStrategy` + `evictionStrategy` + NodeHealthCheck for HA, affinity/taints/descheduler for placement, **OADP** (Velero + kubevirt plug-in) for backups.
 
-    **Memory hook: "VM in a pod. HCO installs, CDI fills disks, NMState builds roads, Multus plugs doors, VMIM moves RAM, MTV moves estates."**
+    **Memory hook: "VM in a pod. HCO installs, CDI fills disks, NMState builds roads, Multus plugs doors, VMIM moves RAM, MTV moves estates, OADP saves them."**
 
 !!! abstract "Where this fits"
     **Path › Chapter:** Compute › Compute Platforms (after Kubernetes).
@@ -32,6 +32,7 @@ flowchart TD
     C -- "VMs and containers live on separate stacks and teams" --> D["4. Containers on Kubernetes"]
     D -- "Some apps can't be containerised (Windows, kernels, vendor OS)" --> E["<span style='color:#fff'>5. KubeVirt / OpenShift Virtualization</span>"]
     E -- "Moving 400 VMs from vSphere without long downtime" --> F["6. MTV: warm migration into the cluster"]
+    F -- "Now they must stay placed, survive node failures and be backed up" --> G["7. Day 2: scheduling, HA, OADP backup"]
     style E fill:#3c5ac8
 ```
 
@@ -239,6 +240,50 @@ virtctl guestosinfo app01                    # needs qemu-guest-agent in the gue
 oc get datasource -n openshift-virtualization-os-images
 oc get virtualmachineclusterinstancetypes,virtualmachineclusterpreferences
 oc exec -it $(oc get pod -l vm.kubevirt.io/name=app01 -o name) -c compute -- virsh list --all
+```
+
+#### 5.1 Templates, custom instance types and golden images
+
+Three ways to stamp out VMs, from oldest to newest:
+
+| Way | Object | Scope | Best for |
+|---|---|---|---|
+| **Template** | `Template` (template.openshift.io/v1) with a VM inside and `${PARAMS}` | Namespace (Red Hat's in `openshift`) | Full VM blueprints with generated names and passwords |
+| **Instance type + preference** | `VirtualMachine(Cluster)Instancetype`, `VirtualMachine(Cluster)Preference` | Cluster or namespace | Fixed "T-shirt sizes"; CPU and memory can't be overridden on the VM |
+| **Boot source** | `DataImportCron` → `DataSource` → golden PVC | Usually `openshift-virtualization-os-images` | Patched OS images, cloned in seconds |
+
+```bash
+oc get templates -n openshift -l template.kubevirt.io/type=base          # Red Hat templates (clone, don't edit)
+oc process --parameters -f rhel9-template.yaml                           # list parameters
+oc process -f rhel9-template.yaml -p NAME=cli-vm | oc create -f -        # VM from a template
+virtctl create instancetype --name db-large --cpu 8 --memory 64Gi | oc apply -f -        # cluster-wide
+virtctl create instancetype --namespaced --name gpu-small --cpu 2 --memory 8Gi \
+  --gpu name:gpu1,devicename:nvidia.com/gpu | oc apply -f -
+virtctl create preference --name ceph-pref --volume-storage-class ocs-storagecluster-ceph-rbd | oc apply -f -
+```
+
+<figure markdown="span">
+  ![Registry image polled by a DataImportCron, which imports golden PVCs and points a DataSource at the newest; a VM's DataVolume clones from the DataSource](img/boot-sources.svg){ width="720" }
+  <figcaption>Golden images: the DataImportCron keeps the DataSource pointing at the newest import; VMs clone from it (CSI clone or snapshot, so seconds, not minutes). Adapted from Red Hat DO256 chapter 5.</figcaption>
+</figure>
+
+```yaml title="Custom boot source refreshed from the bank's registry"
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataImportCron
+metadata: { name: rhel9-hardened, namespace: openshift-virtualization-os-images }
+spec:
+  schedule: "0 */12 * * *"          # poll twice a day
+  managedDataSource: rhel9-hardened  # DataSource that VMs reference
+  importsToKeep: 3
+  garbageCollect: Outdated
+  template:
+    spec:
+      source:
+        registry:
+          url: docker://registry.legacybank.local/os/rhel9-hardened:latest
+          pullMethod: node
+      storage:
+        resources: { requests: { storage: 30Gi } }
 ```
 
 !!! failure "Drawback"
@@ -717,6 +762,193 @@ oc get plan wave-1 -n openshift-mtv -o jsonpath='{.status.conditions}' | jq   # 
 oc get pods -n legacybank                    # importer / virt-v2v pods while each VM copies
 ```
 
+**Plan options worth knowing** (from the console's *Other settings* and the Plan spec):
+
+| Option | What it does |
+|---|---|
+| **Provider type** | `vsphere`, `ovirt` (RHV), `openstack`, `ova` (an NFS share of OVA files, `url: nfs://server/export`), `openshift` (another cluster) |
+| **Transfer network** | A NAD used for disk copy traffic, so imports don't saturate the pod network |
+| **Preserve static IPs** | Keeps guest static IPs (vSphere); pair with a localnet/bridge network |
+| **Root device** | Which disk or partition holds the root FS when a VM has several |
+| **Disk decryption passphrases** | LUKS keys so virt-v2v can open encrypted guest disks |
+| **Hooks** (`PreHook` / `PostHook`) | Run an Ansible playbook in a `Hook` CR before or after a VM migrates (stop the app, fix configs) |
+
+```yaml
+apiVersion: forklift.konveyor.io/v1beta1
+kind: Hook
+metadata: { name: quiesce-app, namespace: openshift-mtv }
+spec:
+  image: quay.io/kubev2v/hook-runner
+  playbook: <base64 of an Ansible playbook>
+# in the Plan: vms: [{ name: app-srv-07, hooks: [{ hook: {name: quiesce-app, namespace: openshift-mtv}, step: PreHook }] }]
+```
+
+!!! failure "Drawback"
+    The VMs have landed. Now they must be placed sensibly, survive node failures and upgrades, and be backed up, which vCenter used to do for the bank.
+
+!!! success "What came next"
+    Part 6: Kubernetes-native day-2 operations for VMs.
+
+## Part 6 — Running VMs in production { .part }
+
+### 14. Scheduling: where a VM may run
+
+!!! question "Why needed?"
+    The Oracle VM needs fast CPUs; the two database replicas must not share a node; the PCI-scoped VMs need their own nodes. The VM spec uses the same scheduler fields as a pod.
+
+<figure markdown="span">
+  ![Four panels: nodeSelector restricts a VM to labelled nodes; preferred node affinity favours them; VM anti-affinity spreads replicas; a taint keeps other VMs off a node unless they tolerate it](img/vm-scheduling.svg){ width="720" }
+  <figcaption>Redrawn from Red Hat DO256 chapter 6. Hard rules (selector, required affinity) can leave a VM Pending; soft rules never block it.</figcaption>
+</figure>
+
+```yaml
+spec:
+  template:
+    spec:
+      nodeSelector: { cpu: fast }
+      affinity:
+        podAntiAffinity:                       # VMs are pods, so pod (anti-)affinity applies
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector: { matchLabels: { app: oracle-db } }
+            topologyKey: kubernetes.io/hostname
+      tolerations:
+      - { key: type, operator: Equal, value: pci, effect: NoSchedule }
+      domain:
+        cpu: { cores: 8, dedicatedCpuPlacement: true }   # pinned cores (needs CPU manager)
+```
+
+```bash
+oc label node worker-2 cpu=fast
+oc adm taint node worker-5 type=pci:NoSchedule
+oc get vmi -o wide                                 # NODENAME column
+oc describe pod virt-launcher-oracle-db-...        # "0/6 nodes are available: ..." explains Pending
+```
+
+**Rebalancing:** the scheduler only places a VM once. The **Kube Descheduler Operator** with the `KubeVirtRelieveAndMigrate` profile evicts VMs from overloaded nodes, and eviction means *live migration* when `evictionStrategy: LiveMigrate`. Match its `evictionLimits` to the HCO migration limits (e.g. node 2, total 5). Opt a VM out with the annotation `descheduler.alpha.kubernetes.io/prefer-no-eviction` on `spec.template.metadata` [12].
+
+### 15. High availability: maintenance, upgrades and node failure
+
+!!! question "Why needed?"
+    vSphere HA restarted VMs after a host died, and maintenance mode emptied a host. OpenShift has the same pieces, spread over a few objects.
+
+| Knob | Values | Effect |
+|---|---|---|
+| `spec.runStrategy` (VM) | `Always`, `RerunOnFailure`, `Manual`, `Halted` | Whether the VM is restarted (on another node) after it stops or its node is lost. `RerunOnFailure` restarts only after a failure, not after a guest shutdown |
+| `evictionStrategy` (VM or HCO default) | `LiveMigrate` (default, multi-node), `LiveMigrateIfPossible`, `None` (default on SNO), `External` | What a drain does: migrate, migrate-or-shut-down, shut down, or let an external controller decide. `LiveMigrate` on a non-migratable VM **blocks** the drain and upgrades [13] |
+| `NodeMaintenance` CR (Node Maintenance Operator) | `spec.nodeName`, `reason` | Cordon + drain declaratively; delete the CR to uncordon |
+| `workloadUpdateStrategy` (HCO) | `LiveMigrate`, `Evict`; batch size and interval | How running VMs pick up a new virt-launcher after an operator upgrade |
+| `NodeHealthCheck` + remediation | Self Node Remediation, Fence Agents Remediation | Detects a dead node and fences it so its VMs can safely restart elsewhere |
+
+```yaml
+apiVersion: nodemaintenance.medik8s.io/v1beta1
+kind: NodeMaintenance
+metadata: { name: worker-3-bios }
+spec: { nodeName: worker-3, reason: "BIOS update" }
+---
+apiVersion: remediation.medik8s.io/v1alpha1
+kind: NodeHealthCheck
+metadata: { name: workers }
+spec:
+  selector: { matchExpressions: [{ key: node-role.kubernetes.io/worker, operator: Exists }] }
+  minHealthy: 51%                     # don't remediate if half the cluster looks sick
+  unhealthyConditions:
+  - { type: Ready, status: "False", duration: 300s }
+  - { type: Ready, status: Unknown, duration: 300s }
+  remediationTemplate:
+    apiVersion: self-node-remediation.medik8s.io/v1alpha1
+    kind: SelfNodeRemediationTemplate
+    name: self-node-remediation-automatic-strategy-template
+    namespace: openshift-workload-availability
+```
+
+**Why a VM does not instantly restart when its node dies:** the cluster cannot tell "node dead" from "node cut off but still writing to the disk". Starting a second copy of the VM on the same RWX disk would corrupt it. So the old virt-launcher pod stays `Terminating` until the node is **fenced** (rebooted or powered off) or an admin confirms it:
+
+```mermaid
+flowchart TD
+    A["worker-3 stops responding"] --> B["Node NotReady after the grace period; VMI stays on worker-3"]
+    B --> C{"NodeHealthCheck installed?"}
+    C -- yes --> D["Unhealthy for 300 s → remediation reboots / fences the node"]
+    C -- no --> E["Admin confirms node is off: oc adm drain --force --disable-eviction, oc delete node"]
+    D --> F["Old virt-launcher pods deleted"]
+    E --> F
+    F --> G{"runStrategy Always or RerunOnFailure?"}
+    G -- yes --> H["<span style='color:#fff'>New VMI scheduled on a healthy node, boots from the same PVC</span>"]
+    G -- "no (Manual / Halted)" --> I["VM stays stopped until someone starts it"]
+    style H fill:#3c5ac8
+```
+
+!!! example "Worked example: downtime of a node failure"
+    With NodeHealthCheck: Ready=Unknown is detected after the node-monitor grace period (tens of seconds), NHC waits its `duration` of **300 s**, Self Node Remediation reboots the node (a few minutes, depends on hardware), then the VM boots elsewhere (~1 min for RHEL). Total is roughly `≈ 0.5 + 5 + 2–3 + 1 ≈ 9 min`. That is a *restart*, not a live migration: the guest loses its memory. Applications that need less must run two VMs behind a Service (like the course's `web1`/`web2` exercise), with anti-affinity. These timings are rough estimates from defaults, not measured.
+
+```bash
+oc get vm -o custom-columns=NAME:.metadata.name,RUN:.spec.runStrategy,EVICT:.spec.template.spec.evictionStrategy
+oc get vmi -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.status.conditions[?(@.type=="LiveMigratable")].status}{"\n"}{end}'
+oc get nodemaintenance ; oc get nhc ; oc get selfnoderemediation -A
+oc adm drain worker-3 --ignore-daemonsets --delete-emptydir-data --force --grace-period=0 --disable-eviction  # only when the node is truly off
+oc get hco -n openshift-cnv kubevirt-hyperconverged -o jsonpath='{.spec.workloadUpdateStrategy}'
+```
+
+### 16. Backup and restore with OADP
+
+!!! question "Why needed?"
+    Snapshots live on the same Ceph cluster as the disks. If the cluster or the storage is lost, so are the snapshots. Backups must leave the cluster.
+
+**OADP** (OpenShift API for Data Protection) is Red Hat's packaging of **Velero**. For VMs, enable the `kubevirt` and `csi` plug-ins. Red Hat supports two methods for VMs: **CSI snapshot backups**, and **CSI snapshots with the Data Mover**, which copies the snapshot contents to object storage. File-system backup alone is not supported for VMs [14].
+
+<figure markdown="span">
+  ![Backup flow: Velero saves Kubernetes objects to object storage, CSI snapshots each VM PVC, the Data Mover reads the snapshot and uploads it](img/oadp-backup.svg){ width="720" }
+  <figcaption>Adapted from Red Hat DO256 chapter 4 (OADP backup and restore figures). With <code>snapshotMoveData: true</code> the data survives the loss of the cluster's storage.</figcaption>
+</figure>
+
+```yaml
+apiVersion: oadp.openshift.io/v1alpha1
+kind: DataProtectionApplication
+metadata: { name: dpa, namespace: openshift-adp }
+spec:
+  configuration:
+    velero:
+      defaultPlugins: [openshift, aws, kubevirt, csi]   # aws = any S3-compatible store
+    nodeAgent: { enable: true, uploaderType: kopia }    # Data Mover workers
+  backupLocations:
+  - velero:
+      provider: aws
+      default: true
+      objectStorage: { bucket: vm-backups, prefix: legacybank }
+      config: { region: us-east-1, s3ForcePathStyle: "true", s3Url: https://s3.legacybank.local }
+      credential: { name: cloud-credentials, key: cloud }
+---
+apiVersion: velero.io/v1
+kind: Schedule
+metadata: { name: legacybank-nightly, namespace: openshift-adp }
+spec:
+  schedule: "0 1 * * *"                 # 01:00 every night
+  template:
+    includedNamespaces: [legacybank]
+    snapshotMoveData: true              # Data Mover: copy snapshot data off-cluster
+    ttl: 720h0m0s                       # keep 30 days
+---
+apiVersion: velero.io/v1
+kind: Restore
+metadata: { name: restore-oracle, namespace: openshift-adp }
+spec:
+  backupName: legacybank-nightly-20261210010000
+  includedNamespaces: [legacybank]
+  labelSelector: { matchLabels: { app: oracle-db } }
+  restorePVs: true
+```
+
+!!! example "Worked example: nightly backup window"
+    400 VMs × 60 GiB used ≈ 24 TiB. A first full Data Mover copy at an effective 4 Gb/s: `24 × 1,100 GB × 8 ÷ 4 Gb/s ≈ 52,800 s ≈ 15 h`, too long for one night, so seed it over a weekend. Kopia then uploads only changed chunks: at 3 % daily change, `0.03 × 26,400 GB ≈ 790 GB`, about `790 × 8 ÷ 4 ≈ 1,580 s ≈ 26 min`. Estimates; the real rate depends on Ceph, the network and Kopia's deduplication.
+
+```bash
+oc get dpa -n openshift-adp ; oc get backupstoragelocations -n openshift-adp   # Phase: Available
+oc get backup,schedule,restore -n openshift-adp
+oc get datauploads,datadownloads -n openshift-adp                              # Data Mover progress
+velero backup describe <name> --details -n openshift-adp                       # if the velero CLI is installed
+```
+
+Guest consistency: with the QEMU guest agent running, KubeVirt **freezes** guest file systems during the snapshot (fsfreeze), so backups are file-system consistent. Databases still want their own dump or hot-backup mode for application consistency.
+
 !!! failure "Drawback"
     VMs on OpenShift are still VMs: they boot slowly, patch like servers and cannot scale out like pods. The long-term path is to modernise the apps that can be containerised.
 
@@ -737,6 +969,10 @@ oc get pods -n legacybank                    # importer / virt-v2v pods while ea
 | RWX Block (ODF, vendor CSI) | Fast, live migration, snapshots | Needs a shared storage system | Production VMs |
 | Local (LVMS, HPP) | Cheap, fast | No live migration | Edge, SNO, labs |
 | Cold vs warm MTV | Cold: simple, any source | Cold: long downtime; warm: vSphere/RHV only, CBT needed | Cold for small/test, warm for big/critical |
+| `RerunOnFailure` + NHC | Automatic restart after node loss | Minutes of downtime; memory lost | Single-instance VMs |
+| Two VMs + Service + anti-affinity | Survives a node loss with no outage | Double resources; app must support it | Stateless or replicated apps |
+| OADP CSI snapshot only | Fast, cheap | Lost with the storage cluster | Quick rollback points |
+| OADP + Data Mover | Off-cluster copy, DR | Slower, needs object storage | Real backups and DR |
 
 ## Interview questions
 
@@ -766,6 +1002,9 @@ oc get pods -n legacybank                    # importer / virt-v2v pods while ea
 
 ??? question "Q9. Linux bridge vs OVN localnet vs SR-IOV for a secondary NIC?"
     **Linux bridge:** simplest, supports VLAN trunks into the guest, no NetworkPolicy. **Localnet:** goes through OVN, so MultiNetworkPolicy (ipBlock) works and Red Hat recommends it for the underlay; no trunk into the guest. **SR-IOV:** a NIC virtual function passed to the VM for near line-rate and low latency (telco, NFV), but needs SR-IOV NICs and the SR-IOV operator, and limits live migration and hot-unplug.
+
+??? question "Q10. A worker running a single-instance VM loses power. What happens, and how do you make recovery faster or unnecessary?"
+    The node goes NotReady, but the VM's pod is not deleted, because the cluster can't prove the node stopped writing to the shared disk. Starting a second copy on the same RWX PVC could corrupt it. Without remediation an admin must confirm the node is down (`oc adm drain --force --disable-eviction`, `oc delete node`). With **NodeHealthCheck + Self Node Remediation** (or fence agents), the node is fenced after the `duration` (300 s by default in the example) and the VM, if its `runStrategy` is `Always` or `RerunOnFailure`, boots on another node: roughly 5–10 minutes in total, with RAM state lost. To avoid an outage, run two VMs with anti-affinity behind a Service or load balancer. Live migration doesn't help here: it needs the source node alive.
 
 ## Further learning
 
@@ -802,3 +1041,7 @@ Also useful: Red Hat's interactive demo "Live Migration for VMs on OpenShift Vir
 9. Red Hat, *Migration Toolkit for Virtualization 2.8*, "Migrating virtual machines from the command line" (Provider, NetworkMap, StorageMap, Plan, Migration). [docs.redhat.com](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.8/html/installing_and_using_the_migration_toolkit_for_virtualization/migrating-virtual-machines-from-the-command-line_mtv)
 10. Clark et al., "Live Migration of Virtual Machines", NSDI 2005 (the pre-copy algorithm). [usenix.org](https://www.usenix.org/conference/nsdi-05/live-migration-virtual-machines)
 11. Brendan Gregg, "AWS EC2 Virtualization 2017: Introducing Nitro" (Xen to Nitro history). [brendangregg.com](https://www.brendangregg.com/blog/2017-11-29/aws-ec2-virtualization-2017.html)
+12. OpenShift documentation source, "Control which VMs the descheduler evicts" (`KubeVirtRelieveAndMigrate`, `evictionLimits`, `prefer-no-eviction`). [github.com/openshift/openshift-docs](https://github.com/openshift/openshift-docs/blob/main/modules/virt-configuring-descheduler-evictions.adoc)
+13. Red Hat, *OpenShift Container Platform 4.21 Virtualization*, "Configure eviction and run strategies". [docs.redhat.com](https://docs.redhat.com/ko/documentation/openshift_container_platform/4.21/html/virtualization/virt-eviction-strategies)
+14. OpenShift documentation source, "Install and configure OADP with OpenShift Virtualization" (supported methods: CSI, CSI with Data Mover) and "DataProtectionApplication CR examples by storage provider". [github.com/openshift/openshift-docs](https://github.com/openshift/openshift-docs/blob/main/modules/install-and-configure-oadp-kubevirt.adoc)
+15. Red Hat Training, *DO256: Red Hat OpenShift Virtualization Administration II* (OpenShift 4.18), chapters 3 to 7 (MTV, OADP, templates and instance types, scheduling, high availability). Course material; figures here are redrawn.
