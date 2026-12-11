@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="600.3pt" height="313.776pt" viewBox="0 0 600.3 313.776" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T06:04:48.523473</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 313.776 
+L 600.3 313.776 
+L 600.3 0 
+L 0 0 
+L 0 313.776 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 20.808 299.754775 
+L 220.392 299.754775 
+Q 227.196 299.754775 227.196 292.933549 
+L 227.196 81.475565 
+Q 227.196 74.654339 220.392 74.654339 
+L 20.808 74.654339 
+Q 14.004 74.654339 14.004 81.475565 
+L 14.004 292.933549 
+Q 14.004 299.754775 20.808 299.754775 
+L 20.808 299.754775 
+z
+" clip-path="url(#p897c2b563c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 379.908 299.754775 
+L 579.492 299.754775 
+Q 586.296 299.754775 586.296 292.933549 
+L 586.296 81.475565 
+Q 586.296 74.654339 579.492 74.654339 
+L 379.908 74.654339 
+Q 373.104 74.654339 373.104 81.475565 
+L 373.104 292.933549 
+Q 373.104 299.754775 379.908 299.754775 
+L 379.908 299.754775 
+z
+" clip-path="url(#p897c2b563c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 29.88 170.909408 
+L 211.32 170.909408 
+Q 215.856 170.909408 215.856 166.361924 
+L 215.856 109.51838 
+Q 215.856 104.970896 211.32 104.970896 
+L 29.88 104.970896 
+Q 25.344 104.970896 25.344 109.51838 
+L 25.344 166.361924 
+Q 25.344 170.909408 29.88 170.909408 
+z
+" clip-path="url(#p897c2b563c)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 388.98 170.909408 
+L 570.42 170.909408 
+Q 574.956 170.909408 574.956 166.361924 
+L 574.956 109.51838 
+Q 574.956 104.970896 570.42 104.970896 
+L 388.98 104.970896 
+Q 384.444 104.970896 384.444 109.51838 
+L 384.444 166.361924 
+Q 384.444 170.909408 388.98 170.909408 
+z
+" clip-path="url(#p897c2b563c)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 29.88 284.596496 
+L 211.32 284.596496 
+Q 215.856 284.596496 215.856 280.049013 
+L 215.856 204.25762 
+Q 215.856 199.710137 211.32 199.710137 
+L 29.88 199.710137 
+Q 25.344 199.710137 25.344 204.25762 
+L 25.344 280.049013 
+Q 25.344 284.596496 29.88 284.596496 
+z
+" clip-path="url(#p897c2b563c)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 388.98 284.596496 
+L 570.42 284.596496 
+Q 574.956 284.596496 574.956 280.049013 
+L 574.956 204.25762 
+Q 574.956 199.710137 570.42 199.710137 
+L 388.98 199.710137 
+Q 384.444 199.710137 384.444 204.25762 
+L 384.444 280.049013 
+Q 384.444 284.596496 388.98 284.596496 
+z
+" clip-path="url(#p897c2b563c)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #7a7a7a" x="21.564" y="89.812618" transform="rotate(-0 21.564 89.812618)">node A (source)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #7a7a7a" x="380.664" y="89.812618" transform="rotate(-0 380.664 89.812618)">node B (target)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(69.202031 129.005699)">virt-launcher (source)</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(62.615859 140.408296)">VM running, 16 GiB RAM</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(85.93168 151.810894)">disk: RWX PVC</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(429.632773 129.005699)">virt-launcher (target)</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(420.440781 140.408296)">created by virt-controller</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(416.686797 151.810894)">same PVC mounted (RWX)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(88.039492 238.920162)">virt-handler A</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(65.282539 250.32276)">libvirt migration source</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(447.129844 238.920162)">virt-handler B</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(425.713281 250.32276)">libvirt migration target</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 217.101146 132.255797 
+Q 300.151511 132.255797 381.636629 132.255797 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 377.236629 130.055797 
+L 381.636629 132.255797 
+L 377.236629 134.455797 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="125.426087" transform="rotate(-0 300.15 125.426087)">① copy all RAM pages</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 217.101146 158.782785 
+Q 300.151511 158.782785 381.636629 158.782785 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 377.236629 156.582785 
+L 381.636629 158.782785 
+L 377.236629 160.982785 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="151.953075" transform="rotate(-0 300.15 151.953075)">② re-send dirty pages (rounds)</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 217.101146 242.153316 
+Q 300.151511 242.153316 381.636629 242.153316 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 377.236629 239.953316 
+L 381.636629 242.153316 
+L 377.236629 244.353316 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="235.323606" transform="rotate(-0 300.15 235.323606)">③ pause, last pages + CPU state</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="26.721208" transform="rotate(-0 300.15 26.721208)">VMIM created (virtctl migrate, node drain, policy)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2f9e5b" transform="translate(259.153789 273.025918)">④ resume on B,</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2f9e5b" transform="translate(255.916367 284.428515)">source pod exits</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #7a7a7a" x="300.15" y="49.328723" transform="rotate(-0 300.15 49.328723)">network: pod net or dedicated migration NAD</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p897c2b563c">
+   <rect x="7.2" y="7.2" width="585.9" height="299.376"/>
+  </clipPath>
+ </defs>
+</svg>

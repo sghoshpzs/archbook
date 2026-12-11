@@ -2,66 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://sghoshpzs.github.io/archbook/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/case-studies/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/compute/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://sghoshpzs.github.io/archbook/compute/platforms/openshift-virtualization/</loc>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/fundamentals/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/layers/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/layers/security/authorization/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/layers/security/identity-authentication/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/networking/cloud-networking/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/networking/container-networking/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/networking/http-tls/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/networking/network-devices/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/network/networking/url-to-response/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/storage/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
     <url>
          <loc>https://sghoshpzs.github.io/archbook/storage/files-search/block-file-storage/</loc>
-         <lastmod>2026-12-10</lastmod>
+         <lastmod>2026-12-11</lastmod>
     </url>
 </urlset>
