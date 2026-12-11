@@ -895,6 +895,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#part-6-running-vms-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 6 — Running VMs in production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 6 — Running VMs in production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#14-scheduling-where-a-vm-may-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Scheduling: where a VM may run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-high-availability-maintenance-upgrades-and-node-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. High availability: maintenance, upgrades and node failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-backup-and-restore-with-oadp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Backup and restore with OADP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trade-offs-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1970,6 +2020,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#part-6-running-vms-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 6 — Running VMs in production
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 6 — Running VMs in production">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#14-scheduling-where-a-vm-may-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Scheduling: where a VM may run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-high-availability-maintenance-upgrades-and-node-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. High availability: maintenance, upgrades and node failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-backup-and-restore-with-oadp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Backup and restore with OADP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#trade-offs-at-a-glance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2040,7 +2140,7 @@
     <h1 class="post-title">OpenShift Virtualization: VMs on Kubernetes with KubeVirt</h1>
     
       <div class="post-meta">
-        <span>Estimated reading time: 24 min</span>
+        <span>Estimated reading time: 31 min</span>
         
           <span class="badge badge--deep">In-depth</span>
         
@@ -2131,6 +2231,21 @@
             </li>
           
             <li>
+              <a href="#part-6-running-vms-in-production">Part 6 — Running VMs in production</a>
+              
+                <ul>
+                  
+                    <li><a href="#14-scheduling-where-a-vm-may-run">14. Scheduling: where a VM may run</a></li>
+                  
+                    <li><a href="#15-high-availability-maintenance-upgrades-and-node-failure">15. High availability: maintenance, upgrades and node failure</a></li>
+                  
+                    <li><a href="#16-backup-and-restore-with-oadp">16. Backup and restore with OADP</a></li>
+                  
+                </ul>
+              
+            </li>
+          
+            <li>
               <a href="#trade-offs-at-a-glance">Trade-offs at a glance</a>
               
             </li>
@@ -2156,7 +2271,7 @@
   
 
   <div class="post-content">
-    <p><strong>OpenShift Virtualization</strong> runs ordinary virtual machines (VMs) as Kubernetes objects, next to containers, on the same OpenShift cluster. This post starts from what a hypervisor does, compares how AWS, VMware, OpenStack and Red Hat Virtualization built their platforms, and then covers the four things you do every day with OpenShift VMs: create them, network them, give them disks and move them.</p>
+    <p><strong>OpenShift Virtualization</strong> runs ordinary virtual machines (VMs) as Kubernetes objects, next to containers, on the same OpenShift cluster. This post starts from what a hypervisor does, compares how AWS, VMware, OpenStack and Red Hat Virtualization built their platforms, and then covers what you do every day with OpenShift VMs: create them, network them, give them disks, move them, and keep them running (scheduling, high availability, backup).</p>
 <div class="admonition tip">
 <p class="admonition-title">TL;DR: remember these five things</p>
 <ol>
@@ -2164,9 +2279,9 @@
 <li><strong>One operator, one CR.</strong> The HyperConverged Operator (HCO) reads one <code>HyperConverged</code> CR and deploys KubeVirt, CDI (disks), CNAO (network add-ons) and SSP (templates). NMState, MTV and ODF are separate operators.</li>
 <li><strong>Networking = pod network + extra NICs.</strong> <code>eth0</code> is the pod network (masquerade NAT, IP changes). Extra NICs come from Multus NetworkAttachmentDefinitions (NADs): Linux bridge, OVN <strong>localnet</strong> (physical VLAN) or OVN <strong>layer2</strong> (cluster-only overlay). NMState builds the node side. Primary <strong>UDNs</strong> give a VM a stable IP.</li>
 <li><strong>Disks are PVCs.</strong> A <strong>DataVolume</strong> creates a PVC and fills it (URL, registry, clone, upload, blank). The <strong>StorageProfile</strong> picks access and volume mode. Use <strong>Block + RWX</strong> for speed and live migration.</li>
-<li><strong>Two kinds of migration.</strong> <em>Live migration</em> moves a running VM between nodes (<code>VirtualMachineInstanceMigration</code>, <code>MigrationPolicy</code>, pre-copy of RAM, needs RWX). <em>Platform migration</em> moves VMs from vSphere/RHV/OpenStack with <strong>MTV</strong> (<code>Provider</code>, <code>NetworkMap</code>, <code>StorageMap</code>, <code>Plan</code>, <code>Migration</code>; cold or warm).</li>
+<li><strong>Move it, keep it alive, back it up.</strong> <em>Live migration</em> moves a running VM between nodes (<code>VirtualMachineInstanceMigration</code>, <code>MigrationPolicy</code>, needs RWX). <strong>MTV</strong> imports from vSphere/RHV/OpenStack/OVA (<code>Provider</code>, <code>NetworkMap</code>, <code>StorageMap</code>, <code>Plan</code>, <code>Migration</code>; cold or warm). Day 2: <code>runStrategy</code> + <code>evictionStrategy</code> + NodeHealthCheck for HA, affinity/taints/descheduler for placement, <strong>OADP</strong> (Velero + kubevirt plug-in) for backups.</li>
 </ol>
-<p><strong>Memory hook: "VM in a pod. HCO installs, CDI fills disks, NMState builds roads, Multus plugs doors, VMIM moves RAM, MTV moves estates."</strong></p>
+<p><strong>Memory hook: "VM in a pod. HCO installs, CDI fills disks, NMState builds roads, Multus plugs doors, VMIM moves RAM, MTV moves estates, OADP saves them."</strong></p>
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Where this fits</p>
@@ -2182,6 +2297,7 @@
     C -- "VMs and containers live on separate stacks and teams" --&gt; D["4. Containers on Kubernetes"]
     D -- "Some apps can't be containerised (Windows, kernels, vendor OS)" --&gt; E["&lt;span style='color:#fff'&gt;5. KubeVirt / OpenShift Virtualization&lt;/span&gt;"]
     E -- "Moving 400 VMs from vSphere without long downtime" --&gt; F["6. MTV: warm migration into the cluster"]
+    F -- "Now they must stay placed, survive node failures and be backed up" --&gt; G["7. Day 2: scheduling, HA, OADP backup"]
     style E fill:#3c5ac8</code></pre>
 <h2 class="part" id="part-1-virtualization-and-how-platforms-built-it">Part 1 — Virtualization and how platforms built it<a class="headerlink" href="#part-1-virtualization-and-how-platforms-built-it" title="Permanent link">&para;</a></h2>
 <h3 id="1-what-virtualization-is">1. What virtualization is<a class="headerlink" href="#1-what-virtualization-is" title="Permanent link">&para;</a></h3>
@@ -2479,6 +2595,68 @@
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>oc<span class="w"> </span>get<span class="w"> </span>virtualmachineclusterinstancetypes,virtualmachineclusterpreferences
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>oc<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span><span class="k">$(</span>oc<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>vm.kubevirt.io/name<span class="o">=</span>app01<span class="w"> </span>-o<span class="w"> </span>name<span class="k">)</span><span class="w"> </span>-c<span class="w"> </span>compute<span class="w"> </span>--<span class="w"> </span>virsh<span class="w"> </span>list<span class="w"> </span>--all
 </code></pre></div>
+<h4 id="51-templates-custom-instance-types-and-golden-images">5.1 Templates, custom instance types and golden images<a class="headerlink" href="#51-templates-custom-instance-types-and-golden-images" title="Permanent link">&para;</a></h4>
+<p>Three ways to stamp out VMs, from oldest to newest:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Object</th>
+<th>Scope</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Template</strong></td>
+<td><code>Template</code> (template.openshift.io/v1) with a VM inside and <code>${PARAMS}</code></td>
+<td>Namespace (Red Hat's in <code>openshift</code>)</td>
+<td>Full VM blueprints with generated names and passwords</td>
+</tr>
+<tr>
+<td><strong>Instance type + preference</strong></td>
+<td><code>VirtualMachine(Cluster)Instancetype</code>, <code>VirtualMachine(Cluster)Preference</code></td>
+<td>Cluster or namespace</td>
+<td>Fixed "T-shirt sizes"; CPU and memory can't be overridden on the VM</td>
+</tr>
+<tr>
+<td><strong>Boot source</strong></td>
+<td><code>DataImportCron</code> → <code>DataSource</code> → golden PVC</td>
+<td>Usually <code>openshift-virtualization-os-images</code></td>
+<td>Patched OS images, cloned in seconds</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>oc<span class="w"> </span>get<span class="w"> </span>templates<span class="w"> </span>-n<span class="w"> </span>openshift<span class="w"> </span>-l<span class="w"> </span>template.kubevirt.io/type<span class="o">=</span>base<span class="w">          </span><span class="c1"># Red Hat templates (clone, don't edit)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>oc<span class="w"> </span>process<span class="w"> </span>--parameters<span class="w"> </span>-f<span class="w"> </span>rhel9-template.yaml<span class="w">                           </span><span class="c1"># list parameters</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>oc<span class="w"> </span>process<span class="w"> </span>-f<span class="w"> </span>rhel9-template.yaml<span class="w"> </span>-p<span class="w"> </span><span class="nv">NAME</span><span class="o">=</span>cli-vm<span class="w"> </span><span class="p">|</span><span class="w"> </span>oc<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>-<span class="w">        </span><span class="c1"># VM from a template</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>virtctl<span class="w"> </span>create<span class="w"> </span>instancetype<span class="w"> </span>--name<span class="w"> </span>db-large<span class="w"> </span>--cpu<span class="w"> </span><span class="m">8</span><span class="w"> </span>--memory<span class="w"> </span>64Gi<span class="w"> </span><span class="p">|</span><span class="w"> </span>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-<span class="w">        </span><span class="c1"># cluster-wide</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>virtctl<span class="w"> </span>create<span class="w"> </span>instancetype<span class="w"> </span>--namespaced<span class="w"> </span>--name<span class="w"> </span>gpu-small<span class="w"> </span>--cpu<span class="w"> </span><span class="m">2</span><span class="w"> </span>--memory<span class="w"> </span>8Gi<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span>--gpu<span class="w"> </span>name:gpu1,devicename:nvidia.com/gpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>virtctl<span class="w"> </span>create<span class="w"> </span>preference<span class="w"> </span>--name<span class="w"> </span>ceph-pref<span class="w"> </span>--volume-storage-class<span class="w"> </span>ocs-storagecluster-ceph-rbd<span class="w"> </span><span class="p">|</span><span class="w"> </span>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
+</code></pre></div>
+<figure>
+  <img alt="Registry image polled by a DataImportCron, which imports golden PVCs and points a DataSource at the newest; a VM's DataVolume clones from the DataSource" src="../img/boot-sources.svg" width="720" />
+<br />
+<figcaption>Golden images: the DataImportCron keeps the DataSource pointing at the newest import; VMs clone from it (CSI clone or snapshot, so seconds, not minutes). Adapted from Red Hat DO256 chapter 5.</figcaption>
+</figure>
+<div class="highlight"><span class="filename">Custom boot source refreshed from the bank&#x27;s registry</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cdi.kubevirt.io/v1beta1</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataImportCron</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">rhel9-hardened</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-virtualization-os-images</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">schedule</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">*/12</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*"</span><span class="w">          </span><span class="c1"># poll twice a day</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">managedDataSource</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rhel9-hardened</span><span class="w">  </span><span class="c1"># DataSource that VMs reference</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">importsToKeep</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">garbageCollect</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Outdated</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">      </span><span class="nt">source</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">        </span><span class="nt">registry</span><span class="p">:</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">          </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker://registry.legacybank.local/os/rhel9-hardened:latest</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">          </span><span class="nt">pullMethod</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">      </span><span class="nt">storage</span><span class="p">:</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">        </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> requests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> storage</span><span class="p">:</span><span class="w"> </span><span class="nv">30Gi</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
 <div class="admonition failure">
 <p class="admonition-title">Drawback</p>
 <p>The VM now lives on the pod network: its IP is a pod IP that changes on every restart and migration, and it is not on LegacyBank's VLANs.</p>
@@ -2573,8 +2751,8 @@
 <br />
 <figcaption>The guest always sees 10.0.2.2; the cluster sees the pod IP. Reach the VM through a Service, not its IP.</figcaption>
 </figure>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>virtctl<span class="w"> </span>expose<span class="w"> </span>vm<span class="w"> </span>app01<span class="w"> </span>--name<span class="w"> </span>app01-web<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span>--target-port<span class="w"> </span><span class="m">80</span><span class="w">   </span><span class="c1"># ClusterIP Service</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>oc<span class="w"> </span>create<span class="w"> </span>route<span class="w"> </span>edge<span class="w"> </span>app01<span class="w"> </span>--service<span class="w"> </span>app01-web
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>virtctl<span class="w"> </span>expose<span class="w"> </span>vm<span class="w"> </span>app01<span class="w"> </span>--name<span class="w"> </span>app01-web<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w"> </span>--target-port<span class="w"> </span><span class="m">80</span><span class="w">   </span><span class="c1"># ClusterIP Service</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>oc<span class="w"> </span>create<span class="w"> </span>route<span class="w"> </span>edge<span class="w"> </span>app01<span class="w"> </span>--service<span class="w"> </span>app01-web
 </code></pre></div>
 <div class="admonition failure">
 <p class="admonition-title">Drawback</p>
@@ -2595,116 +2773,116 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Option A: Linux bridge</label><label for="__tabbed_1_2">Option B: OVN localnet (recommended for the underlay)</label><label for="__tabbed_1_3">Option C: OVN layer2 overlay (cluster-only)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmstate.io/v1</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeNetworkConfigurationPolicy</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br1-ens5</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">nodeSelector</span><span class="p">:</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">node-role.kubernetes.io/worker</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">desiredState</span><span class="p">:</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">interfaces</span><span class="p">:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br1</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linux-bridge</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">up</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">      </span><span class="nt">ipv4</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">      </span><span class="nt">bridge</span><span class="p">:</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> stp</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">        </span><span class="nt">port</span><span class="p">:</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ens5</span><span class="w">            </span><span class="c1"># spare NIC, never the node's primary NIC</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nn">---</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.cni.cncf.io/v1</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkAttachmentDefinition</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage-net</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">    </span><span class="nt">k8s.v1.cni.cncf.io/resourceName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge.network.kubevirt.io/br1</span><span class="w">   </span><span class="c1"># schedule only where br1 exists</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="w">  </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">    </span><span class="no">{ "cniVersion": "0.3.1", "name": "storage-net", "type": "bridge",</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">      </span><span class="no">"bridge": "br1", "vlan": 0, "macspoofchk": true }</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmstate.io/v1</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeNetworkConfigurationPolicy</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br1-ens5</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="nt">nodeSelector</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">node-role.kubernetes.io/worker</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="nt">desiredState</span><span class="p">:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">interfaces</span><span class="p">:</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br1</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linux-bridge</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">      </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">up</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">      </span><span class="nt">ipv4</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">      </span><span class="nt">bridge</span><span class="p">:</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> stp</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enabled</span><span class="p">:</span><span class="w"> </span><span class="nv">false</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">        </span><span class="nt">port</span><span class="p">:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ens5</span><span class="w">            </span><span class="c1"># spare NIC, never the node's primary NIC</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="nn">---</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.cni.cncf.io/v1</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkAttachmentDefinition</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage-net</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="w">    </span><span class="nt">k8s.v1.cni.cncf.io/resourceName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge.network.kubevirt.io/br1</span><span class="w">   </span><span class="c1"># schedule only where br1 exists</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">  </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">    </span><span class="no">{ "cniVersion": "0.3.1", "name": "storage-net", "type": "bridge",</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">      </span><span class="no">"bridge": "br1", "vlan": 0, "macspoofchk": true }</span>
 </code></pre></div>
 <p>Older docs and the DO346 course use <code>"type": "cnv-bridge"</code>; current docs use <code>bridge</code> [5].</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmstate.io/v1</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeNetworkConfigurationPolicy</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net-mapping</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">nodeSelector</span><span class="p">:</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">node-role.kubernetes.io/worker</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">desiredState</span><span class="p">:</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">ovn</span><span class="p">:</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">      </span><span class="nt">bridge-mappings</span><span class="p">:</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">localnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net</span><span class="w">        </span><span class="c1"># must match physicalNetworkName</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">        </span><span class="nt">bridge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-ex</span><span class="w">           </span><span class="c1"># or a dedicated OVS bridge on a second bond</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nn">---</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.ovn.org/v1</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterUserDefinedNetwork</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vlan200</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">  </span><span class="nt">namespaceSelector</span><span class="p">:</span>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kubernetes.io/metadata.name</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">  </span><span class="nt">network</span><span class="p">:</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">    </span><span class="nt">topology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Localnet</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">    </span><span class="nt">localnet</span><span class="p">:</span>
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">      </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secondary</span>
-<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">      </span><span class="nt">physicalNetworkName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net</span>
-<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">      </span><span class="nt">vlan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">Access</span><span class="p p-Indicator">,</span><span class="nt"> access</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="nv">200</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">      </span><span class="nt">ipam</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">Disabled</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># IPs come from the DC (DHCP or static)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nmstate.io/v1</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeNetworkConfigurationPolicy</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net-mapping</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="nt">nodeSelector</span><span class="p">:</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nt">node-role.kubernetes.io/worker</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="nt">desiredState</span><span class="p">:</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="nt">ovn</span><span class="p">:</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">      </span><span class="nt">bridge-mappings</span><span class="p">:</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">localnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net</span><span class="w">        </span><span class="c1"># must match physicalNetworkName</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="nt">bridge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">br-ex</span><span class="w">           </span><span class="c1"># or a dedicated OVS bridge on a second bond</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">present</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="nn">---</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.ovn.org/v1</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterUserDefinedNetwork</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vlan200</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="w">  </span><span class="nt">namespaceSelector</span><span class="p">:</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kubernetes.io/metadata.name</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">  </span><span class="nt">network</span><span class="p">:</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="w">    </span><span class="nt">topology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Localnet</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="w">    </span><span class="nt">localnet</span><span class="p">:</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="w">      </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secondary</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="w">      </span><span class="nt">physicalNetworkName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dc-net</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">      </span><span class="nt">vlan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">Access</span><span class="p p-Indicator">,</span><span class="nt"> access</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="nv">200</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="w">      </span><span class="nt">ipam</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> mode</span><span class="p">:</span><span class="w"> </span><span class="nv">Disabled</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">  </span><span class="c1"># IPs come from the DC (DHCP or static)</span>
 </code></pre></div>
 <p>Or as a NAD: <code>"type": "ovn-k8s-cni-overlay", "topology": "localnet", "netAttachDefName": "legacybank/vlan200", "vlanID": 200</code>.</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.cni.cncf.io/v1</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkAttachmentDefinition</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db-repl</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="no">{ "cniVersion": "0.3.1", "name": "db-repl", "type": "ovn-k8s-cni-overlay",</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">      </span><span class="no">"topology": "layer2", "subnets": "10.200.0.0/24",</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">      </span><span class="no">"netAttachDefName": "legacybank/db-repl" }</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.cni.cncf.io/v1</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkAttachmentDefinition</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db-repl</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="no">{ "cniVersion": "0.3.1", "name": "db-repl", "type": "ovn-k8s-cni-overlay",</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">      </span><span class="no">"topology": "layer2", "subnets": "10.200.0.0/24",</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">      </span><span class="no">"netAttachDefName": "legacybank/db-repl" }</span>
 </code></pre></div>
 <p>No node configuration at all. East-west only: these NICs cannot leave the cluster.</p>
 </div>
 </div>
 </div>
 <p><strong>Attach to the VM</strong> (same for all three):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nt">domain</span><span class="p">:</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="nt">devices</span><span class="p">:</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">          </span><span class="nt">interfaces</span><span class="p">:</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="nt"> masquerade</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">dc</span><span class="p p-Indicator">,</span><span class="nt"> bridge</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> model</span><span class="p">:</span><span class="w"> </span><span class="nv">virtio</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">      </span><span class="nt">networks</span><span class="p">:</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="nt"> pod</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">dc</span><span class="p p-Indicator">,</span><span class="nt"> multus</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> networkName</span><span class="p">:</span><span class="w"> </span><span class="nv">vlan200</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">      </span><span class="nt">volumes</span><span class="p">:</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloudinit</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">        </span><span class="nt">cloudInitNoCloud</span><span class="p">:</span>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">          </span><span class="nt">networkData</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">            </span><span class="no">version: 2</span>
-<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="w">            </span><span class="no">ethernets:</span>
-<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="w">              </span><span class="no">eth1: { addresses: [172.16.20.31/24], routes: [{ to: 172.16.0.0/16, via: 172.16.20.1 }] }</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">      </span><span class="nt">domain</span><span class="p">:</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">        </span><span class="nt">devices</span><span class="p">:</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">          </span><span class="nt">interfaces</span><span class="p">:</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="nt"> masquerade</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">dc</span><span class="p p-Indicator">,</span><span class="nt"> bridge</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> model</span><span class="p">:</span><span class="w"> </span><span class="nv">virtio</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">      </span><span class="nt">networks</span><span class="p">:</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="p p-Indicator">,</span><span class="nt"> pod</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">dc</span><span class="p p-Indicator">,</span><span class="nt"> multus</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> networkName</span><span class="p">:</span><span class="w"> </span><span class="nv">vlan200</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">      </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloudinit</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">        </span><span class="nt">cloudInitNoCloud</span><span class="p">:</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">          </span><span class="nt">networkData</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">            </span><span class="no">version: 2</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">            </span><span class="no">ethernets:</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">              </span><span class="no">eth1: { addresses: [172.16.20.31/24], routes: [{ to: 172.16.0.0/16, via: 172.16.20.1 }] }</span>
 </code></pre></div>
 <p>Keep <strong>one default route</strong> (normally <code>eth0</code>); give other NICs only subnet routes. The guest kernel chooses the NIC by longest-prefix match on the destination IP.</p>
 <div class="admonition warning">
 <p class="admonition-title">The DO346 OVN NAD example</p>
 <p>The course shows <code>"type": "ovn-kubernetes"</code> with a <code>bridge</code> field and <code>host-local</code> IPAM. That mixes two features and is not a valid OVN-K NAD. Use <code>ovn-k8s-cni-overlay</code> with <code>topology: layer2</code> or <code>localnet</code> as above [5][6].</p>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>oc<span class="w"> </span>get<span class="w"> </span>nncp<span class="w"> </span><span class="p">;</span><span class="w"> </span>oc<span class="w"> </span>get<span class="w"> </span>nnce<span class="w">                   </span><span class="c1"># policy status, per-node result (Available / Failed)</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>oc<span class="w"> </span>get<span class="w"> </span>nns<span class="w"> </span>worker-0<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w">                  </span><span class="c1"># real NICs, bridges, IPs on the node</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>oc<span class="w"> </span>get<span class="w"> </span>net-attach-def<span class="w"> </span>-n<span class="w"> </span>legacybank
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>oc<span class="w"> </span>get<span class="w"> </span>clusteruserdefinednetwork,userdefinednetwork<span class="w"> </span>-A
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>app01<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.interfaces}'</span><span class="w">   </span><span class="c1"># IPs reported by the guest agent</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>oc<span class="w"> </span>get<span class="w"> </span>nncp<span class="w"> </span><span class="p">;</span><span class="w"> </span>oc<span class="w"> </span>get<span class="w"> </span>nnce<span class="w">                   </span><span class="c1"># policy status, per-node result (Available / Failed)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>oc<span class="w"> </span>get<span class="w"> </span>nns<span class="w"> </span>worker-0<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w">                  </span><span class="c1"># real NICs, bridges, IPs on the node</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>oc<span class="w"> </span>get<span class="w"> </span>net-attach-def<span class="w"> </span>-n<span class="w"> </span>legacybank
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>oc<span class="w"> </span>get<span class="w"> </span>clusteruserdefinednetwork,userdefinednetwork<span class="w"> </span>-A
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>app01<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.interfaces}'</span><span class="w">   </span><span class="c1"># IPs reported by the guest agent</span>
 </code></pre></div>
 <h3 id="9-ovn-topologies-and-user-defined-networks">9. OVN topologies and User-Defined Networks<a class="headerlink" href="#9-ovn-topologies-and-user-defined-networks" title="Permanent link">&para;</a></h3>
 <figure>
@@ -2713,23 +2891,23 @@
 <figcaption>Layer3 suits pods; VMs want Layer2 (stable IP) or Localnet (datacenter IP).</figcaption>
 </figure>
 <p>A <strong>primary Layer2 UDN</strong> replaces the pod network for a namespace: VMs keep their IP across restarts and live migration, with no NAT.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Namespace</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nt">metadata</span><span class="p">:</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant-blue</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nt">k8s.ovn.org/primary-user-defined-network</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">   </span><span class="c1"># must be set at creation</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nn">---</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.ovn.org/v1</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UserDefinedNetwork</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">blue-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">tenant-blue</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">  </span><span class="nt">topology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Layer2</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">  </span><span class="nt">layer2</span><span class="p">:</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Primary</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">    </span><span class="nt">subnets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"10.0.0.0/24"</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> lifecycle</span><span class="p">:</span><span class="w"> </span><span class="nv">Persistent</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="c1"># VM interface: binding: { name: l2bridge }  with network  pod: {}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Namespace</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">metadata</span><span class="p">:</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant-blue</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">k8s.ovn.org/primary-user-defined-network</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">   </span><span class="c1"># must be set at creation</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nn">---</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">k8s.ovn.org/v1</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">UserDefinedNetwork</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">blue-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">tenant-blue</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">  </span><span class="nt">topology</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Layer2</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">  </span><span class="nt">layer2</span><span class="p">:</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Primary</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="nt">subnets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"10.0.0.0/24"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> lifecycle</span><span class="p">:</span><span class="w"> </span><span class="nv">Persistent</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="c1"># VM interface: binding: { name: l2bridge }  with network  pod: {}</span>
 </code></pre></div>
 <p>Known limits of primary UDN VMs: no <code>virtctl ssh</code>, no <code>oc port-forward</code>, no headless Services [5].</p>
 <pre class="mermaid"><code>flowchart TD
@@ -2856,15 +3034,15 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><span class="filename">Blank 50 GiB data disk; StorageProfile picks RWX + Block</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cdi.kubevirt.io/v1beta1</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataVolume</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">oracle-data</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">blank</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">               </span><span class="c1"># or http: {url: ...}, registry: {url: docker://...}, pvc: {name, namespace}, upload: {}</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">storage</span><span class="p">:</span><span class="w">                  </span><span class="c1"># use 'storage' (profile-aware), not 'pvc'</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocs-storagecluster-ceph-rbd-virtualization</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> requests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> storage</span><span class="p">:</span><span class="w"> </span><span class="nv">50Gi</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="highlight"><span class="filename">Blank 50 GiB data disk; StorageProfile picks RWX + Block</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cdi.kubevirt.io/v1beta1</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataVolume</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">oracle-data</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="nt">blank</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">               </span><span class="c1"># or http: {url: ...}, registry: {url: docker://...}, pvc: {name, namespace}, upload: {}</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="nt">storage</span><span class="p">:</span><span class="w">                  </span><span class="c1"># use 'storage' (profile-aware), not 'pvc'</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="nt">storageClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocs-storagecluster-ceph-rbd-virtualization</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> requests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> storage</span><span class="p">:</span><span class="w"> </span><span class="nv">50Gi</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">Worked example: Filesystem overhead</p>
@@ -2934,26 +3112,26 @@
 </tbody>
 </table>
 <p><strong>Disk bus:</strong> <code>virtio</code> (fastest, <code>/dev/vdX</code>, one PCIe slot each), <code>scsi</code> (virtio-scsi, <code>/dev/sdX</code>, hot-pluggable, many disks), <code>sata</code> (Windows before drivers are installed).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>virtctl<span class="w"> </span>image-upload<span class="w"> </span>dv<span class="w"> </span>win2022-iso<span class="w"> </span>--size<span class="o">=</span>7Gi<span class="w"> </span>--image-path<span class="o">=</span>./win2022.iso<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w"> </span>--insecure
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>virtctl<span class="w"> </span>addvolume<span class="w"> </span>app01<span class="w"> </span>--volume-name<span class="o">=</span>oracle-data<span class="w"> </span>--persist<span class="w">     </span><span class="c1"># hot-plug (scsi bus)</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>virtctl<span class="w"> </span>removevolume<span class="w"> </span>app01<span class="w"> </span>--volume-name<span class="o">=</span>oracle-data
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>oc<span class="w"> </span>get<span class="w"> </span>dv,pvc<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w">                                      </span><span class="c1"># DV phase Succeeded, 100.0%</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>oc<span class="w"> </span>get<span class="w"> </span>storageprofile<span class="w"> </span>ocs-storagecluster-ceph-rbd-virtualization<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w">   </span><span class="c1"># status.claimPropertySets</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>oc<span class="w"> </span>get<span class="w"> </span>sc<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,VIRT-DEFAULT:<span class="s1">'.metadata.annotations.storageclass\.kubevirt\.io/is-default-virt-class'</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>virtctl<span class="w"> </span>vmexport<span class="w"> </span>download<span class="w"> </span>...<span class="w">                                    </span><span class="c1"># export a disk (VirtualMachineExport)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>virtctl<span class="w"> </span>image-upload<span class="w"> </span>dv<span class="w"> </span>win2022-iso<span class="w"> </span>--size<span class="o">=</span>7Gi<span class="w"> </span>--image-path<span class="o">=</span>./win2022.iso<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w"> </span>--insecure
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>virtctl<span class="w"> </span>addvolume<span class="w"> </span>app01<span class="w"> </span>--volume-name<span class="o">=</span>oracle-data<span class="w"> </span>--persist<span class="w">     </span><span class="c1"># hot-plug (scsi bus)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>virtctl<span class="w"> </span>removevolume<span class="w"> </span>app01<span class="w"> </span>--volume-name<span class="o">=</span>oracle-data
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>oc<span class="w"> </span>get<span class="w"> </span>dv,pvc<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w">                                      </span><span class="c1"># DV phase Succeeded, 100.0%</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>oc<span class="w"> </span>get<span class="w"> </span>storageprofile<span class="w"> </span>ocs-storagecluster-ceph-rbd-virtualization<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w">   </span><span class="c1"># status.claimPropertySets</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>oc<span class="w"> </span>get<span class="w"> </span>sc<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,VIRT-DEFAULT:<span class="s1">'.metadata.annotations.storageclass\.kubevirt\.io/is-default-virt-class'</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>virtctl<span class="w"> </span>vmexport<span class="w"> </span>download<span class="w"> </span>...<span class="w">                                    </span><span class="c1"># export a disk (VirtualMachineExport)</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">Snapshot and restore</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.kubevirt.io/v1beta1</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineSnapshot</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-before-patch</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">kubevirt.io</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">VirtualMachine</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nn">---</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.kubevirt.io/v1beta1</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineRestore</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-rollback</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">kubevirt.io</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">VirtualMachine</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">  </span><span class="nt">virtualMachineSnapshotName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app01-before-patch</span>
+<div class="highlight"><span class="filename">Snapshot and restore</span><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.kubevirt.io/v1beta1</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineSnapshot</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-before-patch</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">kubevirt.io</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">VirtualMachine</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nn">---</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.kubevirt.io/v1beta1</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineRestore</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-rollback</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">kubevirt.io</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">VirtualMachine</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">  </span><span class="nt">virtualMachineSnapshotName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app01-before-patch</span>
 </code></pre></div>
 <p>Inside the guest, a new disk is still raw: <code>lsblk</code>, <code>mkfs.xfs /dev/vdb</code>, mount by <strong>UUID</strong> in <code>/etc/fstab</code>. Windows needs the virtio drivers (the <code>virtio-win</code> container disk) before virtio disks appear.</p>
 <div class="admonition failure">
@@ -2980,34 +3158,34 @@
 <li>When the remainder is small, the source <strong>pauses</strong> (milliseconds to a second), sends the last pages and CPU state.</li>
 <li>Target <strong>resumes</strong>; the source pod exits; VMI status shows the new node. Pod-network IPs change (masquerade); UDN Layer2 and localnet IPs stay.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubevirt.io/v1</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineInstanceMigration</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-mig-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="nt">vmiName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app01</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nn">---</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migrations.kubevirt.io/v1alpha1</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MigrationPolicy</span><span class="w">                     </span><span class="c1"># cluster-scoped, overrides HCO defaults for matching VMs</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">busy-databases</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">  </span><span class="nt">allowAutoConverge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                 </span><span class="c1"># throttle vCPUs if dirty rate is too high</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">  </span><span class="nt">allowPostCopy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">  </span><span class="nt">bandwidthPerMigration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1Gi</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">  </span><span class="nt">completionTimeoutPerGiB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">  </span><span class="nt">selectors</span><span class="p">:</span>
-<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="w">    </span><span class="nt">namespaceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> workload</span><span class="p">:</span><span class="w"> </span><span class="nv">databases</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="w">    </span><span class="nt">virtualMachineInstanceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kubevirt.io/environment</span><span class="p">:</span><span class="w"> </span><span class="nv">production</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubevirt.io/v1</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachineInstanceMigration</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">app01-mig-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">vmiName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app01</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nn">---</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migrations.kubevirt.io/v1alpha1</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MigrationPolicy</span><span class="w">                     </span><span class="c1"># cluster-scoped, overrides HCO defaults for matching VMs</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">busy-databases</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">  </span><span class="nt">allowAutoConverge</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                 </span><span class="c1"># throttle vCPUs if dirty rate is too high</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">  </span><span class="nt">allowPostCopy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">  </span><span class="nt">bandwidthPerMigration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1Gi</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">  </span><span class="nt">completionTimeoutPerGiB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">  </span><span class="nt">selectors</span><span class="p">:</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="nt">namespaceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> workload</span><span class="p">:</span><span class="w"> </span><span class="nv">databases</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="nt">virtualMachineInstanceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kubevirt.io/environment</span><span class="p">:</span><span class="w"> </span><span class="nv">production</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">Cluster defaults live in the HyperConverged CR</span><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">liveMigrationConfig</span><span class="p">:</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">parallelMigrationsPerCluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">        </span><span class="c1"># default 5</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">parallelOutboundMigrationsPerNode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">   </span><span class="c1"># default 2</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="nt">bandwidthPerMigration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">               </span><span class="c1"># default 0 = unlimited</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">progressTimeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">150</span><span class="w">                   </span><span class="c1"># seconds without progress, default 150</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="nt">completionTimeoutPerGiB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">150</span><span class="w">           </span><span class="c1"># recent default; older docs show 800</span>
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="nt">allowPostCopy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migration-net</span><span class="w">                 </span><span class="c1"># optional dedicated NAD in openshift-cnv</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span><span class="nt">evictionStrategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LiveMigrate</span>
+<div class="highlight"><span class="filename">Cluster defaults live in the HyperConverged CR</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">liveMigrationConfig</span><span class="p">:</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="nt">parallelMigrationsPerCluster</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">        </span><span class="c1"># default 5</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="nt">parallelOutboundMigrationsPerNode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">   </span><span class="c1"># default 2</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="nt">bandwidthPerMigration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">               </span><span class="c1"># default 0 = unlimited</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="nt">progressTimeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">150</span><span class="w">                   </span><span class="c1"># seconds without progress, default 150</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">    </span><span class="nt">completionTimeoutPerGiB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">150</span><span class="w">           </span><span class="c1"># recent default; older docs show 800</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span><span class="nt">allowPostCopy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migration-net</span><span class="w">                 </span><span class="c1"># optional dedicated NAD in openshift-cnv</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">  </span><span class="nt">evictionStrategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LiveMigrate</span>
 </code></pre></div>
 <div class="admonition example">
 <p class="admonition-title">Worked example: will it converge? (real calculation)</p>
@@ -3018,12 +3196,12 @@
 <br />
 <figcaption>Pre-copy converges only when the dirty rate is well below the migration bandwidth.</figcaption>
 </figure>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>virtctl<span class="w"> </span>migrate<span class="w"> </span>app01<span class="w">                       </span><span class="c1"># creates a VMIM</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>oc<span class="w"> </span>get<span class="w"> </span>vmim<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w"> </span>-w<span class="w">                </span><span class="c1"># Pending → Scheduling → Scheduled → PreparingTarget → TargetReady → Running → Succeeded</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>app01<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.migrationState}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>virtctl<span class="w"> </span>migrate-cancel<span class="w"> </span>app01<span class="w">                </span><span class="c1"># or: oc delete vmim app01-mig-1</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>oc<span class="w"> </span>adm<span class="w"> </span>drain<span class="w"> </span>worker-3<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data<span class="w">   </span><span class="c1"># VMs live-migrate out</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>oc<span class="w"> </span>get<span class="w"> </span>migrationpolicy
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>virtctl<span class="w"> </span>migrate<span class="w"> </span>app01<span class="w">                       </span><span class="c1"># creates a VMIM</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>oc<span class="w"> </span>get<span class="w"> </span>vmim<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w"> </span>-w<span class="w">                </span><span class="c1"># Pending → Scheduling → Scheduled → PreparingTarget → TargetReady → Running → Succeeded</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>app01<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.migrationState}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>virtctl<span class="w"> </span>migrate-cancel<span class="w"> </span>app01<span class="w">                </span><span class="c1"># or: oc delete vmim app01-mig-1</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>oc<span class="w"> </span>adm<span class="w"> </span>drain<span class="w"> </span>worker-3<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data<span class="w">   </span><span class="c1"># VMs live-migrate out</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>oc<span class="w"> </span>get<span class="w"> </span>migrationpolicy
 </code></pre></div>
 <p><strong>Blockers:</strong> an RWO disk, a <code>bridge</code> binding on the pod network, host devices (GPU/SR-IOV passthrough without support), a CPU model the target lacks, or not enough free RAM on other nodes.</p>
 <h3 id="13-migrating-from-vsphere-rhv-and-openstack-with-mtv">13. Migrating from vSphere, RHV and OpenStack with MTV<a class="headerlink" href="#13-migrating-from-vsphere-rhv-and-openstack-with-mtv" title="Permanent link">&para;</a></h3>
@@ -3067,67 +3245,288 @@
 </tr>
 </tbody>
 </table>
-<div class="highlight"><span class="filename">MTV CRs (forklift.konveyor.io/v1beta1, in openshift-mtv)</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provider</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vsphere</span>
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vcenter.legacybank.local/sdk</span>
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">  </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-creds</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">  </span><span class="nt">settings</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> vddkInitImage</span><span class="p">:</span><span class="w"> </span><span class="nv">registry.legacybank.local/vddk</span><span class="p p-Indicator">:</span><span class="nv">8.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nn">---</span>
-<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
-<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkMap</span>
-<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
-<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
-<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"VLAN200-App"</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">multus</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vlan200</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"VM</span><span class="nv"> </span><span class="s">Network"</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">pod</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="nn">---</span>
-<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
-<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StorageMap</span>
-<a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-storage</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
-<a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
-<a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"DS-Gold-01"</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> storageClass</span><span class="p">:</span><span class="w"> </span><span class="nv">ocs-storagecluster-ceph-rbd-virtualization</span><span class="p p-Indicator">,</span><span class="nt"> accessMode</span><span class="p">:</span><span class="w"> </span><span class="nv">ReadWriteMany</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a><span class="nn">---</span>
-<a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
-<a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plan</span>
-<a id="__codelineno-16-36" name="__codelineno-16-36" href="#__codelineno-16-36"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-37" name="__codelineno-16-37" href="#__codelineno-16-37"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-16-38" name="__codelineno-16-38" href="#__codelineno-16-38"></a><span class="w">  </span><span class="nt">warm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<a id="__codelineno-16-39" name="__codelineno-16-39" href="#__codelineno-16-39"></a><span class="w">  </span><span class="nt">targetNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
-<a id="__codelineno-16-40" name="__codelineno-16-40" href="#__codelineno-16-40"></a><span class="w">  </span><span class="nt">preserveStaticIPs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<a id="__codelineno-16-41" name="__codelineno-16-41" href="#__codelineno-16-41"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
-<a id="__codelineno-16-42" name="__codelineno-16-42" href="#__codelineno-16-42"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-43" name="__codelineno-16-43" href="#__codelineno-16-43"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-44" name="__codelineno-16-44" href="#__codelineno-16-44"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
-<a id="__codelineno-16-45" name="__codelineno-16-45" href="#__codelineno-16-45"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-46" name="__codelineno-16-46" href="#__codelineno-16-46"></a><span class="w">    </span><span class="nt">storage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-storage</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-47" name="__codelineno-16-47" href="#__codelineno-16-47"></a><span class="w">  </span><span class="nt">vms</span><span class="p">:</span>
-<a id="__codelineno-16-48" name="__codelineno-16-48" href="#__codelineno-16-48"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle-db-01</span>
-<a id="__codelineno-16-49" name="__codelineno-16-49" href="#__codelineno-16-49"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app-srv-07</span>
-<a id="__codelineno-16-50" name="__codelineno-16-50" href="#__codelineno-16-50"></a><span class="nn">---</span>
-<a id="__codelineno-16-51" name="__codelineno-16-51" href="#__codelineno-16-51"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
-<a id="__codelineno-16-52" name="__codelineno-16-52" href="#__codelineno-16-52"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Migration</span>
-<a id="__codelineno-16-53" name="__codelineno-16-53" href="#__codelineno-16-53"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1-run</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-54" name="__codelineno-16-54" href="#__codelineno-16-54"></a><span class="nt">spec</span><span class="p">:</span>
-<a id="__codelineno-16-55" name="__codelineno-16-55" href="#__codelineno-16-55"></a><span class="w">  </span><span class="nt">plan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
-<a id="__codelineno-16-56" name="__codelineno-16-56" href="#__codelineno-16-56"></a><span class="w">  </span><span class="nt">cutover</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-20T01:00:00+05:30"</span><span class="w">     </span><span class="c1"># warm: precopy until this time</span>
+<div class="highlight"><span class="filename">MTV CRs (forklift.konveyor.io/v1beta1, in openshift-mtv)</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Provider</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vsphere</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vcenter.legacybank.local/sdk</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">  </span><span class="nt">secret</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-creds</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">  </span><span class="nt">settings</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> vddkInitImage</span><span class="p">:</span><span class="w"> </span><span class="nv">registry.legacybank.local/vddk</span><span class="p p-Indicator">:</span><span class="nv">8.0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="nn">---</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkMap</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"VLAN200-App"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">multus</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vlan200</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"VM</span><span class="nv"> </span><span class="s">Network"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">pod</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a><span class="nn">---</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StorageMap</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-storage</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
+<a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">"DS-Gold-01"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> storageClass</span><span class="p">:</span><span class="w"> </span><span class="nv">ocs-storagecluster-ceph-rbd-virtualization</span><span class="p p-Indicator">,</span><span class="nt"> accessMode</span><span class="p">:</span><span class="w"> </span><span class="nv">ReadWriteMany</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a><span class="nn">---</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Plan</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a><span class="w">  </span><span class="nt">warm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a><span class="w">  </span><span class="nt">targetNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank</span>
+<a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a><span class="w">  </span><span class="nt">preserveStaticIPs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span>
+<a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">vcenter-prod</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a><span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">host</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a><span class="w">  </span><span class="nt">map</span><span class="p">:</span>
+<a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-net</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a><span class="w">    </span><span class="nt">storage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">prod-storage</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a><span class="w">  </span><span class="nt">vms</span><span class="p">:</span>
+<a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle-db-01</span>
+<a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app-srv-07</span>
+<a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a><span class="nn">---</span>
+<a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Migration</span>
+<a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1-run</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a><span class="w">  </span><span class="nt">plan</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">wave-1</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a><span class="w">  </span><span class="nt">cutover</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-12-20T01:00:00+05:30"</span><span class="w">     </span><span class="c1"># warm: precopy until this time</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>oc<span class="w"> </span>get<span class="w"> </span>provider,networkmap,storagemap,plan,migration<span class="w"> </span>-n<span class="w"> </span>openshift-mtv
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>oc<span class="w"> </span>get<span class="w"> </span>plan<span class="w"> </span>wave-1<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w">   </span><span class="c1"># Ready / Executing / Succeeded</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w">                    </span><span class="c1"># importer / virt-v2v pods while each VM copies</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>oc<span class="w"> </span>get<span class="w"> </span>provider,networkmap,storagemap,plan,migration<span class="w"> </span>-n<span class="w"> </span>openshift-mtv
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>oc<span class="w"> </span>get<span class="w"> </span>plan<span class="w"> </span>wave-1<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w">   </span><span class="c1"># Ready / Executing / Succeeded</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>legacybank<span class="w">                    </span><span class="c1"># importer / virt-v2v pods while each VM copies</span>
 </code></pre></div>
+<p><strong>Plan options worth knowing</strong> (from the console's <em>Other settings</em> and the Plan spec):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provider type</strong></td>
+<td><code>vsphere</code>, <code>ovirt</code> (RHV), <code>openstack</code>, <code>ova</code> (an NFS share of OVA files, <code>url: nfs://server/export</code>), <code>openshift</code> (another cluster)</td>
+</tr>
+<tr>
+<td><strong>Transfer network</strong></td>
+<td>A NAD used for disk copy traffic, so imports don't saturate the pod network</td>
+</tr>
+<tr>
+<td><strong>Preserve static IPs</strong></td>
+<td>Keeps guest static IPs (vSphere); pair with a localnet/bridge network</td>
+</tr>
+<tr>
+<td><strong>Root device</strong></td>
+<td>Which disk or partition holds the root FS when a VM has several</td>
+</tr>
+<tr>
+<td><strong>Disk decryption passphrases</strong></td>
+<td>LUKS keys so virt-v2v can open encrypted guest disks</td>
+</tr>
+<tr>
+<td><strong>Hooks</strong> (<code>PreHook</code> / <code>PostHook</code>)</td>
+<td>Run an Ansible playbook in a <code>Hook</code> CR before or after a VM migrates (stop the app, fix configs)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">forklift.konveyor.io/v1beta1</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hook</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">quiesce-app</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-mtv</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quay.io/kubev2v/hook-runner</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">  </span><span class="nt">playbook</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;base64 of an Ansible playbook&gt;</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="c1"># in the Plan: vms: [{ name: app-srv-07, hooks: [{ hook: {name: quiesce-app, namespace: openshift-mtv}, step: PreHook }] }]</span>
+</code></pre></div>
+<div class="admonition failure">
+<p class="admonition-title">Drawback</p>
+<p>The VMs have landed. Now they must be placed sensibly, survive node failures and upgrades, and be backed up, which vCenter used to do for the bank.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">What came next</p>
+<p>Part 6: Kubernetes-native day-2 operations for VMs.</p>
+</div>
+<h2 class="part" id="part-6-running-vms-in-production">Part 6 — Running VMs in production<a class="headerlink" href="#part-6-running-vms-in-production" title="Permanent link">&para;</a></h2>
+<h3 id="14-scheduling-where-a-vm-may-run">14. Scheduling: where a VM may run<a class="headerlink" href="#14-scheduling-where-a-vm-may-run" title="Permanent link">&para;</a></h3>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>The Oracle VM needs fast CPUs; the two database replicas must not share a node; the PCI-scoped VMs need their own nodes. The VM spec uses the same scheduler fields as a pod.</p>
+</div>
+<figure>
+  <img alt="Four panels: nodeSelector restricts a VM to labelled nodes; preferred node affinity favours them; VM anti-affinity spreads replicas; a taint keeps other VMs off a node unless they tolerate it" src="../img/vm-scheduling.svg" width="720" />
+<br />
+<figcaption>Redrawn from Red Hat DO256 chapter 6. Hard rules (selector, required affinity) can leave a VM Pending; soft rules never block it.</figcaption>
+</figure>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">      </span><span class="nt">nodeSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> cpu</span><span class="p">:</span><span class="w"> </span><span class="nv">fast</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">      </span><span class="nt">affinity</span><span class="p">:</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">        </span><span class="nt">podAntiAffinity</span><span class="p">:</span><span class="w">                       </span><span class="c1"># VMs are pods, so pod (anti-)affinity applies</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">          </span><span class="nt">requiredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">labelSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">oracle-db</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">      </span><span class="nt">tolerations</span><span class="p">:</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">type</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">Equal</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">pci</span><span class="p p-Indicator">,</span><span class="nt"> effect</span><span class="p">:</span><span class="w"> </span><span class="nv">NoSchedule</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">      </span><span class="nt">domain</span><span class="p">:</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> cores</span><span class="p">:</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nt"> dedicatedCpuPlacement</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">   </span><span class="c1"># pinned cores (needs CPU manager)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>oc<span class="w"> </span>label<span class="w"> </span>node<span class="w"> </span>worker-2<span class="w"> </span><span class="nv">cpu</span><span class="o">=</span>fast
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>oc<span class="w"> </span>adm<span class="w"> </span>taint<span class="w"> </span>node<span class="w"> </span>worker-5<span class="w"> </span><span class="nv">type</span><span class="o">=</span>pci:NoSchedule
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>-o<span class="w"> </span>wide<span class="w">                                 </span><span class="c1"># NODENAME column</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>oc<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>virt-launcher-oracle-db-...<span class="w">        </span><span class="c1"># "0/6 nodes are available: ..." explains Pending</span>
+</code></pre></div>
+<p><strong>Rebalancing:</strong> the scheduler only places a VM once. The <strong>Kube Descheduler Operator</strong> with the <code>KubeVirtRelieveAndMigrate</code> profile evicts VMs from overloaded nodes, and eviction means <em>live migration</em> when <code>evictionStrategy: LiveMigrate</code>. Match its <code>evictionLimits</code> to the HCO migration limits (e.g. node 2, total 5). Opt a VM out with the annotation <code>descheduler.alpha.kubernetes.io/prefer-no-eviction</code> on <code>spec.template.metadata</code> [12].</p>
+<h3 id="15-high-availability-maintenance-upgrades-and-node-failure">15. High availability: maintenance, upgrades and node failure<a class="headerlink" href="#15-high-availability-maintenance-upgrades-and-node-failure" title="Permanent link">&para;</a></h3>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>vSphere HA restarted VMs after a host died, and maintenance mode emptied a host. OpenShift has the same pieces, spread over a few objects.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Knob</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec.runStrategy</code> (VM)</td>
+<td><code>Always</code>, <code>RerunOnFailure</code>, <code>Manual</code>, <code>Halted</code></td>
+<td>Whether the VM is restarted (on another node) after it stops or its node is lost. <code>RerunOnFailure</code> restarts only after a failure, not after a guest shutdown</td>
+</tr>
+<tr>
+<td><code>evictionStrategy</code> (VM or HCO default)</td>
+<td><code>LiveMigrate</code> (default, multi-node), <code>LiveMigrateIfPossible</code>, <code>None</code> (default on SNO), <code>External</code></td>
+<td>What a drain does: migrate, migrate-or-shut-down, shut down, or let an external controller decide. <code>LiveMigrate</code> on a non-migratable VM <strong>blocks</strong> the drain and upgrades [13]</td>
+</tr>
+<tr>
+<td><code>NodeMaintenance</code> CR (Node Maintenance Operator)</td>
+<td><code>spec.nodeName</code>, <code>reason</code></td>
+<td>Cordon + drain declaratively; delete the CR to uncordon</td>
+</tr>
+<tr>
+<td><code>workloadUpdateStrategy</code> (HCO)</td>
+<td><code>LiveMigrate</code>, <code>Evict</code>; batch size and interval</td>
+<td>How running VMs pick up a new virt-launcher after an operator upgrade</td>
+</tr>
+<tr>
+<td><code>NodeHealthCheck</code> + remediation</td>
+<td>Self Node Remediation, Fence Agents Remediation</td>
+<td>Detects a dead node and fences it so its VMs can safely restart elsewhere</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nodemaintenance.medik8s.io/v1beta1</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeMaintenance</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">worker-3-bios</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nt">spec</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> nodeName</span><span class="p">:</span><span class="w"> </span><span class="nv">worker-3</span><span class="p p-Indicator">,</span><span class="nt"> reason</span><span class="p">:</span><span class="w"> </span><span class="s">"BIOS</span><span class="nv"> </span><span class="s">update"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="nn">---</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">remediation.medik8s.io/v1alpha1</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodeHealthCheck</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">workers</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">  </span><span class="nt">selector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchExpressions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">node-role.kubernetes.io/worker</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">Exists</span><span class="w"> </span><span class="p p-Indicator">}]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">  </span><span class="nt">minHealthy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">51%</span><span class="w">                     </span><span class="c1"># don't remediate if half the cluster looks sick</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">  </span><span class="nt">unhealthyConditions</span><span class="p">:</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Ready</span><span class="p p-Indicator">,</span><span class="nt"> status</span><span class="p">:</span><span class="w"> </span><span class="s">"False"</span><span class="p p-Indicator">,</span><span class="nt"> duration</span><span class="p">:</span><span class="w"> </span><span class="nv">300s</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Ready</span><span class="p p-Indicator">,</span><span class="nt"> status</span><span class="p">:</span><span class="w"> </span><span class="nv">Unknown</span><span class="p p-Indicator">,</span><span class="nt"> duration</span><span class="p">:</span><span class="w"> </span><span class="nv">300s</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w">  </span><span class="nt">remediationTemplate</span><span class="p">:</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">    </span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">self-node-remediation.medik8s.io/v1alpha1</span>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SelfNodeRemediationTemplate</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">self-node-remediation-automatic-strategy-template</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">    </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openshift-workload-availability</span>
+</code></pre></div>
+<p><strong>Why a VM does not instantly restart when its node dies:</strong> the cluster cannot tell "node dead" from "node cut off but still writing to the disk". Starting a second copy of the VM on the same RWX disk would corrupt it. So the old virt-launcher pod stays <code>Terminating</code> until the node is <strong>fenced</strong> (rebooted or powered off) or an admin confirms it:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["worker-3 stops responding"] --&gt; B["Node NotReady after the grace period; VMI stays on worker-3"]
+    B --&gt; C{"NodeHealthCheck installed?"}
+    C -- yes --&gt; D["Unhealthy for 300 s → remediation reboots / fences the node"]
+    C -- no --&gt; E["Admin confirms node is off: oc adm drain --force --disable-eviction, oc delete node"]
+    D --&gt; F["Old virt-launcher pods deleted"]
+    E --&gt; F
+    F --&gt; G{"runStrategy Always or RerunOnFailure?"}
+    G -- yes --&gt; H["&lt;span style='color:#fff'&gt;New VMI scheduled on a healthy node, boots from the same PVC&lt;/span&gt;"]
+    G -- "no (Manual / Halted)" --&gt; I["VM stays stopped until someone starts it"]
+    style H fill:#3c5ac8</code></pre>
+<div class="admonition example">
+<p class="admonition-title">Worked example: downtime of a node failure</p>
+<p>With NodeHealthCheck: Ready=Unknown is detected after the node-monitor grace period (tens of seconds), NHC waits its <code>duration</code> of <strong>300 s</strong>, Self Node Remediation reboots the node (a few minutes, depends on hardware), then the VM boots elsewhere (~1 min for RHEL). Total is roughly <code>≈ 0.5 + 5 + 2–3 + 1 ≈ 9 min</code>. That is a <em>restart</em>, not a live migration: the guest loses its memory. Applications that need less must run two VMs behind a Service (like the course's <code>web1</code>/<code>web2</code> exercise), with anti-affinity. These timings are rough estimates from defaults, not measured.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>oc<span class="w"> </span>get<span class="w"> </span>vm<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,RUN:.spec.runStrategy,EVICT:.spec.template.spec.evictionStrategy
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>oc<span class="w"> </span>get<span class="w"> </span>vmi<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{.metadata.name}{" "}{.status.conditions[?(@.type=="LiveMigratable")].status}{"\n"}{end}'</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>oc<span class="w"> </span>get<span class="w"> </span>nodemaintenance<span class="w"> </span><span class="p">;</span><span class="w"> </span>oc<span class="w"> </span>get<span class="w"> </span>nhc<span class="w"> </span><span class="p">;</span><span class="w"> </span>oc<span class="w"> </span>get<span class="w"> </span>selfnoderemediation<span class="w"> </span>-A
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>oc<span class="w"> </span>adm<span class="w"> </span>drain<span class="w"> </span>worker-3<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data<span class="w"> </span>--force<span class="w"> </span>--grace-period<span class="o">=</span><span class="m">0</span><span class="w"> </span>--disable-eviction<span class="w">  </span><span class="c1"># only when the node is truly off</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>oc<span class="w"> </span>get<span class="w"> </span>hco<span class="w"> </span>-n<span class="w"> </span>openshift-cnv<span class="w"> </span>kubevirt-hyperconverged<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.workloadUpdateStrategy}'</span>
+</code></pre></div>
+<h3 id="16-backup-and-restore-with-oadp">16. Backup and restore with OADP<a class="headerlink" href="#16-backup-and-restore-with-oadp" title="Permanent link">&para;</a></h3>
+<div class="admonition question">
+<p class="admonition-title">Why needed?</p>
+<p>Snapshots live on the same Ceph cluster as the disks. If the cluster or the storage is lost, so are the snapshots. Backups must leave the cluster.</p>
+</div>
+<p><strong>OADP</strong> (OpenShift API for Data Protection) is Red Hat's packaging of <strong>Velero</strong>. For VMs, enable the <code>kubevirt</code> and <code>csi</code> plug-ins. Red Hat supports two methods for VMs: <strong>CSI snapshot backups</strong>, and <strong>CSI snapshots with the Data Mover</strong>, which copies the snapshot contents to object storage. File-system backup alone is not supported for VMs [14].</p>
+<figure>
+  <img alt="Backup flow: Velero saves Kubernetes objects to object storage, CSI snapshots each VM PVC, the Data Mover reads the snapshot and uploads it" src="../img/oadp-backup.svg" width="720" />
+<br />
+<figcaption>Adapted from Red Hat DO256 chapter 4 (OADP backup and restore figures). With <code>snapshotMoveData: true</code> the data survives the loss of the cluster's storage.</figcaption>
+</figure>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oadp.openshift.io/v1alpha1</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DataProtectionApplication</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">dpa</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-adp</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="nt">configuration</span><span class="p">:</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">    </span><span class="nt">velero</span><span class="p">:</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">      </span><span class="nt">defaultPlugins</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">openshift</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">aws</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">kubevirt</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">csi</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># aws = any S3-compatible store</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">    </span><span class="nt">nodeAgent</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enable</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> uploaderType</span><span class="p">:</span><span class="w"> </span><span class="nv">kopia</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">    </span><span class="c1"># Data Mover workers</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">  </span><span class="nt">backupLocations</span><span class="p">:</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">velero</span><span class="p">:</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">      </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="w">      </span><span class="nt">objectStorage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> bucket</span><span class="p">:</span><span class="w"> </span><span class="nv">vm-backups</span><span class="p p-Indicator">,</span><span class="nt"> prefix</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> region</span><span class="p">:</span><span class="w"> </span><span class="nv">us-east-1</span><span class="p p-Indicator">,</span><span class="nt"> s3ForcePathStyle</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span><span class="p p-Indicator">,</span><span class="nt"> s3Url</span><span class="p">:</span><span class="w"> </span><span class="nv">https</span><span class="p p-Indicator">:</span><span class="nv">//s3.legacybank.local</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">      </span><span class="nt">credential</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">cloud-credentials</span><span class="p p-Indicator">,</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">cloud</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="nn">---</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">velero.io/v1</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Schedule</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">legacybank-nightly</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-adp</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a><span class="w">  </span><span class="nt">schedule</span><span class="p">:</span><span class="w"> </span><span class="s">"0</span><span class="nv"> </span><span class="s">1</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*"</span><span class="w">                 </span><span class="c1"># 01:00 every night</span>
+<a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a><span class="w">    </span><span class="nt">includedNamespaces</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">legacybank</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a><span class="w">    </span><span class="nt">snapshotMoveData</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">              </span><span class="c1"># Data Mover: copy snapshot data off-cluster</span>
+<a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a><span class="w">    </span><span class="nt">ttl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">720h0m0s</span><span class="w">                       </span><span class="c1"># keep 30 days</span>
+<a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a><span class="nn">---</span>
+<a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">velero.io/v1</span>
+<a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Restore</span>
+<a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a><span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">restore-oracle</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">openshift-adp</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a><span class="nt">spec</span><span class="p">:</span>
+<a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a><span class="w">  </span><span class="nt">backupName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">legacybank-nightly-20261210010000</span>
+<a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a><span class="w">  </span><span class="nt">includedNamespaces</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">legacybank</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a><span class="w">  </span><span class="nt">labelSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">oracle-db</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<a id="__codelineno-25-34" name="__codelineno-25-34" href="#__codelineno-25-34"></a><span class="w">  </span><span class="nt">restorePVs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">Worked example: nightly backup window</p>
+<p>400 VMs × 60 GiB used ≈ 24 TiB. A first full Data Mover copy at an effective 4 Gb/s: <code>24 × 1,100 GB × 8 ÷ 4 Gb/s ≈ 52,800 s ≈ 15 h</code>, too long for one night, so seed it over a weekend. Kopia then uploads only changed chunks: at 3 % daily change, <code>0.03 × 26,400 GB ≈ 790 GB</code>, about <code>790 × 8 ÷ 4 ≈ 1,580 s ≈ 26 min</code>. Estimates; the real rate depends on Ceph, the network and Kopia's deduplication.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>oc<span class="w"> </span>get<span class="w"> </span>dpa<span class="w"> </span>-n<span class="w"> </span>openshift-adp<span class="w"> </span><span class="p">;</span><span class="w"> </span>oc<span class="w"> </span>get<span class="w"> </span>backupstoragelocations<span class="w"> </span>-n<span class="w"> </span>openshift-adp<span class="w">   </span><span class="c1"># Phase: Available</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>oc<span class="w"> </span>get<span class="w"> </span>backup,schedule,restore<span class="w"> </span>-n<span class="w"> </span>openshift-adp
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>oc<span class="w"> </span>get<span class="w"> </span>datauploads,datadownloads<span class="w"> </span>-n<span class="w"> </span>openshift-adp<span class="w">                              </span><span class="c1"># Data Mover progress</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>velero<span class="w"> </span>backup<span class="w"> </span>describe<span class="w"> </span>&lt;name&gt;<span class="w"> </span>--details<span class="w"> </span>-n<span class="w"> </span>openshift-adp<span class="w">                       </span><span class="c1"># if the velero CLI is installed</span>
+</code></pre></div>
+<p>Guest consistency: with the QEMU guest agent running, KubeVirt <strong>freezes</strong> guest file systems during the snapshot (fsfreeze), so backups are file-system consistent. Databases still want their own dump or hot-backup mode for application consistency.</p>
 <div class="admonition failure">
 <p class="admonition-title">Drawback</p>
 <p>VMs on OpenShift are still VMs: they boot slowly, patch like servers and cannot scale out like pods. The long-term path is to modernise the apps that can be containerised.</p>
@@ -3207,6 +3606,30 @@
 <td>Cold: long downtime; warm: vSphere/RHV only, CBT needed</td>
 <td>Cold for small/test, warm for big/critical</td>
 </tr>
+<tr>
+<td><code>RerunOnFailure</code> + NHC</td>
+<td>Automatic restart after node loss</td>
+<td>Minutes of downtime; memory lost</td>
+<td>Single-instance VMs</td>
+</tr>
+<tr>
+<td>Two VMs + Service + anti-affinity</td>
+<td>Survives a node loss with no outage</td>
+<td>Double resources; app must support it</td>
+<td>Stateless or replicated apps</td>
+</tr>
+<tr>
+<td>OADP CSI snapshot only</td>
+<td>Fast, cheap</td>
+<td>Lost with the storage cluster</td>
+<td>Quick rollback points</td>
+</tr>
+<tr>
+<td>OADP + Data Mover</td>
+<td>Off-cluster copy, DR</td>
+<td>Slower, needs object storage</td>
+<td>Real backups and DR</td>
+</tr>
 </tbody>
 </table>
 <h2 id="interview-questions">Interview questions<a class="headerlink" href="#interview-questions" title="Permanent link">&para;</a></h2>
@@ -3246,6 +3669,10 @@
 <summary>Q9. Linux bridge vs OVN localnet vs SR-IOV for a secondary NIC?</summary>
 <p><strong>Linux bridge:</strong> simplest, supports VLAN trunks into the guest, no NetworkPolicy. <strong>Localnet:</strong> goes through OVN, so MultiNetworkPolicy (ipBlock) works and Red Hat recommends it for the underlay; no trunk into the guest. <strong>SR-IOV:</strong> a NIC virtual function passed to the VM for near line-rate and low latency (telco, NFV), but needs SR-IOV NICs and the SR-IOV operator, and limits live migration and hot-unplug.</p>
 </details>
+<details class="question">
+<summary>Q10. A worker running a single-instance VM loses power. What happens, and how do you make recovery faster or unnecessary?</summary>
+<p>The node goes NotReady, but the VM's pod is not deleted, because the cluster can't prove the node stopped writing to the shared disk. Starting a second copy on the same RWX PVC could corrupt it. Without remediation an admin must confirm the node is down (<code>oc adm drain --force --disable-eviction</code>, <code>oc delete node</code>). With <strong>NodeHealthCheck + Self Node Remediation</strong> (or fence agents), the node is fenced after the <code>duration</code> (300 s by default in the example) and the VM, if its <code>runStrategy</code> is <code>Always</code> or <code>RerunOnFailure</code>, boots on another node: roughly 5–10 minutes in total, with RAM state lost. To avoid an outage, run two VMs with anti-affinity behind a Service or load balancer. Live migration doesn't help here: it needs the source node alive.</p>
+</details>
 <h2 id="further-learning">Further learning<a class="headerlink" href="#further-learning" title="Permanent link">&para;</a></h2>
 <p><a class="video-card" href="https://www.youtube.com/watch?v=_z5Pjyl0Dq4">
   <img src="https://img.youtube.com/vi/_z5Pjyl0Dq4/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
@@ -3277,6 +3704,10 @@
 <li>Red Hat, <em>Migration Toolkit for Virtualization 2.8</em>, "Migrating virtual machines from the command line" (Provider, NetworkMap, StorageMap, Plan, Migration). <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/2.8/html/installing_and_using_the_migration_toolkit_for_virtualization/migrating-virtual-machines-from-the-command-line_mtv">docs.redhat.com</a></li>
 <li>Clark et al., "Live Migration of Virtual Machines", NSDI 2005 (the pre-copy algorithm). <a href="https://www.usenix.org/conference/nsdi-05/live-migration-virtual-machines">usenix.org</a></li>
 <li>Brendan Gregg, "AWS EC2 Virtualization 2017: Introducing Nitro" (Xen to Nitro history). <a href="https://www.brendangregg.com/blog/2017-11-29/aws-ec2-virtualization-2017.html">brendangregg.com</a></li>
+<li>OpenShift documentation source, "Control which VMs the descheduler evicts" (<code>KubeVirtRelieveAndMigrate</code>, <code>evictionLimits</code>, <code>prefer-no-eviction</code>). <a href="https://github.com/openshift/openshift-docs/blob/main/modules/virt-configuring-descheduler-evictions.adoc">github.com/openshift/openshift-docs</a></li>
+<li>Red Hat, <em>OpenShift Container Platform 4.21 Virtualization</em>, "Configure eviction and run strategies". <a href="https://docs.redhat.com/ko/documentation/openshift_container_platform/4.21/html/virtualization/virt-eviction-strategies">docs.redhat.com</a></li>
+<li>OpenShift documentation source, "Install and configure OADP with OpenShift Virtualization" (supported methods: CSI, CSI with Data Mover) and "DataProtectionApplication CR examples by storage provider". <a href="https://github.com/openshift/openshift-docs/blob/main/modules/install-and-configure-oadp-kubevirt.adoc">github.com/openshift/openshift-docs</a></li>
+<li>Red Hat Training, <em>DO256: Red Hat OpenShift Virtualization Administration II</em> (OpenShift 4.18), chapters 3 to 7 (MTV, OADP, templates and instance types, scheduling, high availability). Course material; figures here are redrawn.</li>
 </ol>
   </div>
 
@@ -3384,6 +3815,8 @@
         <script src="../../../javascripts/toc.js"></script>
       
         <script src="../../../javascripts/video-row.js"></script>
+      
+        <script src="../../../javascripts/zoom.js"></script>
       
     
   </body>

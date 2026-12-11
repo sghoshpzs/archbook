@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-11T06:04:48.160676</dc:date>
+    <dc:date>2026-12-11T09:57:55.232837</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -42,7 +42,7 @@ L 14.004 185.206269
 Q 14.004 192.000618 20.808 192.000618 
 L 20.808 192.000618 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 251.388 373.183256 
@@ -56,7 +56,7 @@ L 244.584 366.388907
 Q 244.584 373.183256 251.388 373.183256 
 L 251.388 373.183256 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 376.128 361.859341 
@@ -70,7 +70,7 @@ L 369.324 355.064992
 Q 369.324 361.859341 376.128 361.859341 
 L 376.128 361.859341 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: none; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: none; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 128.16 101.409299 
@@ -83,7 +83,7 @@ Q 123.624 62.15306 123.624 66.682626
 L 123.624 96.879733 
 Q 123.624 101.409299 128.16 101.409299 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 29.88 101.409299 
@@ -96,7 +96,7 @@ Q 25.344 62.15306 25.344 66.682626
 L 25.344 96.879733 
 Q 25.344 101.409299 29.88 101.409299 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 128.16 176.902065 
@@ -109,7 +109,7 @@ Q 123.624 130.09655 123.624 134.626116
 L 123.624 172.372499 
 Q 123.624 176.902065 128.16 176.902065 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 29.88 176.902065 
@@ -122,7 +122,7 @@ Q 25.344 130.09655 25.344 134.626116
 L 25.344 172.372499 
 Q 25.344 176.902065 29.88 176.902065 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 260.46 101.409299 
@@ -135,7 +135,7 @@ Q 255.924 62.15306 255.924 66.682626
 L 255.924 96.879733 
 Q 255.924 101.409299 260.46 101.409299 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 260.46 169.352788 
@@ -148,7 +148,7 @@ Q 255.924 118.772635 255.924 123.302201
 L 255.924 164.823222 
 Q 255.924 169.352788 260.46 169.352788 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 385.2 133.493724 
@@ -161,7 +161,7 @@ Q 380.664 94.237486 380.664 98.767052
 L 380.664 128.964158 
 Q 380.664 133.493724 385.2 133.493724 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 385.2 186.33866 
@@ -174,7 +174,7 @@ Q 380.664 147.082422 380.664 151.611988
 L 380.664 181.809094 
 Q 380.664 186.33866 385.2 186.33866 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 385.2 259.944107 
@@ -187,7 +187,7 @@ Q 380.664 199.927358 380.664 204.456924
 L 380.664 255.414541 
 Q 380.664 259.944107 385.2 259.944107 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #fbe8d4; stroke: #d9822b; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #fbe8d4; stroke: #d9822b; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 385.2 350.535426 
@@ -200,7 +200,7 @@ Q 380.664 288.631358 380.664 293.160924
 L 380.664 346.00586 
 Q 380.664 350.535426 385.2 350.535426 
 z
-" clip-path="url(#pd00e5c006c)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p55264e1e7b)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #7a7a7a" x="21.564" y="47.054507" transform="rotate(-0 21.564 47.054507)">Cluster services (openshift-cnv)</text>
@@ -376,7 +376,7 @@ L 303.62 111.564906
   </g>
  </g>
  <defs>
-  <clipPath id="pd00e5c006c">
+  <clipPath id="p55264e1e7b">
    <rect x="7.2" y="25.161605" width="585.9" height="354.816"/>
   </clipPath>
  </defs>
