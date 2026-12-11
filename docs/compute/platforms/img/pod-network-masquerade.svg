@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="610.838062pt" height="258.336pt" viewBox="0 0 610.838062 258.336" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T06:04:48.315647</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.336 
+L 610.838062 258.336 
+L 610.838062 0 
+L 0 0 
+L 0 258.336 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 274.068 244.380849 
+L 579.492 244.380849 
+Q 586.296 244.380849 586.296 237.625698 
+L 586.296 24.463163 
+Q 586.296 17.708012 579.492 17.708012 
+L 274.068 17.708012 
+Q 267.264 17.708012 267.264 24.463163 
+L 267.264 237.625698 
+Q 267.264 244.380849 274.068 244.380849 
+L 274.068 244.380849 
+z
+" clip-path="url(#p79400d2616)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 18.54 86.760665 
+L 109.26 86.760665 
+Q 113.796 86.760665 113.796 82.257231 
+L 113.796 37.222892 
+Q 113.796 32.719458 109.26 32.719458 
+L 18.54 32.719458 
+Q 14.004 32.719458 14.004 37.222892 
+L 14.004 82.257231 
+Q 14.004 86.760665 18.54 86.760665 
+z
+" clip-path="url(#p79400d2616)" style="fill: #ebe2fa; stroke: #7b4fc9; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 139.5 86.760665 
+L 241.56 86.760665 
+Q 246.096 86.760665 246.096 82.257231 
+L 246.096 37.222892 
+Q 246.096 32.719458 241.56 32.719458 
+L 139.5 32.719458 
+Q 134.964 32.719458 134.964 37.222892 
+L 134.964 82.257231 
+Q 134.964 86.760665 139.5 86.760665 
+z
+" clip-path="url(#p79400d2616)" style="fill: #fbe8d4; stroke: #d9822b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 283.14 86.760665 
+L 366.3 86.760665 
+Q 370.836 86.760665 370.836 82.257231 
+L 370.836 52.234338 
+Q 370.836 47.730905 366.3 47.730905 
+L 283.14 47.730905 
+Q 278.604 47.730905 278.604 52.234338 
+L 278.604 82.257231 
+Q 278.604 86.760665 283.14 86.760665 
+z
+" clip-path="url(#p79400d2616)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 283.14 161.817895 
+L 366.3 161.817895 
+Q 370.836 161.817895 370.836 157.314462 
+L 370.836 112.280123 
+Q 370.836 107.776689 366.3 107.776689 
+L 283.14 107.776689 
+Q 278.604 107.776689 278.604 112.280123 
+L 278.604 157.314462 
+Q 278.604 161.817895 283.14 161.817895 
+z
+" clip-path="url(#p79400d2616)" style="fill: #f9dcd9; stroke: #c0392b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 392.76 161.817895 
+L 468.36 161.817895 
+Q 472.896 161.817895 472.896 157.314462 
+L 472.896 112.280123 
+Q 472.896 107.776689 468.36 107.776689 
+L 392.76 107.776689 
+Q 388.224 107.776689 388.224 112.280123 
+L 388.224 157.314462 
+Q 388.224 161.817895 392.76 161.817895 
+z
+" clip-path="url(#p79400d2616)" style="fill: #dfe6fb; stroke: #3c5ac8; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 491.04 214.357957 
+L 574.2 214.357957 
+Q 578.736 214.357957 578.736 209.854523 
+L 578.736 112.280123 
+Q 578.736 107.776689 574.2 107.776689 
+L 491.04 107.776689 
+Q 486.504 107.776689 486.504 112.280123 
+L 486.504 209.854523 
+Q 486.504 214.357957 491.04 214.357957 
+z
+" clip-path="url(#p79400d2616)" style="fill: #d8f1e2; stroke: #2f9e5b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(51.540469 51.275843)">client</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(34.225313 62.078304)">(other pod or</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(31.008516 72.880765)">via Route / LB)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(150.4575 51.276194)">Service demo-ssh</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(156.092344 62.077952)">172.30.14.7:22</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(146.121328 72.880413)">selector app=demo</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 115.041665 59.740062 
+Q 124.379983 59.740062 132.153053 59.740062 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 127.753053 57.540062 
+L 132.153053 59.740062 
+L 127.753053 61.940062 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #7a7a7a" x="274.824" y="32.719458" transform="rotate(-0 274.824 32.719458)">virt-launcher pod  (netns, pod IP 10.128.2.45 from OVN-K)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(301.063359 64.183148)">eth0 (pod)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(297.524531 74.984906)">10.128.2.45</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 247.295984 60.171604 
+Q 262.351433 63.493239 275.878393 66.477649 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 272.055703 63.381354 
+L 275.878393 66.477649 
+L 271.107743 67.678023 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(296.346797 126.333777)">nftables NAT</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(287.173828 137.135534)">DNAT → 10.0.2.2</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(293.802187 147.937292)">SNAT ← guest</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(395.585859 126.333777)">k6t-eth0 bridge</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(404.711719 137.135534)">10.0.2.1/24</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(415.117266 147.937292)">+ tap0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(512.204766 141.800643)">guest OS</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(502.335703 152.603104)">eth0 10.0.2.2</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(506.257734 163.405565)">(DHCP from</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(502.056562 174.208026)">virt-launcher)</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f1f1f" transform="translate(506.046797 185.009784)">gw 10.0.2.1</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 324.72 89.573629 
+Q 324.72 97.267175 324.72 104.960722 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 322.52 93.973629 
+L 324.72 89.573629 
+L 326.92 93.973629 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 326.92 100.560722 
+L 324.72 104.960722 
+L 322.52 100.560722 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 373.643221 134.797292 
+Q 379.528318 134.797292 385.413414 134.797292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 378.043221 136.997292 
+L 373.643221 134.797292 
+L 378.043221 132.597292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 381.013414 132.597292 
+L 385.413414 134.797292 
+L 381.013414 136.997292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 475.702298 134.797292 
+Q 479.697324 134.797292 483.692349 134.797292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 480.102298 136.997292 
+L 475.702298 134.797292 
+L 480.102298 132.597292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 479.292349 132.597292 
+L 483.692349 134.797292 
+L 479.292349 136.997292 
+" style="fill: none; stroke: #9a9a9a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(67.201875 156.81209)">Guest always sees 10.0.2.2; </text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(69.966563 167.61455)">the outside sees the pod IP.</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(74.504531 178.417011)">Pod IP changes on restart</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(64.970156 189.219472)">or migration: use the Service.</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #7a7a7a" transform="translate(47.706328 200.021933)">Service → pod via OVN load balancer.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p79400d2616">
+   <rect x="7.2" y="7.2" width="585.9" height="243.936"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -45,6 +45,8 @@ nav:
           - "What is System Design? Requirements, Quality Attributes & Trade-offs": fundamentals/thinking/what-is-system-design.md
   - "Pillar 1: Compute":
       - compute/index.md
+      - "3. Compute Platforms":
+          - "OpenShift Virtualization: VMs on Kubernetes with KubeVirt": compute/platforms/openshift-virtualization.md
   - "Pillar 2: Storage":
       - storage/index.md
       - "4. Files, Objects & Search":

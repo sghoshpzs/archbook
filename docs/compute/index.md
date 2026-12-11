@@ -5,8 +5,8 @@ kind: path
 
 <p class="lead">Where code runs and how it is split up: architecture styles, scaling, platforms and data processing.</p>
 
-<div class="path-progress"><div class="path-progress__bar" style="width:0%"></div></div>
-<p class="path-progress__label">0 of 12 posts written</p>
+<div class="path-progress"><div class="path-progress__bar" style="width:8%"></div></div>
+<p class="path-progress__label">1 of 13 posts written</p>
 
 
 ## 1. Application Architecture {#application-architecture}
@@ -38,6 +38,7 @@ The same code can run on a VM, in a container or as a function. Each changes cos
 <div class="post-item post-item--planned"><span class="post-item__title">Compute Options: Bare Metal, VMs, Containers &amp; Serverless</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">Containers &amp; Docker</span><span class="pill pill--planned">Planned</span></div>
 <div class="post-item post-item--planned"><span class="post-item__title">Kubernetes Architecture</span><span class="pill pill--planned">Planned</span></div>
+<a class="post-item" href="platforms/openshift-virtualization/"><span class="post-item__title">OpenShift Virtualization: VMs on Kubernetes with KubeVirt</span><span class="pill pill--deep">In-depth</span></a>
 </div>
 
 ## 4. Data Processing {#data-processing}

@@ -77,7 +77,8 @@ PATHS = [
              "topics": [
                  T("compute-options", "Compute Options: Bare Metal, VMs, Containers & Serverless", None, "Containers are light, but thousands need managing"),
                  T("containers", "Containers & Docker", None, "Need scheduling, healing and scaling across machines"),
-                 T("kubernetes", "Kubernetes Architecture"),
+                 T("kubernetes", "Kubernetes Architecture", None, "Legacy VMs still need a separate virtualization stack"),
+                 T("openshift-virtualization", "OpenShift Virtualization: VMs on Kubernetes with KubeVirt", "deep"),
              ]},
             {"key": "data-processing", "title": "Data Processing",
              "why": "Analytics, feeds and recommendations need data crunched in bulk or as it arrives.",
