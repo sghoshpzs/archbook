@@ -618,3 +618,11 @@ html.zoomable-open { overflow: hidden; }
   .md-code__button { width: 1.8rem; height: 1.8rem; }
   .md-typeset .post-item { padding: .7em .9em; }
 }
+
+/* Slide-in menu (phones and tablets): logo and site name centred at the top */
+@media screen and (max-width: 76.2344em) {
+  .md-nav--primary .md-nav__title[for="__drawer"] { display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: .3rem; height: auto; padding: 1rem .8rem .7rem; text-align: center; line-height: 1.3; }
+  .md-nav--primary .md-nav__title[for="__drawer"] .md-logo { position: static; display: block; margin: 0; padding: 0; }
+  .md-nav--primary .md-nav__title[for="__drawer"] .md-logo img { display: block; width: auto; height: 3rem; }
+}

@@ -10,7 +10,7 @@
  * BUILD_ID is replaced at build time by hooks/pwa.py, so every deploy gets fresh
  * caches and the old ones are deleted on activation.
  */
-var BUILD_ID = "72da4908fb0f";
+var BUILD_ID = "085e109f746d";
 var PAGES = "ab-pages-" + BUILD_ID;
 var ASSETS = "ab-assets-" + BUILD_ID;
 var SCOPE = self.registration.scope;              // e.g. https://host/archbook/
