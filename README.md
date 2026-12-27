@@ -57,6 +57,8 @@ Before you open the pull request, check that:
 - [ ] text and diagrams are your own, or their licence allows reuse and you credit the source
 - [ ] diagrams are readable in both light and dark mode
 
+By contributing, you agree that your text and figures are published under CC BY-NC 4.0 and your code under Apache 2.0 (see [License](#license)).
+
 [CLAUDE.md](CLAUDE.md) has the full writing guide: post structure, style and diagram rules.
 
 **Don't edit generated content by hand**, because the script overwrites it: `docs/index.md`, `docs/<path>/index.md`, the `nav:` block in `mkdocs.yml`, and the `title` and `status` lines at the top of posts.
@@ -144,4 +146,15 @@ Until `category_id` is set, the live site hides comments and local preview shows
 
 ## License
 
-[Apache License 2.0](LICENSE)
+| What | Licence |
+|---|---|
+| **Posts and figures:** the text and original diagrams in `docs/` | [CC BY-NC 4.0](LICENSE-CONTENT) |
+| **Code:** `tools/`, `hooks/`, `overrides/`, `docs/javascripts/`, `docs/stylesheets/`, site settings, and code samples in posts | [Apache 2.0](LICENSE) |
+
+You can share and adapt the posts for non-commercial use if you give credit, link to the original post and the licence, and say if you changed anything. For example:
+
+> "Post title" by Sourav Ghosh, [Archbook](https://sghoshpzs.github.io/archbook/), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+**Not covered:** other people's material, such as video thumbnails, product names and logos, quotations, and figures marked as adapted from another source. Those stay under their owners' terms.
+
+For commercial use of the posts, open an issue to ask.

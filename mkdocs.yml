@@ -5,6 +5,9 @@ site_url: https://sghoshpzs.github.io/archbook/
 repo_url: https://github.com/sghoshpzs/archbook
 repo_name: sghoshpzs/archbook
 edit_uri: ""
+copyright: >-
+  © 2026 Sourav Ghosh ·
+  Posts licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a>
 
 theme:
   name: material
