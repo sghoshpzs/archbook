@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Archbook">
+  <title>Archbook</title>
+  <!-- Simplified logo for browser tabs: the full logo (logo.png) is too detailed at 16px -->
+  <defs>
+    <linearGradient id="ab" gradientUnits="userSpaceOnUse" x1="8" y1="10" x2="56" y2="54">
+      <stop offset="0" stop-color="#2bb5c9"/>
+      <stop offset=".5" stop-color="#4a74d6"/>
+      <stop offset="1" stop-color="#7d45c9"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4.5 L56 18.2 V45.8 L32 59.5 L8 45.8 V18.2 Z" fill="#f3f8ff" stroke="url(#ab)" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="url(#ab)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 26 L32 17 L47 26" stroke-width="5"/>
+    <path d="M20.5 32 V42 M43.5 32 V42" stroke-width="5.5"/>
+    <path d="M18 47 H46" stroke-width="4.5"/>
+  </g>
+  <circle cx="32" cy="34" r="4.8" fill="#ff9f2e"/>
+</svg>
