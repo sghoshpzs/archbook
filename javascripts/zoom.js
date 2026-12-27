@@ -49,7 +49,14 @@
       document.documentElement.classList.add("zoomable-open");
       toggle.innerHTML = "&#x2715;"; toggle.title = "Close (Esc)";
       body.style.width = ""; base = body.getBoundingClientRect().width;
+      // Phones: figures open at their own size; start very wide ones smaller, then drag to look around
+      var img = body.querySelector("img");
+      while (img && base < 600 && level > 0 && img.naturalWidth * LEVELS[level] > 900) level--;
       apply();
+      box.scrollTop = box.scrollLeft = 0;
+    });
+    body.addEventListener("click", function (e) {
+      if (window.matchMedia("(pointer: coarse)").matches && !box.classList.contains("is-zoomed") && !e.target.closest("a")) toggle.click();
     });
     inn.addEventListener("click", function () { if (level < LEVELS.length - 1) level++; apply(); });
     out.addEventListener("click", function () { if (level > 0) level--; apply(); });

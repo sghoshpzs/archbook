@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Imagine you're asked to build PicShare, a photo-sharing app. Users upload photos, follow friends, and scroll a home feed of their friends' photos.">
+        <meta name="description" content="System design explained from first principles: functional and non-functional requirements, quality attributes, trade-offs and the building blocks you combine.">
       
       
         <meta name="author" content="Sourav Ghosh">
@@ -29,7 +29,8 @@
     
     
   
-    <title>What is System Design? Requirements, Quality Attributes & Trade-offs | Archbook</title>
+  
+    <title>What is System Design? Requirements, Quality Attributes & Trade-offs</title>
   
 
     
@@ -63,10 +64,13 @@
   
   
   
+  
+  <meta name="google-site-verification" content="i5dnlrzcl_5olosEi3aU5WX6oOEEeoWkcoyCQR1KD4Q">
+  
   <meta property="og:site_name" content="Archbook">
   <meta property="og:type" content="article">
   <meta property="og:title" content="What is System Design? Requirements, Quality Attributes &amp; Trade-offs">
-  <meta property="og:description" content="Imagine you&#39;re asked to build PicShare, a photo-sharing app. Users upload photos, follow friends, and scroll a home feed of their friends&#39; photos.">
+  <meta property="og:description" content="System design explained from first principles: functional and non-functional requirements, quality attributes, trade-offs and the building blocks you combine.">
   <meta property="og:url" content="https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/">
   <meta property="og:image" content="https://sghoshpzs.github.io/archbook/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -75,10 +79,13 @@
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What is System Design? Requirements, Quality Attributes &amp; Trade-offs">
-  <meta name="twitter:description" content="Imagine you&#39;re asked to build PicShare, a photo-sharing app. Users upload photos, follow friends, and scroll a home feed of their friends&#39; photos.">
+  <meta name="twitter:description" content="System design explained from first principles: functional and non-functional requirements, quality attributes, trade-offs and the building blocks you combine.">
   <meta name="twitter:image" content="https://sghoshpzs.github.io/archbook/assets/social-card.png">
-  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/">
-  <meta name="theme-color" content="#3c5ac8">
+  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/"><link rel="manifest" href="../../../manifest.webmanifest">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Archbook">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
   
     
@@ -89,7 +96,7 @@
     
     
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "author": {"@type": "Person", "name": "Sourav Ghosh"}, "description": "Imagine you\u0027re asked to build PicShare, a photo-sharing app. Users upload photos, follow friends, and scroll a home feed of their friends\u0027 photos.", "headline": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/", "name": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/fundamentals/", "name": "Fundamentals", "position": 2}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/", "name": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "position": 3}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "author": {"@type": "Person", "name": "Sourav Ghosh", "url": "https://github.com/sghoshpzs"}, "description": "System design explained from first principles: functional and non-functional requirements, quality attributes, trade-offs and the building blocks you combine.", "headline": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/", "name": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/fundamentals/", "name": "Fundamentals", "position": 2}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/fundamentals/thinking/what-is-system-design/", "name": "What is System Design? Requirements, Quality Attributes \u0026 Trade-offs", "position": 3}]}]}</script>
 
   </head>
   
@@ -2089,6 +2096,7 @@
         </ul>
       </nav>
     </details>
+    <script>if (matchMedia("(max-width: 44.9375em)").matches) document.querySelector(".post-toc").open = false;</script>
   
 
   <div class="post-content">
@@ -3040,6 +3048,7 @@ A_{\text{parallel}} = 1 - (1 - 0.99)^2 = 1 - 0.0001 = 0.9999 \;(99.99\%)
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
@@ -3055,5 +3064,23 @@ A_{\text{parallel}} = 1 - (1 - 0.99)^2 = 1 - 0.0001 = 0.9999 \;(99.99\%)
         <script src="../../../javascripts/post-actions.js"></script>
       
     
+  <script>
+    if ("serviceWorker" in navigator && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      // Local preview: no offline copy, so edits always show. Remove one saved earlier.
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var controlled = !!navigator.serviceWorker.controller;
+        return reg.unregister().then(function () { return caches.keys(); }).then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return k.indexOf("ab-") === 0; })
+                                 .map(function (k) { return caches.delete(k); }));
+        }).then(function () { if (controlled) location.reload(); });
+      }).catch(function () {});
+    } else if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("../../../sw.js").catch(function () {});
+      });
+    }
+  </script>
+
   </body>
 </html>

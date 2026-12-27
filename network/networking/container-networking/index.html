@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A container's network is built from the virtual devices in the previous post: a network namespace for isolation, a veth pair as its cable, a bridge as its…">
+        <meta name="description" content="How container networking works: Linux namespaces, veth pairs, bridges and NAT in Docker, then VXLAN overlays, routing and CNI in Kubernetes.">
       
       
         <meta name="author" content="Sourav Ghosh">
@@ -29,7 +29,8 @@
     
     
   
-    <title>Container Networking: Namespaces, veth, Bridges, VXLAN & CNI | Archbook</title>
+  
+    <title>Container Networking: Namespaces, veth, Bridges, VXLAN & CNI</title>
   
 
     
@@ -63,10 +64,13 @@
   
   
   
+  
+  <meta name="google-site-verification" content="i5dnlrzcl_5olosEi3aU5WX6oOEEeoWkcoyCQR1KD4Q">
+  
   <meta property="og:site_name" content="Archbook">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Container Networking: Namespaces, veth, Bridges, VXLAN &amp; CNI">
-  <meta property="og:description" content="A container&#39;s network is built from the virtual devices in the previous post: a network namespace for isolation, a veth pair as its cable, a bridge as its…">
+  <meta property="og:description" content="How container networking works: Linux namespaces, veth pairs, bridges and NAT in Docker, then VXLAN overlays, routing and CNI in Kubernetes.">
   <meta property="og:url" content="https://sghoshpzs.github.io/archbook/network/networking/container-networking/">
   <meta property="og:image" content="https://sghoshpzs.github.io/archbook/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -75,10 +79,13 @@
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Container Networking: Namespaces, veth, Bridges, VXLAN &amp; CNI">
-  <meta name="twitter:description" content="A container&#39;s network is built from the virtual devices in the previous post: a network namespace for isolation, a veth pair as its cable, a bridge as its…">
+  <meta name="twitter:description" content="How container networking works: Linux namespaces, veth pairs, bridges and NAT in Docker, then VXLAN overlays, routing and CNI in Kubernetes.">
   <meta name="twitter:image" content="https://sghoshpzs.github.io/archbook/assets/social-card.png">
-  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/network/networking/container-networking/">
-  <meta name="theme-color" content="#3c5ac8">
+  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/network/networking/container-networking/"><link rel="manifest" href="../../../manifest.webmanifest">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Archbook">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
   
     
@@ -89,7 +96,7 @@
     
     
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "author": {"@type": "Person", "name": "Sourav Ghosh"}, "description": "A container\u0027s network is built from the virtual devices in the previous post: a network namespace for isolation, a veth pair as its cable, a bridge as its\u2026", "headline": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/", "name": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/network/", "name": "Pillar 3: Network \u0026 Communication", "position": 2}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/", "name": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "position": 3}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "author": {"@type": "Person", "name": "Sourav Ghosh", "url": "https://github.com/sghoshpzs"}, "description": "How container networking works: Linux namespaces, veth pairs, bridges and NAT in Docker, then VXLAN overlays, routing and CNI in Kubernetes.", "headline": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/", "name": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/network/", "name": "Pillar 3: Network \u0026 Communication", "position": 2}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/network/networking/container-networking/", "name": "Container Networking: Namespaces, veth, Bridges, VXLAN \u0026 CNI", "position": 3}]}]}</script>
 
   </head>
   
@@ -2016,6 +2023,7 @@
         </ul>
       </nav>
     </details>
+    <script>if (matchMedia("(max-width: 44.9375em)").matches) document.querySelector(".post-toc").open = false;</script>
   
 
   <div class="post-content">
@@ -2608,6 +2616,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
@@ -2623,5 +2632,23 @@
         <script src="../../../javascripts/post-actions.js"></script>
       
     
+  <script>
+    if ("serviceWorker" in navigator && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      // Local preview: no offline copy, so edits always show. Remove one saved earlier.
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var controlled = !!navigator.serviceWorker.controller;
+        return reg.unregister().then(function () { return caches.keys(); }).then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return k.indexOf("ab-") === 0; })
+                                 .map(function (k) { return caches.delete(k); }));
+        }).then(function () { if (controlled) location.reload(); });
+      }).catch(function () {});
+    } else if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("../../../sw.js").catch(function () {});
+      });
+    }
+  </script>
+
   </body>
 </html>

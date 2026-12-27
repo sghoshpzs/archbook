@@ -37,10 +37,35 @@
 
     // Wide screens show the left TOC, so collapse the top box there.
     var box = document.querySelector(".post-toc");
-    if (box && window.matchMedia("(min-width: 1340px)").matches) box.removeAttribute("open");
+    if (box && window.matchMedia("(min-width: 1400px)").matches) box.removeAttribute("open");
+
+    // Phones and tablets: a floating button opens the same contents list as a sheet.
+    var root = document.documentElement;
+    var fab = document.createElement("button");
+    fab.type = "button"; fab.className = "toc-fab";
+    fab.setAttribute("aria-expanded", "false");
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zM3 17h2v2H3zm4 0h14v2H7z"/></svg>Contents';
+    var backdrop = document.createElement("div");
+    backdrop.className = "toc-backdrop";
+    side.setAttribute("aria-label", "Contents");
+    function sheet(open) {
+      root.classList.toggle("toc-open", open);
+      fab.setAttribute("aria-expanded", String(open));
+      var act = side.querySelector("a.active");
+      if (open && act) { side.scrollTop = act.offsetTop - side.clientHeight / 2; act.focus({ preventScroll: true }); }
+    }
+    fab.addEventListener("click", function () { sheet(true); });
+    backdrop.addEventListener("click", function () { sheet(false); });
+    side.addEventListener("click", function (e) { if (e.target.closest("a")) sheet(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && root.classList.contains("toc-open")) { sheet(false); fab.focus(); }
+    });
+    document.body.appendChild(backdrop);
+    document.body.appendChild(fab);
 
     var current = -1;
     function update() {
+      fab.classList.toggle("is-shown", heads[0].getBoundingClientRect().top < 60);
       var idx = 0;
       for (var i = 0; i < heads.length; i++) {
         if (heads[i].getBoundingClientRect().top < 212) idx = i; else break;
@@ -57,6 +82,17 @@
     window.addEventListener("scroll", update, { passive: true });
     update();
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  // Marks tables that have more to scroll to on the right (faded edge in extra.css).
+  function initTables() {
+    var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
+    function mark(w) { w.classList.toggle("more-right", w.scrollWidth - w.clientWidth - w.scrollLeft > 4); }
+    var ro = window.ResizeObserver && new ResizeObserver(function (es) { es.forEach(function (e) { mark(e.target); }); });
+    wraps.forEach(function (w) {
+      w.addEventListener("scroll", function () { mark(w); }, { passive: true });
+      if (ro) ro.observe(w); else mark(w);
+    });
+  }
+  function start() { init(); initTables(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

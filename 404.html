@@ -23,7 +23,8 @@
     
     
   
-    <title> | Archbook</title>
+  
+    <title>Page not found | Archbook</title>
   
 
     
@@ -57,6 +58,9 @@
   
   
   
+  <meta name="robots" content="noindex">
+  <meta name="google-site-verification" content="i5dnlrzcl_5olosEi3aU5WX6oOEEeoWkcoyCQR1KD4Q">
+  
   <meta property="og:site_name" content="Archbook">
   <meta property="og:type" content="website">
   <meta property="og:title" content="">
@@ -71,8 +75,11 @@
   <meta name="twitter:title" content="">
   <meta name="twitter:description" content="Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.">
   <meta name="twitter:image" content="https://sghoshpzs.github.io/archbook/assets/social-card.png">
-  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/">
-  <meta name="theme-color" content="#3c5ac8">
+  <meta name="giscus:backlink" content="https://sghoshpzs.github.io/archbook/"><link rel="manifest" href="/archbook/manifest.webmanifest">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Archbook">
   <link rel="apple-touch-icon" href="/archbook/assets/apple-touch-icon.png">
   
     
@@ -81,7 +88,7 @@
     
     
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "author": {"@type": "Person", "name": "Sourav Ghosh"}, "description": "Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.", "headline": "", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/", "name": "", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "", "position": 2}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "author": {"@type": "Person", "name": "Sourav Ghosh", "url": "https://github.com/sghoshpzs"}, "description": "Archbook: System Design and Architecture Notes. In-depth notes for senior and staff engineering interviews, from fundamentals to TOGAF.", "headline": "", "image": "https://sghoshpzs.github.io/archbook/assets/social-card.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Archbook", "url": "https://sghoshpzs.github.io/archbook/"}, "mainEntityOfPage": "https://sghoshpzs.github.io/archbook/", "name": "", "publisher": {"@type": "Organization", "logo": {"@type": "ImageObject", "url": "https://sghoshpzs.github.io/archbook/assets/logo.png"}, "name": "Archbook"}, "url": "https://sghoshpzs.github.io/archbook/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "Archbook", "position": 1}, {"@type": "ListItem", "item": "https://sghoshpzs.github.io/archbook/", "name": "", "position": 2}]}]}</script>
 
   </head>
   
@@ -1483,6 +1490,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "/archbook/", "features": ["navigation.footer", "navigation.top", "navigation.indexes", "content.tabs.link", "content.code.copy", "search.highlight"], "search": "/archbook/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="/archbook/assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="/archbook/javascripts/mathjax.js"></script>
@@ -1498,5 +1506,23 @@
         <script src="/archbook/javascripts/post-actions.js"></script>
       
     
+  <script>
+    if ("serviceWorker" in navigator && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      // Local preview: no offline copy, so edits always show. Remove one saved earlier.
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var controlled = !!navigator.serviceWorker.controller;
+        return reg.unregister().then(function () { return caches.keys(); }).then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return k.indexOf("ab-") === 0; })
+                                 .map(function (k) { return caches.delete(k); }));
+        }).then(function () { if (controlled) location.reload(); });
+      }).catch(function () {});
+    } else if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/archbook/sw.js").catch(function () {});
+      });
+    }
+  </script>
+
   </body>
 </html>
