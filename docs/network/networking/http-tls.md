@@ -1,6 +1,7 @@
 ---
 title: "HTTP/1.1, HTTP/2, HTTP/3, TLS & mTLS"
 status: deep
+description: "HTTP/1.1 vs HTTP/2 vs HTTP/3 and QUIC, how the TLS handshake and certificates work, and when to use mTLS. With diagrams and interview questions."
 ---
 
 **HTTP** is the language almost every API and web page speaks. **TLS** wraps it in encryption and proves the server's identity, and **mTLS** goes one step further, proving the *client's* identity too, which is how services inside a data centre trust each other. This post follows how HTTP evolved from one request per connection to multiplexed streams over QUIC, and how TLS and mTLS secure each step.

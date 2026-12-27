@@ -1,6 +1,8 @@
 ---
 title: "Case Studies"
 kind: path
+seo_title: "System Design Interview Case Studies"
+description: "Classic system design interview problems, designed end to end using the same compute, storage, network and security building blocks as the other posts."
 ---
 
 <p class="lead">Classic interview problems, designed end to end with the pillars and layers from the other paths.</p>

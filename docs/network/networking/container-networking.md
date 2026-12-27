@@ -1,6 +1,7 @@
 ---
 title: "Container Networking: Namespaces, veth, Bridges, VXLAN & CNI"
 status: deep
+description: "How container networking works: Linux namespaces, veth pairs, bridges and NAT in Docker, then VXLAN overlays, routing and CNI in Kubernetes."
 ---
 
 A container's network is built from the virtual devices in the [previous post](network-devices.md): a **network namespace** for isolation, a **veth pair** as its cable, a **bridge** as its switch, and **iptables NAT** for the outside world. Kubernetes adds two requirements: every pod gets a routable IP across the whole cluster, and all this must be wired automatically by a **CNI plugin**, often over a **VXLAN overlay**. In this post we build each layer by hand in Linux, then map it to Docker and Kubernetes.

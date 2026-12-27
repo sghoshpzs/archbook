@@ -1,6 +1,7 @@
 ---
 title: "Authorization: OAuth 2.0, JWT, RBAC & ABAC"
 status: deep
+description: "How authorization works: OAuth 2.0 grants and scopes, JWT vs opaque tokens, RBAC, ABAC and ReBAC, and policy engines such as OPA, with worked examples."
 ---
 
 The [previous post](identity-authentication.md) answered "who are you?". This one answers "what may you do?", which is really two questions. **Delegated authorization** asks what an *app* may do on a user's behalf: OAuth 2.0, scopes and access tokens. **Access control models** ask what a *user or workload* may do to a given resource: RBAC, ABAC, ReBAC and policy engines. Interviews mix the two up all the time, so this post keeps them apart and then joins them at the end.

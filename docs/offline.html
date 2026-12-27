@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline · Archbook</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 34rem;
+         margin: 18vh auto 0; padding: 0 1.2rem; color: rgb(30,30,30); background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: rgb(218,218,219); background: rgb(29,30,32); } }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  a { color: rgb(60,90,200); }
+  ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+  <h1>You're offline</h1>
+  <p>This page hasn't been saved on this device yet. Posts you have opened before can still be read offline.</p>
+  <ul id="saved"></ul>
+  <p><a href="./">Go to the home page</a> · <a href="javascript:location.reload()">Try again</a></p>
+<script>
+  // List the posts already saved for offline reading.
+  if ("caches" in window) {
+    caches.keys().then(function (keys) {
+      var key = keys.filter(function (k) { return k.indexOf("ab-pages-") === 0; })[0];
+      if (!key) return;
+      return caches.open(key).then(function (c) { return c.keys(); }).then(function (reqs) {
+        var ul = document.getElementById("saved");
+        reqs.forEach(function (r) {
+          var u = new URL(r.url);
+          if (!u.pathname.endsWith("/") || u.pathname.split("/").length < 5) return;
+          var li = document.createElement("li"), a = document.createElement("a");
+          a.href = r.url; a.textContent = u.pathname.replace(/\/$/, "").split("/").pop();
+          li.appendChild(a); ul.appendChild(li);
+          caches.match(r).then(function (res) { return res && res.text(); }).then(function (html) {
+            var m = html && html.match(/<title>([^<]*)<\/title>/);
+            if (m) a.innerHTML = m[1].replace(/ \| Archbook$/, "");
+          });
+        });
+        if (ul.children.length) ul.insertAdjacentHTML("beforebegin", "<p><strong>Saved on this device:</strong></p>");
+      });
+    });
+  }
+</script>
+</body>
+</html>

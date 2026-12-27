@@ -1,6 +1,8 @@
 ---
 title: "Pillar 2: Storage"
 kind: path
+seo_title: "Storage in System Design: Databases, Sharding, Caches & Files"
+description: "Storage for system design interviews: databases, replication and sharding, caches, files and search, ordered by how each idea fixed the previous one."
 ---
 
 <p class="lead">Where data lives: databases, replication and sharding, caches, files and search.</p>

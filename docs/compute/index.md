@@ -1,6 +1,8 @@
 ---
 title: "Pillar 1: Compute"
 kind: path
+seo_title: "Compute in System Design: Architecture, Scaling & Platforms"
+description: "Compute for system design interviews: where code runs and how it is split up, from architecture styles and scaling to platforms and data processing."
 ---
 
 <p class="lead">Where code runs and how it is split up: architecture styles, scaling, platforms and data processing.</p>

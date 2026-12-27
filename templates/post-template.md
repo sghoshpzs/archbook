@@ -1,6 +1,7 @@
 ---
 title: "Post Title"
 status: deep
+description: "What the reader will learn, in 110-160 characters, starting with the main search term. Shown in search results."
 ---
 
 One or two sentences: what this is, and where it sits in the evolution (what it replaced, what replaced it).

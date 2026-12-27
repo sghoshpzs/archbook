@@ -1,6 +1,8 @@
 ---
 title: "Pillar 3: Network & Communication"
 kind: path
+seo_title: "Networking in System Design: Protocols, APIs & Queues"
+description: "Networking for system design interviews: how requests and messages travel, from protocols and traffic management to APIs and message queues."
 ---
 
 <p class="lead">How requests and messages travel: protocols, traffic management, APIs and queues.</p>

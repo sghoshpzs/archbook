@@ -1,6 +1,7 @@
 ---
 title: "Cloud Networking: VPCs, Subnets & Private Connectivity"
 status: deep
+description: "Cloud networking explained: VPCs, subnets, route tables, NAT gateways, security groups vs network ACLs, peering, transit gateways, VPN and PrivateLink."
 ---
 
 In the cloud you don't own switches or routers. You get a **Virtual Private Cloud (VPC)**: a software-defined network carved out of the provider's shared hardware, with **subnets**, **route tables**, **gateways** and **firewalls** that you configure through an API. Every device from this chapter is still there (bridges, routers, NAT, overlays), just run by the provider. This post maps them to AWS terms (with Azure and GCP equivalents) and shows how to plan a VPC that won't need rebuilding later.

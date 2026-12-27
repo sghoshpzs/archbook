@@ -1,6 +1,7 @@
 ---
 title: "Archbook"
 kind: home
+description: "System design and architecture notes for senior and staff engineering interviews: compute, storage, network, security and more, with diagrams and Q&A."
 ---
 
 <p class="lead">System design and architecture notes for senior and staff engineering interviews, organised like a system itself: fundamentals first, then the three pillars every system stands on (compute, storage and network), then the add-on layers that wrap around them. Every post answers four questions: <b>why</b> it's needed, <b>how</b> it works, <b>where it fails</b>, and <b>what came next</b>.</p>

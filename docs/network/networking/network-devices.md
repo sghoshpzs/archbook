@@ -1,6 +1,7 @@
 ---
 title: "Network Devices: Switches, Bridges, Routers & VLANs (with Linux)"
 status: deep
+description: "What hubs, switches, bridges, routers and VLANs do, at which layer each one works, and how to build them in Linux with the ip and bridge commands."
 ---
 
 Packets don't teleport. They cross **hubs, switches, bridges and routers**, and in modern infrastructure most of those devices are **software inside the Linux kernel**. This post explains what each device does, at which layer it works, and how to build each one with `ip` and `bridge` commands. Those same building blocks power Docker, Kubernetes and cloud networks in the next two posts: [Container Networking](container-networking.md) and [Cloud Networking](cloud-networking.md).

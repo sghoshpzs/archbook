@@ -1,6 +1,7 @@
 ---
 title: "Identity & Authentication: LDAP, SAML, OIDC & Kerberos"
 status: deep
+description: "LDAP, Active Directory, Kerberos, SAML and OpenID Connect compared: the problem each one solves, how its login flow works and when to use it."
 ---
 
 LDAP, Active Directory, Kerberos, SAML, OAuth, OIDC and JWT are usually listed together as if they competed with each other. They don't. **Each one answers a different question** in the same architecture. This post sorts them by the problem they solve, then follows how authentication evolved: from a password in every app, to central directories, to tickets, to browser federation, to OIDC tokens that work for web, mobile and Kubernetes. Authorization (OAuth scopes, JWT access tokens, RBAC and ABAC) is the [next post](authorization.md).

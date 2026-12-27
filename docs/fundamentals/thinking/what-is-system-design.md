@@ -1,6 +1,7 @@
 ---
 title: "What is System Design? Requirements, Quality Attributes & Trade-offs"
 status: deep
+description: "System design explained from first principles: functional and non-functional requirements, quality attributes, trade-offs and the building blocks you combine."
 ---
 
 **System design** is deciding which parts a software system has, what each part does, and how the parts talk to each other, so that the system does what users need *and* does it well enough: fast enough, available enough, secure enough and cheap enough. This first post sets up the vocabulary the rest of Archbook uses: requirements, quality attributes, trade-offs and the standard building blocks.

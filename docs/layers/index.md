@@ -1,6 +1,8 @@
 ---
 title: "Add-on Layers"
 kind: path
+seo_title: "Security, Reliability & Observability in System Design"
+description: "The concerns that wrap around every system design: reliability, security, observability, delivery, cost and governance, explained for interviews."
 ---
 
 <p class="lead">Concerns that wrap around all three pillars: reliability, security, observability, delivery, cost and governance.</p>

@@ -1,6 +1,7 @@
 ---
 title: "Block & File Storage: DAS, SAN, NAS, iSCSI, NFS & SMB"
 status: deep
+description: "Block vs file storage explained: DAS, SAN, iSCSI, NAS, NFS and SMB, plus cloud volumes and Kubernetes storage, with trade-offs and worked numbers."
 ---
 
 Every database, VM and container eventually writes bytes to a disk. The real question is **who owns the file system**: the server that runs the application (**block storage**) or a separate file server that many machines share (**file storage**). This post follows how storage moved out of the server box: local disks, Fibre Channel SANs, iSCSI over ordinary Ethernet, NFS and SMB file shares, and finally EBS, EFS and Kubernetes volumes. Each step is backed by a real lab: an iSCSI target, an NFS server and an SMB server, built and captured with tcpdump.

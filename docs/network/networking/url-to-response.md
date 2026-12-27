@@ -1,6 +1,7 @@
 ---
 title: "From URL to Response: Layers, IP, TCP, UDP & DNS"
 status: deep
+description: "What happens when you open a URL: DNS lookup, IP routing, TCP handshake and reliable delivery, and when UDP is the better choice. With diagrams."
 ---
 
 When you open `https://picshare.example/feed`, your device first turns a name into an address (**DNS**), then sends packets towards that address hop by hop (**IP**), and finally gets a reliable, ordered byte stream over those unreliable packets (**TCP**), or skips that guarantee when speed matters more (**UDP**). This post walks through that journey one layer at a time. Every later networking post (TLS, load balancers, container networks, VPCs) builds on it.

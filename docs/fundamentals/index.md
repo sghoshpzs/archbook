@@ -1,6 +1,8 @@
 ---
 title: "Fundamentals"
 kind: path
+seo_title: "System Design Fundamentals: Requirements, Estimation & Trade-offs"
+description: "System design fundamentals for interviews: how to think about a design, size it with numbers, and the rules that apply once one machine becomes many."
 ---
 
 <p class="lead">How to think about a design, size it with numbers, and the rules that apply once one machine becomes many.</p>

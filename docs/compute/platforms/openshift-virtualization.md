@@ -1,6 +1,7 @@
 ---
 title: "OpenShift Virtualization: VMs on Kubernetes with KubeVirt"
 status: deep
+description: "Run virtual machines next to containers on OpenShift: KubeVirt architecture, VM creation, networking, storage, live migration and moving VMs from VMware."
 ---
 
 **OpenShift Virtualization** runs ordinary virtual machines (VMs) as Kubernetes objects, next to containers, on the same OpenShift cluster. This post starts from what a hypervisor does, compares how AWS, VMware, OpenStack and Red Hat Virtualization built their platforms, and then covers what you do every day with OpenShift VMs: create them, network them, give them disks, move them, and keep them running (scheduling, high availability, backup).

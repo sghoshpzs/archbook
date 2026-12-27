@@ -77,9 +77,15 @@ plugins:
 hooks:
   - hooks/reading_time.py
   - hooks/seo.py
+  - hooks/pwa.py
 
 extra:
   subtitle: An Architecture Handbook
+  seo_home_title: System Design Interview Notes & Architecture Handbook
+  # Codes from Google Search Console / Bing Webmaster Tools ("HTML tag" method: only the content="..." value)
+  search_verification:
+    google: "i5dnlrzcl_5olosEi3aU5WX6oOEEeoWkcoyCQR1KD4Q"
+    bing: ""
   # Claps: Cloudflare Worker shared with The Gradient Notebook (source: tools/claps-worker in that repo).
   # Archbook's counts are stored under /archbook/... Empty = claps stay in the reader's browser only.
   claps_api: "https://gradient-claps.s-ghosh-pzs.workers.dev"

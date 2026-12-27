@@ -34,6 +34,8 @@ PATHS = [
     {
         "key": "fundamentals", "title": "Fundamentals", "icon": "◇",
         "tagline": "How to think about a design, size it with numbers, and the rules that apply once one machine becomes many.",
+        "seo_title": "System Design Fundamentals: Requirements, Estimation & Trade-offs",
+        "seo_desc": "System design fundamentals for interviews: how to think about a design, size it with numbers, and the rules that apply once one machine becomes many.",
         "chapters": [
             {"key": "thinking", "title": "Thinking in Systems",
              "why": "Before drawing boxes, know what the system must do, how big it is, and which trade-offs matter.",
@@ -56,6 +58,8 @@ PATHS = [
     {
         "key": "compute", "title": "Pillar 1: Compute", "icon": "▣",
         "tagline": "Where code runs and how it is split up: architecture styles, scaling, platforms and data processing.",
+        "seo_title": "Compute in System Design: Architecture, Scaling & Platforms",
+        "seo_desc": "Compute for system design interviews: where code runs and how it is split up, from architecture styles and scaling to platforms and data processing.",
         "chapters": [
             {"key": "application-architecture", "title": "Application Architecture",
              "why": "How code is split into deployable parts decides how teams and systems scale.",
@@ -91,6 +95,8 @@ PATHS = [
     {
         "key": "storage", "title": "Pillar 2: Storage", "icon": "▤",
         "tagline": "Where data lives: databases, replication and sharding, caches, files and search.",
+        "seo_title": "Storage in System Design: Databases, Sharding, Caches & Files",
+        "seo_desc": "Storage for system design interviews: databases, replication and sharding, caches, files and search, ordered by how each idea fixed the previous one.",
         "chapters": [
             {"key": "databases", "title": "Databases",
              "why": "Data outlives code. Choosing how to store it is the hardest decision to undo.",
@@ -126,6 +132,8 @@ PATHS = [
     {
         "key": "network", "title": "Pillar 3: Network & Communication", "icon": "⇄",
         "tagline": "How requests and messages travel: protocols, traffic management, APIs and queues.",
+        "seo_title": "Networking in System Design: Protocols, APIs & Queues",
+        "seo_desc": "Networking for system design interviews: how requests and messages travel, from protocols and traffic management to APIs and message queues.",
         "chapters": [
             {"key": "networking", "title": "Networking Basics",
              "why": "Every design is machines talking over a network. Know what happens between a click and a response.",
@@ -162,6 +170,8 @@ PATHS = [
     {
         "key": "layers", "title": "Add-on Layers", "icon": "≋",
         "tagline": "Concerns that wrap around all three pillars: reliability, security, observability, delivery, cost and governance.",
+        "seo_title": "Security, Reliability & Observability in System Design",
+        "seo_desc": "The concerns that wrap around every system design: reliability, security, observability, delivery, cost and governance, explained for interviews.",
         "chapters": [
             {"key": "reliability", "title": "Reliability & Resilience",
              "why": "Everything fails eventually. Design so users barely notice.",
@@ -213,6 +223,8 @@ PATHS = [
     {
         "key": "case-studies", "title": "Case Studies", "icon": "✦",
         "tagline": "Classic interview problems, designed end to end with the pillars and layers from the other paths.",
+        "seo_title": "System Design Interview Case Studies",
+        "seo_desc": "Classic system design interview problems, designed end to end using the same compute, storage, network and security building blocks as the other posts.",
         "chapters": [
             {"key": "warm-up", "title": "Warm-up Designs",
              "why": "Small systems that exercise one or two building blocks each.",
@@ -271,7 +283,7 @@ def write_path_pages():
         d.mkdir(exist_ok=True)
         topics = [t for ch in p["chapters"] for t in ch["topics"]]
         w, n = progress(topics)
-        out = [f'---\ntitle: "{p["title"]}"\nkind: path\n---\n',
+        out = [f'---\ntitle: "{p["title"]}"\nkind: path\nseo_title: "{p["seo_title"]}"\ndescription: "{p["seo_desc"]}"\n---\n',
                f'<p class="lead">{html.escape(p["tagline"])}</p>\n',
                f'<div class="path-progress"><div class="path-progress__bar" style="width:{100*w/n:.0f}%"></div></div>',
                f'<p class="path-progress__label">{w} of {n} posts written</p>\n',
@@ -285,7 +297,7 @@ def write_path_pages():
 
 
 def write_home():
-    out = ['---\ntitle: "Archbook"\nkind: home\n---\n',
+    out = ['---\ntitle: "Archbook"\nkind: home\ndescription: "System design and architecture notes for senior and staff engineering interviews: compute, storage, network, security and more, with diagrams and Q&A."\n---\n',
            '<p class="lead">System design and architecture notes for senior and staff engineering interviews, '
            "organised like a system itself: fundamentals first, then the three pillars every system stands on (compute, storage and network), then the add-on layers that wrap around them. Every post answers four questions: "
            "<b>why</b> it's needed, <b>how</b> it works, <b>where it fails</b>, and <b>what came next</b>.</p>\n",
@@ -333,6 +345,8 @@ def update_posts():
         fm = re.match(r"\A---\n(.*?)\n---\n", s, flags=re.S)
         extra = "".join(l + "\n" for l in fm.group(1).splitlines()
                         if not l.startswith(("title:", "status:"))) if fm else ""
+        if "description:" not in extra:
+            print(f"Note: no description (search snippet) in {f.relative_to(ROOT)}")
         f.write_text(f'---\ntitle: "{title.replace(chr(34), chr(92) + chr(34))}"\nstatus: {status}\n{extra}---\n\n{body}', encoding="utf-8")
 
 

@@ -105,6 +105,30 @@ It must finish without errors or warnings; broken internal links fail it. The re
 
 If a style change doesn't show up, hard-refresh the page (Ctrl+F5, or Cmd+Shift+R on a Mac).
 
+## Install as an app
+
+Archbook is a progressive web app: it can be installed, and pages you have opened can be read offline.
+
+| Device | How to install |
+|---|---|
+| Android (Chrome) | Menu → **Add to Home screen** or **Install app** |
+| iPhone / iPad (Safari) | Share → **Add to Home Screen** |
+| Computer (Chrome, Edge) | Install icon in the address bar |
+
+It's built from `docs/manifest.webmanifest`, `docs/sw.js` (offline copy), `docs/offline.html` and `docs/assets/pwa/` (icons). Local preview at `127.0.0.1` turns the offline copy off.
+
+## Search engines
+
+- Each post has a `description` (110–160 characters) at the top of its file. It's the text under the title in search results. `build_site.py` prints a note if one is missing.
+- Page titles, link previews, structured data and the sitemap are built automatically (`overrides/main.html`, `hooks/seo.py`).
+- Search titles and descriptions of the path pages are `seo_title` and `seo_desc` in `tools/build_site.py`.
+
+To register the site with Google:
+
+1. In [Search Console](https://search.google.com/search-console), add the **URL prefix** `https://sghoshpzs.github.io/archbook/` and choose **HTML tag**.
+2. Copy only the `content="..."` value into `extra.search_verification.google` in `mkdocs.yml`, then publish.
+3. Click **Verify**, then submit `sitemap.xml` under **Sitemaps**.
+
 ## Project structure
 
 ```
@@ -116,7 +140,7 @@ docs/
 ├── assets/                           # Logo, tab icon, link-preview image
 ├── javascripts/                      # Side contents, zoom, claps, comments, PDF
 └── stylesheets/extra.css             # Look and feel, including the PDF layout
-hooks/                                # Reading time, page descriptions
+hooks/                                # Reading time, descriptions, sitemap dates, app cache version
 overrides/                            # Page layout and header
 templates/post-template.md            # Start new posts from this
 tools/build_site.py                   # PATHS: the list of paths, chapters and topics

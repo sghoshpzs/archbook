@@ -5,23 +5,31 @@
 
 {#- SEO: page title, Open Graph / Twitter link previews and schema.org structured data -#}
 {% block htmltitle %}
-  {% if page.is_homepage %}
-    <title>{{ config.site_name }}: {{ config.extra.subtitle }} for System Design Interviews</title>
-  {% elif page.meta and page.meta.title %}
-    <title>{{ page.meta.title }} | {{ config.site_name }}</title>
+  {#- Search results show about 60 characters, so long titles go without the site name -#}
+  {% set t = page.meta.seo_title or page.meta.title if page and page.meta else None %}
+  {% set t = t or (page.title | striptags if page else "Page not found") %}
+  {% if page and page.is_homepage %}
+    <title>{{ config.site_name }}: {{ config.extra.seo_home_title }}</title>
+  {% elif (t ~ " | " ~ config.site_name) | length <= 65 %}
+    <title>{{ t }} | {{ config.site_name }}</title>
   {% else %}
-    <title>{{ page.title | striptags }} | {{ config.site_name }}</title>
+    <title>{{ t }}</title>
   {% endif %}
 {% endblock %}
 
 {% block extrahead %}
   {% set seo_title = config.site_name ~ ": " ~ config.extra.subtitle if page.is_homepage
-       else (page.meta.title if page.meta and page.meta.title else page.title | striptags) %}
+       else (page.meta.seo_title or page.meta.title if page.meta and page.meta.title else page.title | striptags) %}
   {% set seo_desc = page.meta.description if page.meta and page.meta.description else config.site_description %}
   {% set seo_url = page.canonical_url or config.site_url %}
   {% set seo_img = config.site_url ~ "assets/social-card.png" %}
   {% set seo_kind = page.meta.kind if page.meta and page.meta.kind else "post" %}
   {% set is_article = seo_kind == "post" and not page.is_homepage and page.meta and page.meta.status %}
+  {% if not page %}<meta name="robots" content="noindex">{% endif %}
+  {#- Ownership checks for Google Search Console and Bing Webmaster Tools (mkdocs.yml `extra`) -#}
+  {% set verify = config.extra.search_verification or {} %}
+  {% if verify.google %}<meta name="google-site-verification" content="{{ verify.google }}">{% endif %}
+  {% if verify.bing %}<meta name="msvalidate.01" content="{{ verify.bing }}">{% endif %}
   <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:type" content="{{ 'article' if is_article else 'website' }}">
   <meta property="og:title" content="{{ seo_title | e }}">
@@ -37,7 +45,12 @@
   <meta name="twitter:description" content="{{ seo_desc | e }}">
   <meta name="twitter:image" content="{{ seo_img }}">
   <meta name="giscus:backlink" content="{{ seo_url }}">
-  <meta name="theme-color" content="#3c5ac8">
+  {#- Progressive web app: docs/manifest.webmanifest, docs/sw.js, hooks/pwa.py -#}
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Archbook">
   <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
   {% if page.is_homepage %}
     {% set ld = {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name,
@@ -53,13 +66,34 @@
     {% set ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TechArticle" if is_article else "WebPage", "headline": seo_title, "name": seo_title,
          "description": seo_desc, "url": seo_url, "mainEntityOfPage": seo_url, "image": seo_img, "inLanguage": "en",
-         "author": {"@type": "Person", "name": config.site_author},
+         "author": {"@type": "Person", "name": config.site_author, "url": config.extra.social[0].link},
          "publisher": {"@type": "Organization", "name": config.site_name,
                        "logo": {"@type": "ImageObject", "url": config.site_url ~ "assets/logo.png"}},
          "isPartOf": {"@type": "WebSite", "name": config.site_name, "url": config.site_url}},
         {"@type": "BreadcrumbList", "itemListElement": crumbs}]} %}
   {% endif %}
   <script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    if ("serviceWorker" in navigator && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      // Local preview: no offline copy, so edits always show. Remove one saved earlier.
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return;
+        var controlled = !!navigator.serviceWorker.controller;
+        return reg.unregister().then(function () { return caches.keys(); }).then(function (keys) {
+          return Promise.all(keys.filter(function (k) { return k.indexOf("ab-") === 0; })
+                                 .map(function (k) { return caches.delete(k); }));
+        }).then(function () { if (controlled) location.reload(); });
+      }).catch(function () {});
+    } else if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("{{ 'sw.js' | url }}").catch(function () {});
+      });
+    }
+  </script>
 {% endblock %}
 
 {% block content %}
@@ -139,6 +173,7 @@
         </ul>
       </nav>
     </details>
+    <script>if (matchMedia("(max-width: 44.9375em)").matches) document.querySelector(".post-toc").open = false;</script>
   {% endif %}
 
   <div class="post-content">
