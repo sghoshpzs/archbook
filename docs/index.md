@@ -26,6 +26,7 @@ flowchart TD
     end
     L["Add-on layers<br/>reliability · security · observability · delivery · cost · governance"]
     X["Case Studies<br/>URL shortener · chat · feed · payments"]
+    style P fill:transparent
     F --> C
     F --> S
     F --> N

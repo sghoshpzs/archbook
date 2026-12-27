@@ -43,7 +43,7 @@
     function update() {
       var idx = 0;
       for (var i = 0; i < heads.length; i++) {
-        if (heads[i].getBoundingClientRect().top < 140) idx = i; else break;
+        if (heads[i].getBoundingClientRect().top < 212) idx = i; else break;
       }
       if (idx === current) return;
       current = idx;

@@ -10,8 +10,8 @@ theme:
   name: material
   custom_dir: overrides
   font: false
-  icon:
-    logo: material/sitemap
+  logo: assets/logo-header.png
+  favicon: assets/favicon.svg
   features:
     - navigation.footer
     - navigation.top
@@ -73,8 +73,20 @@ plugins:
 
 hooks:
   - hooks/reading_time.py
+  - hooks/seo.py
 
 extra:
+  subtitle: An Architecture Handbook
+  # Claps: Cloudflare Worker shared with The Gradient Notebook (source: tools/claps-worker in that repo).
+  # Archbook's counts are stored under /archbook/... Empty = claps stay in the reader's browser only.
+  claps_api: "https://gradient-claps.s-ghosh-pzs.workers.dev"
+  # Comments: giscus, stored in this repo's GitHub Discussions. Setup steps are in README.md.
+  # Empty category_id = comments hidden on the live site (local preview shows a reminder).
+  giscus:
+    repo: sghoshpzs/archbook
+    repo_id: R_kgDOWNtTCQ
+    category: Announcements
+    category_id: "DIC_kwDOWNtTCc4DOdnR"
   menu:
     - name: Fundamentals
       link: fundamentals/
@@ -108,6 +120,7 @@ markdown_extensions:
       generic: true
   - pymdownx.highlight:
       anchor_linenums: true
+      pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.tabbed:
       alternate_style: true
@@ -123,6 +136,7 @@ extra_javascript:
   - javascripts/toc.js
   - javascripts/video-row.js
   - javascripts/zoom.js
+  - javascripts/post-actions.js
 
 extra_css:
   - stylesheets/extra.css

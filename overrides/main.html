@@ -3,9 +3,83 @@
 {#- PaperMod-style post layout: centred column, title + meta, Table of Contents box on top.
     The left sticky TOC and the right "dash rail" are built by docs/javascripts/toc.js. -#}
 
+{#- SEO: page title, Open Graph / Twitter link previews and schema.org structured data -#}
+{% block htmltitle %}
+  {% if page.is_homepage %}
+    <title>{{ config.site_name }}: {{ config.extra.subtitle }} for System Design Interviews</title>
+  {% elif page.meta and page.meta.title %}
+    <title>{{ page.meta.title }} | {{ config.site_name }}</title>
+  {% else %}
+    <title>{{ page.title | striptags }} | {{ config.site_name }}</title>
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {% set seo_title = config.site_name ~ ": " ~ config.extra.subtitle if page.is_homepage
+       else (page.meta.title if page.meta and page.meta.title else page.title | striptags) %}
+  {% set seo_desc = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {% set seo_url = page.canonical_url or config.site_url %}
+  {% set seo_img = config.site_url ~ "assets/social-card.png" %}
+  {% set seo_kind = page.meta.kind if page.meta and page.meta.kind else "post" %}
+  {% set is_article = seo_kind == "post" and not page.is_homepage and page.meta and page.meta.status %}
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:type" content="{{ 'article' if is_article else 'website' }}">
+  <meta property="og:title" content="{{ seo_title | e }}">
+  <meta property="og:description" content="{{ seo_desc | e }}">
+  <meta property="og:url" content="{{ seo_url }}">
+  <meta property="og:image" content="{{ seo_img }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ config.site_name }}: {{ config.extra.subtitle }}">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title | e }}">
+  <meta name="twitter:description" content="{{ seo_desc | e }}">
+  <meta name="twitter:image" content="{{ seo_img }}">
+  <meta name="giscus:backlink" content="{{ seo_url }}">
+  <meta name="theme-color" content="#3c5ac8">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  {% if page.is_homepage %}
+    {% set ld = {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name,
+                 "alternateName": config.extra.subtitle, "url": config.site_url,
+                 "description": seo_desc, "inLanguage": "en"} %}
+  {% else %}
+    {% set crumbs = [{"@type": "ListItem", "position": 1, "name": config.site_name, "item": config.site_url}] %}
+    {% set pth = page.parent.parent if page.parent else None %}
+    {% if pth and pth.children and pth.children[0].canonical_url %}
+      {% set crumbs = crumbs + [{"@type": "ListItem", "position": 2, "name": pth.title, "item": pth.children[0].canonical_url}] %}
+    {% endif %}
+    {% set crumbs = crumbs + [{"@type": "ListItem", "position": crumbs | length + 1, "name": seo_title, "item": seo_url}] %}
+    {% set ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "TechArticle" if is_article else "WebPage", "headline": seo_title, "name": seo_title,
+         "description": seo_desc, "url": seo_url, "mainEntityOfPage": seo_url, "image": seo_img, "inLanguage": "en",
+         "author": {"@type": "Person", "name": config.site_author},
+         "publisher": {"@type": "Organization", "name": config.site_name,
+                       "logo": {"@type": "ImageObject", "url": config.site_url ~ "assets/logo.png"}},
+         "isPartOf": {"@type": "WebSite", "name": config.site_name, "url": config.site_url}},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs}]} %}
+  {% endif %}
+  <script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
+
 {% block content %}
   {% set kind = page.meta.kind if page.meta and page.meta.kind else "post" %}
   {% set status = page.meta.status if page.meta else None %}
+  {#- Comments show when giscus is configured; `mkdocs serve` also shows a setup reminder -#}
+  {% set giscus = config.extra.giscus or {} %}
+  {% set is_preview = "127.0.0.1" in config.site_url or "localhost" in config.site_url %}
+  {% set comments_on = kind == "post" and (giscus.category_id or is_preview) %}
+
+  {#- Shown only in the PDF / print version -#}
+  {% set site_label = config.site_url | replace("https://", "") | trim("/") %}
+  <style>@media print { @page { @top-right { content: "{{ site_label }}"; } } }</style>
+  <div class="print-header">
+    <a class="print-header__brand" href="{{ config.site_url }}">
+      {% include "partials/logo.html" %}
+      <span><span class="print-header__name">{{ config.site_name }}</span><span class="print-header__sub">{{ config.extra.subtitle }}</span></span>
+    </a>
+    <a class="print-header__url" href="{{ config.site_url }}">{{ site_label }}</a>
+  </div>
 
   <header class="post-header">
     {% if kind == "post" and page.parent %}
@@ -24,6 +98,23 @@
         {% elif status == "basic" %}
           <span class="badge badge--basic">Early version · being rewritten</span>
         {% endif %}
+        <span class="post-actions" data-claps-api="{{ config.extra.claps_api or '' }}" data-path="/archbook/{{ page.url }}">
+          <button type="button" class="post-action post-action--clap" data-action="clap" title="Clap for this post" aria-label="Clap for this post">
+            {% include ".icons/material/hand-clap.svg" %}<span class="post-action__count" aria-live="polite"></span>
+          </button>
+          {% if comments_on %}
+          <a class="post-action post-action--comments" href="#comments" title="Go to comments" aria-label="Go to comments">
+            <svg class="icon-bubble" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15.6A9 9 0 1 0 16.2 19L21.2 20.2Z"/></svg><span class="post-action__count"></span>
+          </a>
+          {% endif %}
+          <button type="button" class="post-action" data-action="share" title="Share this post" aria-label="Share this post">
+            {% include ".icons/material/share-variant-outline.svg" %}
+          </button>
+          <button type="button" class="post-action" data-action="pdf" title="Download as PDF (opens the print dialog: choose Save as PDF)" aria-label="Download as PDF">
+            {% include ".icons/material/tray-arrow-down.svg" %}
+          </button>
+          <span class="post-action__toast" role="status"></span>
+        </span>
       </div>
     {% endif %}
   </header>
@@ -53,4 +144,19 @@
   <div class="post-content">
     {{ page.content }}
   </div>
+
+  {% if comments_on %}
+    <section class="post-comments" id="comments">
+      <h2 class="post-comments__title">Comments</h2>
+      {% if giscus.category_id %}
+        <p class="post-comments__note">Sign in with GitHub to comment. Comments are public and stored in this blog's GitHub Discussions.</p>
+        {#- post-actions.js loads the widget into this element -#}
+        <div class="giscus" data-repo="{{ giscus.repo }}" data-repo-id="{{ giscus.repo_id }}"
+             data-category="{{ giscus.category }}" data-category-id="{{ giscus.category_id }}" data-mapping="pathname"></div>
+        <noscript>Comments need JavaScript.</noscript>
+      {% else %}
+        <p class="post-comments__note"><strong>Comments aren't connected yet.</strong> This reminder shows only in local preview. Follow "Comments and claps" in README.md, then set <code>category_id</code> in mkdocs.yml.</p>
+      {% endif %}
+    </section>
+  {% endif %}
 {% endblock %}

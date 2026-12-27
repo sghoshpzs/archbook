@@ -281,7 +281,7 @@ def write_path_pages():
             out.append(f'{ch["why"]}\n')
             out.append(post_list([(s, t, st) for s, t, st, _ in ch["topics"]], f'{ch["key"]}/'))
             out.append("")
-        (d / "index.md").write_text("\n".join(out))
+        (d / "index.md").write_text("\n".join(out), encoding="utf-8")
 
 
 def write_home():
@@ -311,13 +311,14 @@ def write_home():
             '    end',
             '    L["Add-on layers<br/>reliability · security · observability · delivery · cost · governance"]',
             '    X["Case Studies<br/>URL shortener · chat · feed · payments"]',
+            "    style P fill:transparent",
             "    F --> C", "    F --> S", "    F --> N", "    C --> L", "    S --> L", "    N --> L", "    L --> X",
             '    click F "fundamentals/"', '    click C "compute/"', '    click S "storage/"', '    click N "network/"',
             '    click L "layers/"', '    click X "case-studies/"',
             "```", "",
             "New to system design? Read the paths in order. Preparing for an interview next week? "
             "Start with the [interview framework](fundamentals/index.md#thinking), then jump to the case studies.", ""]
-    (DOCS / "index.md").write_text("\n".join(out))
+    (DOCS / "index.md").write_text("\n".join(out), encoding="utf-8")
 
 
 def update_posts():
@@ -327,12 +328,12 @@ def update_posts():
             continue
         if not f.exists():
             raise SystemExit(f"Missing file for written topic: {f}")
-        s = f.read_text()
+        s = f.read_text(encoding="utf-8")
         body = re.sub(r"\A---\n.*?\n---\n\n?", "", s, flags=re.S)
         fm = re.match(r"\A---\n(.*?)\n---\n", s, flags=re.S)
         extra = "".join(l + "\n" for l in fm.group(1).splitlines()
                         if not l.startswith(("title:", "status:"))) if fm else ""
-        f.write_text(f'---\ntitle: "{title.replace(chr(34), chr(92) + chr(34))}"\nstatus: {status}\n{extra}---\n\n{body}')
+        f.write_text(f'---\ntitle: "{title.replace(chr(34), chr(92) + chr(34))}"\nstatus: {status}\n{extra}---\n\n{body}', encoding="utf-8")
 
 
 def write_nav():
@@ -348,9 +349,9 @@ def write_nav():
             for slug, title in written:
                 lines.append(f'          - "{title}": {p["key"]}/{ch["key"]}/{slug}.md')
     cfg = ROOT / "mkdocs.yml"
-    s = cfg.read_text()
+    s = cfg.read_text(encoding="utf-8")
     s = re.sub(r"# >>> nav\n.*?# <<< nav\n", "# >>> nav\n" + "\n".join(lines) + "\n# <<< nav\n", s, flags=re.S)
-    cfg.write_text(s)
+    cfg.write_text(s, encoding="utf-8")
 
 
 def check_unique():

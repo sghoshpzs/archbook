@@ -22,29 +22,37 @@
           <span class="md-ellipsis">
             {{ config.site_name }}
           </span>
+          {% if config.extra.subtitle %}
+            <span class="pm-subtitle md-ellipsis">{{ config.extra.subtitle }}</span>
+          {% endif %}
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            {% if page.meta and page.meta.title %}
-              {{ page.meta.title }}
-            {% else %}
-              {{ page.title }}
-            {% endif %}
-          </span>
+          {#- Split "Main: details" (or "Question? details") into a title and a subtitle line -#}
+          {% set t = (page.meta.title if page.meta and page.meta.title else page.title) | string %}
+          {#- Pillar landing pages: "Pillar 1: Compute" shows as just "Compute" -#}
+          {% if t.startswith("Pillar ") and ": " in t %}{% set t = t.split(": ", 1)[1] %}{% endif %}
+          {% if ": " in t %}
+            {% set parts = t.split(": ", 1) %}
+          {% elif "? " in t %}
+            {% set parts = t.split("? ", 1) %}
+            {% set parts = [parts[0] ~ "?", parts[1]] %}
+          {% else %}
+            {% set parts = [t] %}
+          {% endif %}
+          <span class="md-ellipsis{% if parts | length == 1 and t | length > 25 %} pm-single{% endif %}">{{ parts[0] }}</span>
+          {% if parts | length > 1 %}
+            <span class="pm-subtitle md-ellipsis">{{ parts[1] }}</span>
+          {% endif %}
         </div>
       </div>
     </div>
     {% if config.extra.menu %}
       <ul class="pm-menu">
         {% for item in config.extra.menu %}
-          <li><a href="{{ item.link | url }}">{{ item.name }}</a></li>
+          {% set active = page and page.url and page.url.startswith(item.link) %}
+          <li><a href="{{ item.link | url }}"{% if active %} class="is-active" aria-current="page"{% endif %}>{{ item.name }}</a></li>
         {% endfor %}
       </ul>
-    {% endif %}
-    {% if config.theme.palette %}
-      {% if not config.theme.palette is mapping %}
-        {% include "partials/palette.html" %}
-      {% endif %}
     {% endif %}
     {% if not config.theme.palette is mapping %}
       {% include "partials/javascripts/palette.html" %}
@@ -62,10 +70,17 @@
         {% include "partials/search.html" %}
       {% endif %}
     {% endif %}
+    {# Theme toggle sits after the search box #}
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
     {% if config.repo_url %}
-      <div class="md-header__source">
-        {% include "partials/source.html" %}
-      </div>
+      <a href="{{ config.repo_url }}" class="md-header__button md-icon" title="GitHub repository" aria-label="GitHub repository">
+        {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </a>
     {% endif %}
   </nav>
   {% if "navigation.tabs.sticky" in features %}
